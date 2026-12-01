@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 併購的實質選擇權（深度導讀版）｜Li et al. (2025, JMS)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper-bg: #F6F3EB; --paper-card: #FCFBF7; --paper-tint: #EFECE2;
+      --ink-main: #35322D; --ink-muted: #645F57; --ink-light: #928B80;
+      --line-pencil: #CFC8B8; --line-ink: #4A453E;
+      --sage: #6A8270; --sage-soft: #E4ECE5;
+      --terracotta: #B67463; --terracotta-soft: #F4E5E0;
+      --slate: #61798A; --slate-soft: #E2EAF0;
+      --ochre: #BC9C5E; --ochre-soft: #F4ECD7;
+      --plum: #877283; --plum-soft: #ECE5EB;
+    }
+    html.dark-sketch {
+      --paper-bg: #22211E; --paper-card: #2B2925; --paper-tint: #35322C;
+      --ink-main: #EAE4D7; --ink-muted: #BEB7A9; --ink-light: #8D867A;
+      --line-pencil: #4E4A42; --line-ink: #A8A090;
+      --sage: #8EA694; --sage-soft: #2A362D;
+      --terracotta: #D18E7D; --terracotta-soft: #3E2B26;
+      --slate: #89A3B8; --slate-soft: #26333D;
+      --ochre: #D6B97E; --ochre-soft: #3C3423;
+      --plum: #B099AC; --plum-soft: #372D36;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; overflow-x: hidden; background-color: var(--paper-bg); color: var(--ink-main);
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, sans-serif;
+      line-height: 1.78;
+      background-image: radial-gradient(var(--line-pencil) 0.85px, transparent 0.85px),
+        linear-gradient(to bottom, transparent 31px, rgba(160, 150, 130, 0.08) 32px);
+      background-size: 24px 24px, 100% 32px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-hand { font-family: "Kaiti TC", "DFKai-SB", "BiauKai", "Noto Serif TC", Georgia, serif; letter-spacing: 0.02em; }
+    .sketch-card {
+      background: var(--paper-card); border: 1.8px solid var(--line-ink);
+      border-radius: 22px 6px 18px 8px / 7px 20px 6px 22px;
+      box-shadow: 3px 4px 0px rgba(53, 50, 45, 0.11); position: relative;
+    }
+    html.dark-sketch .sketch-card { box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.35); }
+    .sketch-card-soft { background: var(--paper-tint); border: 1.4px dashed var(--line-pencil); border-radius: 14px 5px 16px 6px / 6px 15px 5px 14px; }
+    .washi-tape { position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(1.3deg); width: 112px; height: 22px; background: var(--slate-soft); border: 1px solid var(--slate); opacity: 0.9; border-radius: 2px; pointer-events: none; }
+    .ink-stamp { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 1.8px solid var(--sage); color: var(--sage); background: var(--sage-soft); border-radius: 999px; font-size: 0.78rem; font-weight: 700; transform: rotate(-2deg); }
+    .term { background: var(--ochre-soft); color: var(--ink-main); padding: 0.06em 0.36em; border-radius: 5px 2px 6px 2px; border-bottom: 1.6px dotted var(--ochre); font-weight: 600; }
+    .term-sage { background: var(--sage-soft); border-bottom-color: var(--sage); }
+    .term-slate { background: var(--slate-soft); border-bottom-color: var(--slate); }
+    .term-terra { background: var(--terracotta-soft); border-bottom-color: var(--terracotta); }
+    .term-plum { background: var(--plum-soft); border-bottom-color: var(--plum); }
+    .cite { font-size: 0.82em; color: var(--ink-muted); font-style: italic; }
+
+    .sketch-btn, .drag-card, .drop-zone, .match-card { touch-action: manipulation; }
+    .sketch-btn {
+      background: var(--paper-card); color: var(--ink-main); border: 1.6px solid var(--line-ink);
+      border-radius: 12px 4px 10px 5px / 5px 11px 4px 12px;
+      box-shadow: 2px 2.5px 0px rgba(53, 50, 45, 0.14); padding: 0.48rem 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .sketch-btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3.5px 0px rgba(53, 50, 45, 0.18); }
+    .sketch-btn-primary { background: var(--sage); color: #FCFBF7; border-color: var(--line-ink); }
+    html.dark-sketch .sketch-btn-primary { color: #1F1E1B; }
+
+    #chapter-nav { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    #chapter-nav::-webkit-scrollbar { display: none; }
+    .nav-pill { white-space: nowrap; flex-shrink: 0; padding: 0.42rem 0.85rem; border-radius: 14px 4px 12px 5px; border: 1.5px solid var(--line-pencil); background: var(--paper-card); color: var(--ink-muted); font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .nav-pill.active { border-color: var(--line-ink); background: var(--ink-main); color: var(--paper-card); }
+    .nav-pill.done:not(.active) { border-color: var(--sage); background: var(--sage-soft); color: var(--ink-main); }
+
+    .drag-card { background: var(--paper-card); border: 1.6px solid var(--line-ink); border-radius: 10px 4px 12px 4px; padding: 0.65rem 0.8rem; cursor: grab; user-select: none; }
+    .drag-card.selected { border: 2.2px solid var(--terracotta); background: var(--terracotta-soft); transform: translateY(-2px); }
+    .drop-zone { border: 1.8px dashed var(--line-pencil); border-radius: 14px 5px 14px 6px; background: var(--paper-tint); min-height: 130px; padding: 0.7rem; transition: all 0.18s ease; }
+    .drop-zone.ready-target { border: 2px dashed var(--terracotta); background: var(--terracotta-soft); cursor: pointer; }
+    .drop-zone.drag-over { border-style: solid; border-color: var(--sage); background: var(--sage-soft); }
+
+    .match-card { border: 1.6px solid var(--line-ink); border-radius: 11px 4px 12px 5px; background: var(--paper-card); padding: 0.7rem 0.85rem; cursor: pointer; }
+    .match-card.picking { border-color: var(--terracotta); background: var(--terracotta-soft); }
+    .match-card.matched { border-width: 2px; }
+
+    input[type="range"].sketch-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; background: var(--line-pencil); outline: none; }
+    input[type="range"].sketch-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--slate); border: 2px solid var(--line-ink); cursor: pointer; }
+    @media (pointer: coarse) { input[type="range"].sketch-slider::-webkit-slider-thumb { width: 28px; height: 28px; } }
+
+    .bridge-banner { border-left: 4px solid var(--slate); background: var(--slate-soft); padding: 0.75rem 1rem; border-radius: 0 10px 10px 0; font-size: 0.94rem; }
+    .quote-box { border-left: 3px solid var(--ochre); background: var(--paper-card); padding: 0.55rem 0.85rem; font-family: Georgia, "Noto Serif TC", serif; font-size: 0.86rem; font-style: italic; color: var(--ink-muted); border-radius: 0 8px 8px 0; }
+
+    details.concept-card { background: var(--paper-tint); border: 1.5px solid var(--line-pencil); border-radius: 14px 5px 15px 6px; padding: 0.75rem 1rem; }
+    details.concept-card[open] { border-color: var(--line-ink); background: var(--paper-card); }
+    details.concept-card summary { cursor: pointer; list-style: none; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    details.concept-card summary::-webkit-details-marker { display: none; }
+    .facet-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 7px; border-radius: 5px; margin-right: 6px; }
+
+    .cmap-node { cursor: pointer; transition: opacity 0.2s ease; }
+    .cmap-node:hover rect { stroke-width: 2.8; }
+    .cmap-node.dim { opacity: 0.35; }
+    .cmap-edge { transition: opacity 0.2s ease, stroke-width 0.2s ease; }
+    .cmap-edge.dim { opacity: 0.18; }
+    .cmap-edge.hi { stroke-width: 2.8; opacity: 1; }
+
+    mark.user-hl { padding: 0.05em 0.15em; border-radius: 4px; cursor: pointer; color: inherit; border-bottom: 2px solid rgba(53, 50, 45, 0.35); }
+    mark.hl-ochre { background: rgba(214, 185, 126, 0.48); border-bottom-color: var(--ochre); }
+    mark.hl-sage { background: rgba(142, 166, 148, 0.42); border-bottom-color: var(--sage); }
+    mark.hl-terra { background: rgba(209, 142, 125, 0.44); border-bottom-color: var(--terracotta); }
+    mark.hl-plum { background: rgba(176, 153, 172, 0.44); border-bottom-color: var(--plum); }
+    mark.hl-has-note::after { content: "✎"; font-size: 0.72em; margin-left: 2px; vertical-align: super; opacity: 0.75; }
+
+    .toast-shake { animation: shake 0.34s ease; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    @media print { header, #chapter-nav, .no-print, #hl-toolbar, #hl-inspector { display: none !important; } body { background: #fff !important; color: #111 !important; } }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <header class="sticky top-0 z-40 border-b border-[var(--line-pencil)] bg-[var(--paper-bg)]/95 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--slate-soft)] text-[var(--ink-main)] border border-[var(--slate)]">Li et al. (2025, JMS)</span>
+          <span id="overall-progress-badge" class="text-xs font-semibold text-[var(--ink-muted)]">進度 0 / 5 幕</span>
+        </div>
+        <h1 class="font-hand text-lg sm:text-xl font-bold truncate mt-0.5">AI 併購的實質選擇權：AI 專精與三維度內部不確定性</h1>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
+        <button id="theme-toggle" class="sketch-btn text-xs sm:text-sm py-1.5 px-2.5">🌙 夜讀紙</button>
+        <button id="notes-menu-btn" class="sketch-btn text-xs sm:text-sm py-1.5 px-2.5" aria-expanded="false">🖍️ 附註 (<span id="notes-count">0</span>)</button>
+        <button id="save-menu-btn" class="sketch-btn text-xs sm:text-sm py-1.5 px-2.5" aria-expanded="false">💾 進度</button>
+
+        <div id="notes-popover" class="hidden absolute right-0 top-12 w-80 sm:w-96 max-h-[70vh] overflow-y-auto sketch-card p-3.5 z-50 text-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--line-pencil)] pb-2">
+            <span class="font-bold">🖍️ 我的反白與附註筆記</span>
+            <span class="text-[11px] text-[var(--ink-muted)]">反白任意內文即可新增</span>
+          </div>
+          <div id="notes-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div id="save-popover" class="hidden absolute right-0 top-12 w-72 sketch-card p-3.5 z-50 text-sm">
+          <div class="flex items-center justify-between border-b border-[var(--line-pencil)] pb-2 mb-2.5">
+            <span class="font-bold">進度與附註保存</span>
+            <span id="storage-status" class="text-xs font-semibold text-[var(--sage)]">✓ 已自動存檔</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button id="btn-copy-link" class="sketch-btn text-left text-xs py-2">🔗 複製含進度與附註的連結</button>
+            <button id="btn-export-json" class="sketch-btn text-left text-xs py-2">⬇️ 匯出進度＋附註 (.json)</button>
+            <label class="sketch-btn text-left text-xs py-2 cursor-pointer block">⬆️ 載入進度＋附註 (.json)<input id="input-import-json" type="file" accept="application/json" class="hidden" /></label>
+            <button id="btn-reset-all" class="sketch-btn text-left text-xs py-2 text-[var(--terracotta)] border-[var(--terracotta)]">↺ 重置全部進度與附註</button>
+          </div>
+          <p id="save-feedback" class="text-xs text-[var(--ink-muted)] mt-2 min-h-[1rem]"></p>
+        </div>
+      </div>
+    </div>
+
+    <nav id="chapter-nav" class="max-w-5xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto">
+      <button class="nav-pill" data-act="0">第 1 幕｜Make-to-Buy 選擇權</button>
+      <button class="nav-pill" data-act="1">第 2 幕｜三維度不確定性</button>
+      <button class="nav-pill" data-act="2">第 3 幕｜選擇權行使模擬器</button>
+      <button class="nav-pill" data-act="3">第 4 幕｜雙軌 M&amp;A 劇本</button>
+      <button class="nav-pill" data-act="4">第 5 幕｜盡調、故事總複習與概念地圖</button>
+    </nav>
+  </header>
+
+  <!-- Highlight Toolbar & Inspector -->
+  <div id="hl-toolbar" class="hidden fixed z-50 sketch-card p-2.5 shadow-lg w-72 text-xs space-y-2 no-print">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-bold">🖍️ 反白所選文字</span>
+      <div class="flex items-center gap-1.5">
+        <button class="hl-color-btn w-5 h-5 rounded-full border-2 border-[var(--line-ink)]" data-color="ochre" style="background:var(--ochre-soft)"></button>
+        <button class="hl-color-btn w-5 h-5 rounded-full border border-[var(--line-ink)]" data-color="sage" style="background:var(--sage-soft)"></button>
+        <button class="hl-color-btn w-5 h-5 rounded-full border border-[var(--line-ink)]" data-color="terra" style="background:var(--terracotta-soft)"></button>
+        <button class="hl-color-btn w-5 h-5 rounded-full border border-[var(--line-ink)]" data-color="plum" style="background:var(--plum-soft)"></button>
+      </div>
+    </div>
+    <input id="hl-note-input" type="text" placeholder="輸入你的附註想法（可留空）..." class="w-full px-2.5 py-1.5 rounded border border-[var(--line-pencil)] bg-[var(--paper-tint)] text-[var(--ink-main)] text-xs" />
+    <div class="flex justify-end gap-1.5">
+      <button id="hl-cancel-btn" class="sketch-btn text-xs py-1 px-2">取消</button>
+      <button id="hl-save-btn" class="sketch-btn sketch-btn-primary text-xs py-1 px-2.5">✓ 儲存反白</button>
+    </div>
+  </div>
+
+  <div id="hl-inspector" class="hidden fixed z-50 sketch-card p-3 shadow-lg w-72 text-xs space-y-2 no-print">
+    <div class="flex items-center justify-between border-b border-[var(--line-pencil)] pb-1.5">
+      <span class="font-bold">✎ 反白附註內容</span>
+      <button id="hl-insp-close" class="text-[var(--ink-muted)] font-bold px-1">✕</button>
+    </div>
+    <div id="hl-insp-quote" class="text-[11px] italic text-[var(--ink-muted)] line-clamp-2"></div>
+    <textarea id="hl-insp-note" rows="2" class="w-full p-2 rounded border border-[var(--line-pencil)] bg-[var(--paper-tint)] text-[var(--ink-main)] text-xs" placeholder="新增或修改附註..."></textarea>
+    <div class="flex justify-between items-center">
+      <button id="hl-insp-del" class="sketch-btn text-xs py-1 px-2 text-[var(--terracotta)] border-[var(--terracotta)]">🗑️ 刪除反白</button>
+      <button id="hl-insp-update" class="sketch-btn sketch-btn-primary text-xs py-1 px-2.5">儲存修改</button>
+    </div>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+    <div class="text-xs text-[var(--ink-muted)] px-1 no-print">
+      💡 <strong>閱讀提示</strong>：反白任意內文即可加上彩色螢光筆與個人附註（自動存檔並可匯出成 Markdown）；點開「六維深度拆解卡」可看原文中譯、口語白話、推導動機與跨場景套用。
+    </div>
+
+    <!-- ACT 1 -->
+    <section id="act-0" class="act-section space-y-6">
+      <div class="bridge-banner">
+        <strong>🎬 論文真實現場開場｜2004–2015 年美國 376 筆上市科技併購案：</strong>
+        四位學者（<strong>Chi Hon Li、Steven Boivie、Gerry McNamara、Pok Man Tang</strong>）串接了 Refinitiv、Compustat 與 <strong>美國專利商標局 AI 專利資料庫（USPTO AIPD，逾 1,320 萬件專利、8 大 AI 類別）</strong>，追蹤 2004 至 2015 年間 288 家美國上市併購方的 <strong>376 筆併購案（273 筆 AI 併購 vs. 103 筆非 AI 併購）</strong>。他們想解開一個反直覺的謎團：<em>「當企業自己內部越專精 AI 時，它會減少外買、還是反而更積極併購 AI 公司？」</em>
+      </div>
+
+      <article id="art-0" class="annotatable sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">Act 1 · 先學｜AI 獨特性 × Make-to-Buy 實質選擇權 (pp. 1–8)</span>
+          <span id="badge-act-0" class="ink-stamp hidden">✓ 第 1 幕通關</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">為什麼「越懂 AI 的公司」反而越愛買 AI 公司？</h2>
+
+        <p>
+          不同於用途狹窄的靜態技術（如 <strong>RFID 物流追蹤系統</strong>），AI 像 <strong>Google DeepMind（AlphaGo / StarCraft）與 IBM Watson</strong> 一樣具備廣泛應用性與持續演進的動態特質。在實質選擇權（Real Options）視角下，內部 AI 專精（吸收能力）不是外買的替代品，而是把外部 AI 標的變成<strong>「可行使的成長選擇權（exercisable options）」</strong>的入場券（H1 獲實證支持：<strong>β = +0.456*, p &lt; 0.05</strong>）。
+        </p>
+
+        <div id="concepts-act-0" class="space-y-3 pt-1"></div>
+      </article>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 1：揪出 AI M&amp;A 的 3 個迷思（含完整因果詳解）</span>
+            <h3 class="font-hand text-xl font-bold">點選違背 Li et al. (2025) 實質選擇權視角的 3 句話</h3>
+          </div>
+          <span id="flaw-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">已揪出 0 / 3</span>
+        </div>
+        <div id="flaw-list" class="space-y-2.5"></div>
+        <div id="flaw-feedback" class="hidden sketch-card-soft p-4 text-sm space-y-1.5"></div>
+      </div>
+
+      <div class="flex justify-end"><button class="sketch-btn sketch-btn-primary" onclick="goAct(1)">前往第 2 幕：拆解決定行使成本的三維度不確定性 →</button></div>
+    </section>
+
+    <!-- ACT 2 -->
+    <section id="act-1" class="act-section hidden space-y-6">
+      <div class="bridge-banner">
+        <strong>🔗 承接上幕｜從「象牙塔知識」到 2024 年 Synopsys 收購 Ansys：</strong>
+        確認高 AI 專精企業更愛買 AI 標的後，研究團隊進一步追問：同樣是 AI 公司，為什麼高 AI 專精買方對某些標的趨之若鶩（例如 <strong>2024 年 1 月 EDA 龍頭 Synopsys 收購工程模擬大廠 Ansys</strong> 打造 Silicon to systems），卻對另一些高研發 AI 公司避之唯恐不及？答案藏在決定「行使成本（strike price）」的<strong>三維度內部不確定性</strong>裡！
+      </div>
+
+      <article id="art-1" class="annotatable sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">Act 2 · 先學｜拆解三維度內部不確定性 H2–H4 (pp. 8–12)</span>
+          <span id="badge-act-1" class="ink-stamp hidden">✓ 第 2 幕通關</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">技術 × 商業化模式 × 互補性：衡量 AI 併購行使成本的三把尺</h2>
+
+        <div id="concepts-act-1" class="space-y-3 pt-1"></div>
+      </article>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 2：四大假設構念 × 代理變數與實證方向配對</span>
+            <h3 class="font-hand text-xl font-bold">點選左側理論構念，再點選右側對應的衡量指標與實證方向</h3>
+          </div>
+          <span id="match-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">已配對 0 / 4</span>
+        </div>
+        <div id="match-mobile-banner" class="hidden md:hidden px-3.5 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-[var(--terracotta)] text-sm font-semibold"></div>
+        <div id="match-clue" class="hidden sketch-card-soft p-3.5 text-sm space-y-1"></div>
+        <div class="relative grid grid-cols-1 md:grid-cols-[1fr_96px_1fr] gap-3 md:gap-0 items-stretch">
+          <div id="match-left" class="space-y-2.5 z-10"></div>
+          <div class="hidden md:block relative"><svg id="match-svg" class="w-full h-full absolute inset-0 pointer-events-none"></svg></div>
+          <div id="match-right" class="space-y-2.5 z-10"></div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button class="sketch-btn" onclick="goAct(0)">← 回第 1 幕</button>
+        <button class="sketch-btn sketch-btn-primary" onclick="goAct(2)">前往第 3 幕：Figures 1–3 實質選擇權行使模擬器 →</button>
+      </div>
+    </section>
+
+    <!-- ACT 3 -->
+    <section id="act-2" class="act-section hidden space-y-6">
+      <div class="bridge-banner">
+        <strong>🔗 承接上幕｜376 筆併購案的邊際效果真相（Figures 1–3, pp. 23–26）：</strong>
+        在 Logit 迴歸（控制 24 項變數與年份固定效果，Mean VIF = 1.47）的簡單斜率圖中，最戲劇性的結果出現在 <strong>Figure 1</strong>：當標的 R&amp;D 強度低（−1 SD）時，買方 AI 專精對併購機率的斜率顯著為正（95% CI = [0.087, 0.240]）；但當標的 R&amp;D 強度高（+1 SD）時，斜率竟<strong>反轉成顯著負值（95% CI = [−0.289, −0.007]）</strong>！
+      </div>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 3：AI 併購選擇權行使模擬器 × 3 題數據詳解</span>
+            <h3 class="font-hand text-xl font-bold">切換高 AI 專精買方面對的三項標的屬性，觀察行使成本變化並答題</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="badge-act-2" class="ink-stamp hidden">✓ 第 3 幕通關</span>
+            <span id="sim-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">診斷 0 / 3</span>
+          </div>
+        </div>
+
+        <div class="sketch-card-soft p-4 space-y-4">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span>標的 R&amp;D 強度</span><span id="rd-val">低</span></div>
+              <input id="rd-slider" type="range" min="0" max="1" step="1" value="0" class="sketch-slider" />
+              <div class="flex justify-between text-[11px] text-[var(--ink-muted)] mt-1"><span>低（技術成熟）</span><span>高（實驗期）</span></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span>標的自我流動性</span><span id="fl-val">高</span></div>
+              <input id="fl-slider" type="range" min="0" max="1" step="1" value="1" class="sketch-slider" />
+              <div class="flex justify-between text-[11px] text-[var(--ink-muted)] mt-1"><span>低（象牙塔）</span><span>高（產品化強）</span></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span>產品市場重疊度</span><span id="ov-val">高</span></div>
+              <input id="ov-slider" type="range" min="0" max="1" step="1" value="1" class="sketch-slider" />
+              <div class="flex justify-between text-[11px] text-[var(--ink-muted)] mt-1"><span>低（跨市場）</span><span>高（同市場）</span></div>
+            </div>
+          </div>
+          <div id="opt-output" class="p-3.5 rounded-lg bg-[var(--paper-card)] border-2"></div>
+        </div>
+
+        <div id="sim-quiz" class="space-y-3"></div>
+      </div>
+
+      <div class="flex justify-between">
+        <button class="sketch-btn" onclick="goAct(1)">← 回第 2 幕</button>
+        <button class="sketch-btn sketch-btn-primary" onclick="goAct(3)">前往第 4 幕：雙軌 M&amp;A 劇本與 Table D1 發現 →</button>
+      </div>
+    </section>
+
+    <!-- ACT 4 -->
+    <section id="act-3" class="act-section hidden space-y-6">
+      <div class="bridge-banner">
+        <strong>🔗 承接上幕｜補充檢定 Table D1 與「高 vs. 低 AI 專精」雙軌劇本：</strong>
+        除了主模型全數通過 Bayesian Logit、cloglog、Heckman 兩階段修正（以產業研發中位數為排除限制變數）與 RIR 內生性檢定（26%–40% 門檻），作者在 <strong>Table D1 (p. 27)</strong> 還挖出一個超精彩彩蛋：以 Herfindahl 衡量的 AI 領域集中度與雙方 AI 技術相似度呈<strong>顯著負相關（β = −0.50*, p &lt; 0.05）</strong>——意即專精領域越窄的企業，越愛買「不同類別」的 AI 技術補版圖！
+      </div>
+
+      <article id="art-3" class="annotatable sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">Act 4 · 先學｜雙軌 M&amp;A 劇本與 Table D1 互補擴張 (pp. 27–30)</span>
+          <span id="badge-act-3" class="ink-stamp hidden">✓ 第 4 幕通關</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">高 AI 專精「立即變現＋補細分類」vs. 低 AI 專精「獨立試煉場」</h2>
+        <div id="concepts-act-3" class="space-y-3 pt-1"></div>
+      </article>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 4：6 種標的條件雙軌分流（拖曳 or 點選）</span>
+            <h3 class="font-hand text-xl font-bold">將 6 種併購標的條件分配給「高 AI 專精買方」或「低 AI 專精買方」</h3>
+          </div>
+          <span id="bucket-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">已歸檔 0 / 6</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">💻 電腦拖曳卡片進下方箱子；📱 手機點選卡片 → 點選目標箱。</p>
+        <div id="bucket-selection-banner" class="hidden px-3.5 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-[var(--terracotta)] text-sm font-semibold"></div>
+        <div id="bucket-pool" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="bucket-clue" class="hidden sketch-card-soft p-3.5 text-sm"></div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5 pt-1">
+          <div class="drop-zone" data-bucket="high">
+            <div class="font-bold text-sm text-[var(--sage)] mb-1">🚀 高 AI 專精買方（立即行使型首選）</div>
+            <div class="text-xs text-[var(--ink-muted)] mb-2">低行使成本、高整合變現、互補細分 AI 類別</div>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+          <div class="drop-zone" data-bucket="low">
+            <div class="font-bold text-sm text-[var(--slate)] mb-1">🌱 低 AI 專精買方（長期探索試煉場）</div>
+            <div class="text-xs text-[var(--ink-muted)] mb-2">買入長期研發儲備、隔離核心業務、穩定學習</div>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button class="sketch-btn" onclick="goAct(2)">← 回第 3 幕</button>
+        <button class="sketch-btn sketch-btn-primary" onclick="goAct(4)">前往第 5 幕：盡調拍板、故事總複習與概念地圖 →</button>
+      </div>
+    </section>
+
+    <!-- ACT 5: STRATEGIC ROLE + RPG + STORY RECAP + CONCEPT MAP + TABLE + MD -->
+    <section id="act-4" class="act-section hidden space-y-6">
+      <div class="bridge-banner">
+        <strong>🔗 承接上幕｜結尾的戰略提醒與全景總複習：</strong>
+        在論文最後一頁（p. 31），Li 等人提醒所有 M&amp;A 團隊：出手前除了做三維度不確定性盡調，更要釐清這筆併購的 AI 究竟是顛覆市場的<strong>「獨立終端產品」</strong>，還是優化內部營運的<strong>「流程賦能工具」</strong>！完成最後 2 筆交易拍板後，下方將帶你一次總複習完整故事、全域概念地圖與 H1–H4 實證總表。
+      </div>
+
+      <article id="art-4" class="annotatable sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">Act 5 · 終局收斂｜AI 併購的雙重策略角色 (p. 31)</span>
+          <span id="badge-act-4" class="ink-stamp hidden">✓ 全劇通關</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">買來賣給客戶（獨立產品）還是買來優化產線（流程賦能）？</h2>
+        <div id="concepts-act-4" class="space-y-3 pt-1"></div>
+      </article>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 5：M&amp;A 委員會最終拍板（RPG 詳解版）</span>
+            <h3 class="font-hand text-xl font-bold">運用實質選擇權與三維度不確定性，拍板最後 2 筆併購案</h3>
+          </div>
+          <span id="rpg-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">已拍板 0 / 2</span>
+        </div>
+        <div id="rpg-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Full Story Recap -->
+      <article id="art-recap" class="annotatable sketch-card p-5 sm:p-7 space-y-3">
+        <div class="washi-tape"></div>
+        <span class="text-xs font-bold tracking-wider uppercase text-[var(--sage)]">📖 終極複習 1｜完整故事總回顧（人事時地物一次串起）</span>
+        <h3 class="font-hand text-2xl font-bold">從 376 筆美國科技併購到 Synopsys–Ansys：AI 實質選擇權的完整旅程</h3>
+        <div class="space-y-2.5 text-sm leading-relaxed">
+          <p><strong>【起｜2004–2015 年 376 筆併購案的謎題】</strong> Chi Hon Li、Steven Boivie、Gerry McNamara 與 Pok Man Tang 串接美國 288 家上市併購方與 USPTO AIPD 逾 1,320 萬件 AI 專利資料（8 大類別），發現 AI 因具備<strong>自主性、自我學習、黑箱不可窺探性與廣泛應用性</strong>（如 DeepMind、IBM Watson，異於 RFID），無法靠靜態 NPV 評估，必須引入<strong>實質選擇權理論（ROT）</strong>。</p>
+          <p><strong>【承｜Make-to-Buy 與三維度不確定性】</strong> 實證（H1, β = +0.456*）揭曉：內部 AI 專精代表高吸收能力，能將外部 AI 標的轉化為「可行使的成長選擇權」；且當三項決定行使成本的內部不確定性皆低時——<strong>技術成熟（低 R&amp;D 強度, H2 β = −1.377*）</strong>、<strong>非象牙塔而能落地產品化（高自我流動性, H3 β = +0.405**）</strong>、<strong>同市場整合歧義低（高產品市場重疊, H4 β = +0.359*，如 2024 年 Synopsys 收購 Ansys）</strong>——高 AI 專精買方最積極行使併購選擇權；反之若標的 R&amp;D 過高，斜率甚至反轉為顯著負值（Fig. 1）。</p>
+          <p><strong>【轉｜雙軌劇本與 Table D1 互補擴張】</strong> 進一步檢定（Table D1, β = −0.50*）顯示，AI 專精領域越窄的企業越傾向買入「不同細分 AI 類別」補齊版圖；而低 AI 專精企業切忌硬吞動態核心標的，反而適合買入高 R&amp;D 儲備、產品穩定且處於非重疊市場的標的當作長期探索試煉場。</p>
+          <p><strong>【合｜盡調清單與雙重策略角色】</strong> 最後，無論 Bayesian Logit、cloglog、Heckman 或 RIR 檢定皆驗證結論穩健；實務 M&amp;A 團隊出手前，務必同時檢核三維度不確定性，並先定義清楚該標的要做「獨立終端產品」還是「流程賦能工具」。</p>
+        </div>
+      </article>
+
+      <!-- (g) Interactive Concept Map in Final Summary -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">🗺️ 終極複習 2｜全域互動概念地圖（Concept Map）</span>
+            <h3 class="font-hand text-2xl font-bold mt-0.5">點擊任一節點，檢視全篇概念關聯與六維拆解</h3>
+          </div>
+          <button id="cmap-reset-btn" class="sketch-btn text-xs py-1 px-2.5">顯示全部關聯</button>
+        </div>
+        <div class="overflow-x-auto pb-2">
+          <svg id="concept-map-svg" viewBox="0 0 860 390" class="w-full min-w-[660px] h-auto select-none">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--line-ink)" />
+              </marker>
+            </defs>
+            <g id="cmap-edges"></g>
+            <g id="cmap-nodes"></g>
+          </svg>
+        </div>
+        <div id="cmap-detail" class="annotatable sketch-card-soft p-4 text-sm">
+          <p class="text-xs text-[var(--ink-muted)]">👆 點擊上方概念地圖中的任一節點，即可高亮上下游關聯，並展開該概念的 <strong>b. 原話中譯 / c. 口語白話 / d. 推導動機 / e. 核心訊息 / f. 跨場景應用</strong>！</p>
+        </div>
+      </article>
+
+      <!-- Empirical Summary Table -->
+      <div id="art-table" class="annotatable sketch-card p-5 sm:p-6 space-y-3 overflow-x-auto">
+        <h3 class="font-hand text-xl font-bold">📊 Li et al. (2025) H1–H4 實證結果總表（N = 376, Table II）</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[620px]">
+          <thead>
+            <tr class="border-b-2 border-[var(--line-ink)] bg-[var(--paper-tint)]">
+              <th class="p-2.5">假設</th>
+              <th class="p-2.5">檢驗關係 / 調節變數</th>
+              <th class="p-2.5">對應不確定性</th>
+              <th class="p-2.5">係數（Logit）</th>
+              <th class="p-2.5">RIR 穩健門檻</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--line-pencil)]">
+            <tr><td class="p-2.5 font-bold">H1</td><td class="p-2.5">AI Specialization → AI Acquisition</td><td class="p-2.5">吸收能力＝可行使選擇權</td><td class="p-2.5 font-bold text-[var(--sage)]">β = +0.456*</td><td class="p-2.5">37.46%</td></tr>
+            <tr><td class="p-2.5 font-bold">H2</td><td class="p-2.5">× Target R&amp;D Intensity</td><td class="p-2.5">技術不確定性（負向調節）</td><td class="p-2.5 font-bold text-[var(--terracotta)]">β = −1.377*</td><td class="p-2.5">26.52%</td></tr>
+            <tr><td class="p-2.5 font-bold">H3</td><td class="p-2.5">× Target Self-Fluidity</td><td class="p-2.5">商業化模式不確定性（正向調節）</td><td class="p-2.5 font-bold text-[var(--sage)]">β = +0.405**</td><td class="p-2.5">40.48%</td></tr>
+            <tr><td class="p-2.5 font-bold">H4</td><td class="p-2.5">× Product Market Overlap</td><td class="p-2.5">互補性不確定性（正向調節）</td><td class="p-2.5 font-bold text-[var(--sage)]">β = +0.359*</td><td class="p-2.5">26.42%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Markdown Generator -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <h3 class="font-hand text-xl font-bold">📝 可客製化 Markdown 速查表生成器（可一併匯出你的反白附註）</h3>
+        <div class="flex flex-wrap gap-3 text-sm">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt accent-[var(--sage)]" value="rot" checked /><span>實質選擇權核心邏輯</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt accent-[var(--sage)]" value="emp" checked /><span>H1–H4 實證數值與樣本</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt accent-[var(--sage)]" value="playbook" checked /><span>雙軌 M&amp;A 劇本與盡調清單</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt accent-[var(--terracotta)]" value="myNotes" checked /><span>🖍️ 包含我的反白與附註筆記</span></label>
+        </div>
+        <textarea id="md-preview" rows="10" readonly class="w-full p-3.5 text-xs sm:text-sm font-mono rounded-lg border border-[var(--line-pencil)] bg-[var(--paper-tint)] text-[var(--ink-main)]"></textarea>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button id="btn-copy-md" class="sketch-btn sketch-btn-primary text-sm">📋 複製 Markdown</button>
+          <button id="btn-dl-md" class="sketch-btn text-sm">⬇️ 下載 .md 檔</button>
+          <button onclick="window.print()" class="sketch-btn text-sm">🖨️ 列印 / 存成 PDF</button>
+          <span id="md-status" class="text-xs text-[var(--sage)] self-center font-semibold"></span>
+        </div>
+      </div>
+
+      <div class="flex justify-start"><button class="sketch-btn" onclick="goAct(3)">← 回第 4 幕</button></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "deck_progress::" + location.pathname;
+    function createDefaultState() { return { currentAct: 0, theme: "light", flawsFound: new Set(), matchedPairs: {}, rd: 0, fl: 1, ov: 1, simSolved: new Set(), bucketPlaced: {}, rpgAnswers: {}, annotations: [] }; }
+    function serializeState(st) { return { ...st, flawsFound: Array.from(st.flawsFound), simSolved: Array.from(st.simSolved) }; }
+    function deserializeState(r) {
+      const d = createDefaultState(); if (!r || typeof r !== "object") return d;
+      return {
+        currentAct: typeof r.currentAct === "number" ? Math.min(4, Math.max(0, r.currentAct)) : 0,
+        theme: r.theme === "dark" ? "dark" : "light",
+        flawsFound: new Set(Array.isArray(r.flawsFound) ? r.flawsFound : []),
+        matchedPairs: r.matchedPairs && typeof r.matchedPairs === "object" ? r.matchedPairs : {},
+        rd: r.rd === 1 ? 1 : 0, fl: r.fl === 0 ? 0 : 1, ov: r.ov === 0 ? 0 : 1,
+        simSolved: new Set(Array.isArray(r.simSolved) ? r.simSolved : []),
+        bucketPlaced: r.bucketPlaced && typeof r.bucketPlaced === "object" ? r.bucketPlaced : {},
+        rpgAnswers: r.rpgAnswers && typeof r.rpgAnswers === "object" ? r.rpgAnswers : {},
+        annotations: Array.isArray(r.annotations) ? r.annotations : []
+      };
+    }
+    function encodeHash(o) { const b = new TextEncoder().encode(JSON.stringify(serializeState(o))); let s = ""; b.forEach(x => { s += String.fromCharCode(x); }); return btoa(s); }
+    function decodeHash(s) { const b = Uint8Array.from(atob(s), c => c.charCodeAt(0)); return JSON.parse(new TextDecoder().decode(b)); }
+    function loadState() {
+      try { const m = location.hash.match(/#s=([^&]+)/); if (m && m[1]) return deserializeState(decodeHash(decodeURIComponent(m[1]))); } catch {}
+      try { const s = localStorage.getItem(STORAGE_KEY); if (s) return deserializeState(JSON.parse(s)); } catch {}
+      return createDefaultState();
+    }
+    let state = loadState();
+    function saveState() {
+      const el = document.getElementById("storage-status");
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeState(state))); if (el) { el.textContent = "✓ 已自動存檔"; el.style.color = "var(--sage)"; } }
+      catch { if (el) { el.textContent = "⚠ 本機存檔受限"; el.style.color = "var(--terracotta)"; } }
+      updateProgressUI(); renderNotesDrawer(); updateMarkdownPreview();
+    }
+
+    const CONCEPTS = [
+      {
+        id: "ai_attributes", act: 0, color: "var(--slate)", soft: "var(--slate-soft)",
+        title: "AI 三大獨特性（自主、自學、黑箱）× 廣泛應用性", tag: "技術基礎 · p. 6",
+        quote: "「AI 技術具備三大關鍵屬性：自主性（autonomy）、自我學習（learning）與不可窺探性／黑箱（inscrutability）（Berente et al., 2021）。同時 AI 具廣泛應用性，可跨認知任務與跨產業轉移。」（原文中譯, p. 6）",
+        plain: "口語講就是：買一般技術（像 RFID 掃描器）買來是什麼就永遠是什麼；但買 AI 像收養一隻『會自己長大、想法藏在黑箱裡、還能跨界打工』的生物，沒點內功根本駕馭不了！",
+        rationale: "作者先區分 AI 與傳統靜態技術的本質差異，才能解釋為何傳統 NPV 失靈、以及為何買方自身必須先有高度 AI 專精才能消化外部 AI 標的。",
+        message: "評估 AI 併購絕對不能套用傳統硬體或軟體的靜態估值思維。",
+        apply: "【跨場景套用發想】傳產或醫療集團在評估收購 AI 新創時，盡調團隊不能只找會計師看財報，必須把『模型會不會自己飄移』與『團隊懂不懂黑箱除錯』納入核心估值風險。"
+      },
+      {
+        id: "exercisable_options", act: 0, color: "var(--sage)", soft: "var(--sage-soft)",
+        title: "Make-to-Buy：內部 AI 專精＝可行使的成長選擇權（H1）", tag: "主假設 H1 · pp. 2, 7–8",
+        quote: "「併購方傾向選擇『可行使的選擇權（exercisable options）』。高度 AI 專精的企業具備良好條件，能透過整合外部 AI 能力來辨識並變現成長機會；反之，低 AI 專精企業則面臨較高障礙。」（原文中譯, p. 2）",
+        plain: "簡單講：自建 AI 團隊跟併購 AI 公司根本不是二選一！你自己越懂 AI（吸收能力越高），你才看得懂哪家標的真有料、買進來也接得住（可行使選擇權）；完全不懂 AI 就去買，買回來只會變燙手山芋。",
+        rationale: "傳統常以為內部研發與外部併購互相替代，但 Li 等人以 376 筆併購實證（H1 β = +0.456*, p < 0.05）證明兩者在 AI 領域是『先自建、再行使』的互補關係。",
+        message: "想靠併購彎道超車 AI？前提是自己內部得先練出足夠的 AI 基礎功與吸收能力！",
+        apply: "【跨場景套用發想】大型金控或電商集團在啟動 AI 併購計畫前 1–2 年，應先組建內部核心 AI 工程與專利團隊，把外部併購從『盲抽樂透』升級成『精準行使選擇權』。"
+      },
+      {
+        id: "tech_uncertainty", act: 1, color: "var(--terracotta)", soft: "var(--terracotta-soft)",
+        title: "技術不確定性 × 標的 R&D 強度（H2 負向調節）", tag: "不確定性 1 · pp. 8–10, 23–24",
+        quote: "「標的 R&D 強度反映『技術不確定性（technical uncertainty）』，即技術前沿的波動度。標的的高研發支出意味其技術基礎仍在演變、最終績效難以預測，因而推升選擇權的行使價格（strike price）。」（原文中譯, p. 8）",
+        plain: "白話就是：AI 專家買公司不愛買『還在實驗室燒錢做夢、技術隨時會過時』的高 R&D 標的！他們想買的是『技術已經成熟穩定』的 AI 公司，買進來馬上就能變現。",
+        rationale: "實證（H2 β = −1.377*, Fig. 1）甚至發現當標的 R&D 強度過高（+1 SD）時，高 AI 專精買方的併購傾向會反轉成顯著負值（95% CI = [−0.289, −0.007]）。",
+        message: "對已經很懂 AI 的買方而言，高 R&D 標的不是寶藏，而是拉高整合與過時風險的『高行使成本』。",
+        apply: "【跨場景套用發想】科技大廠篩選併購名單時，應區分『純論文實驗室新創（高 R&D 強度）』與『已過技術驗證期的成熟 AI 團隊』，後者更適合立刻併入核心產品線。"
+      },
+      {
+        id: "modal_uncertainty", act: 1, color: "var(--ochre)", soft: "var(--ochre-soft)",
+        title: "商業化模式不確定性 × 標的自我流動性（H3 正向調節）", tag: "不確定性 2 · pp. 3, 10–11",
+        quote: "「標的自我流動性反映『商業化模式不確定性（modal uncertainty）』，展現標的技術轉化為可銷售應用的順暢度；若缺乏此能力，其知識可能被視為停留在『象牙塔（ivory tower）』裡，高度理論化卻缺乏商業潛力。」（原文中譯, pp. 3, 10）",
+        plain: "講口語一點就是：看這家公司過去一年在 10-K 財報裡的產品線有沒有一直推陳出新！有在持續變形賣產品（高自我流動性），代表它的 AI 不是鎖在象牙塔裡的純學術玩具，買回來才賺得到錢！",
+        rationale: "借鏡 Babina et al. (2024) 與 Hoberg et al. (2014) 詞向量餘弦相似度計算標的產品組合年變動度，實證 H3 顯著為正（β = +0.405**, p < 0.01，RIR 高達 40.48%）。",
+        message: "買 AI 公司不只看專利數量，更要看它把專利轉化成真實市場產品的迭代速度。",
+        apply: "【跨場景套用發想】創投或企業 M&A 盡調時，可追蹤目標公司近 3 年官網與年報的產品功能更迭頻率，快速過濾掉『只會發論文卻賣不動產品』的象牙塔 AI 新創。"
+      },
+      {
+        id: "comp_uncertainty", act: 1, color: "var(--sage)", soft: "var(--sage-soft)",
+        title: "互補性不確定性 × 產品市場重疊度（H4 正向調節）", tag: "不確定性 3 · pp. 3, 11–12",
+        quote: "「產品市場重疊度透過衡量標的與買方既有產品組合的整合契合度來回應『互補性不確定性（complementarity uncertainty）』……實務案例如 2024 年 1 月 Synopsys 收購 Ansys。」（原文中譯, pp. 3, 11）",
+        plain: "超直白：『買同行的 AI 最好整合』！像 EDA 龍頭 Synopsys 買下同在半導體電子設計領域的模擬大廠 Ansys，客戶跟場景高度重疊，不用猜半天怎麼配對，買進來立刻組隊打怪！",
+        rationale: "以雙方 SIC 產業代碼重疊度衡量，實證 H4 顯著為正（β = +0.359*, p < 0.05）；在低市場重疊時，高 AI 專精買方的主效果則變得不顯著（Fig. 3）。",
+        message: "降低併購後整合歧義的最快方法，就是先在重疊度高的既有產品市場行使 AI 成長選擇權。",
+        apply: "【跨場景套用發想】台灣網通或工業電腦大廠想靠併購強化 AI 邊緣運算，優先鎖定『已經在服務相同垂直產業客戶』的 AI 軟體廠，整合成功率遠高於跨行亂買。"
+      },
+      {
+        id: "dual_track", act: 3, color: "var(--slate)", soft: "var(--slate-soft)",
+        title: "雙軌併購劇本：高 AI 專精「立即行使」vs. 低 AI 專精「獨立試煉場」", tag: "實務劇本 · pp. 29–30",
+        quote: "「高 AI 專精買方傾向鎖定低 R&D、高自我流動性與高市場重疊標的以迅速變現；反之，低 AI 專精企業則較適合併購高 R&D 儲備、低流動性且非重疊市場標的作為長期探索與學習選擇權。」（原文意旨中譯, pp. 29–30）",
+        plain: "口語說就是『看自己幾斤幾兩選不同打法』：AI 高手直接買成熟、會賣錢的同行標的馬上變現；AI 新手別硬吞會衝擊本業的快變公司，反而該買一家穩定做研發、在旁獨立練功的標的慢慢學！",
+        rationale: "整合 Figures 1–3 的交叉斜率發現，讓不同 AI 成熟度的企業都能找到對應的 M&A 策略，而不是一概叫低 AI 專精企業別做併購。",
+        message: "沒有『唯一正確』的 AI 併購標的，只有『匹配你當下吸收能力』的選擇權結構。",
+        apply: "【跨場景套用發想】傳統零售或製造集團若剛起步導入 AI，收購新創後應保留其獨立運作（非重疊市場／獨立品牌）當作內部轉型實驗室，切忌第一天就強行併入舊 IT 系統。"
+      },
+      {
+        id: "table_d1", act: 3, color: "var(--plum)", soft: "var(--plum-soft)",
+        title: "Table D1 彩蛋發現：AI 領域越窄，越愛買「不同類別」AI 專利", tag: "補充發現 · p. 27",
+        quote: "「以專利分類 Herfindahl 指數衡量的 AI 專精集中度，與併購雙方在 8 大 AI 類別間的技術相似度呈顯著負相關（β = −0.50, p < 0.05），顯示集中於窄領域的企業更傾向透過併購異質 AI 技術來擴張組合。」（原文結果中譯, p. 27）",
+        plain: "講白話就是：『會寫 NLP 的專家，不會再去買一家一模一樣的 NLP 公司，而是跑去買電腦視覺（CV）或語音 AI』——同市場、但補齊不同塊 AI 拼圖，才叫最強互補！",
+        rationale: "作者在 Online Appendix Table D1 用 Fractional Regression 檢驗 8 大 USPTO AI 類別（ML, NLP, CV, speech, knowledge processing, AI hardware, evolutionary, planning & control）的餘弦相似度得出的重要洞見。",
+        message: "高 AI 專精買方的最優公式＝『產品市場要重疊（降整合風險）』＋『細分 AI 技術類別要互補（擴大能力版圖）』。",
+        apply: "【跨場景套用發想】專精影像辨識（CV）的安控大廠要併購升級時，應鎖定同在安控／智慧城市市場、但專長是自然語言查詢（NLP）或異常預測（Planning & Control）的 AI 團隊。"
+      },
+      {
+        id: "dual_role", act: 4, color: "var(--ochre)", soft: "var(--ochre-soft)",
+        title: "AI 併購的雙重策略角色：獨立終端產品 vs. 流程賦能工具", tag: "前瞻議程 · p. 31",
+        quote: "「一方面，AI 可能演變為『獨立終端產品（standalone product）』，從根本上改變顧客需求與產業標準並淘汰傳統產品；另一方面，AI 也能作為『流程賦能工具（process-based enabler）』優化製造、供應鏈與研發週期。」（原文中譯, p. 31）",
+        plain: "最後一句大白話提醒：簽約前先問清楚——你買這家 AI 公司，是要拿來『直接賣給客戶顛覆市場（獨立產品）』，還是放在後台『幫自家工廠跟研發降本提速（流程工具）』？兩者的整合KPI完全不同！",
+        rationale: "作者在未來研究與管理意涵結尾（p. 31）點出，若併購方沒釐清策略定位，極容易在併購後陷入商業模式與組織資源錯配。",
+        message: "先定調『產品型』或『流程型』AI 併購，再設計對應的估值模型與投後整合指標。",
+        apply: "【跨場景套用發想】電子代工大廠收購 AI 公司前，若定位為『流程賦能（AOI 瑕疵檢測降不良率）』，KPI 就該看良率與省下的人力；若定位為『獨立產品（賣 AI 軟體訂閱）』，就必須給獨立銷售團隊與 SaaS 估值標準。"
+      }
+    ];
+
+    const CMAP_NODES = [
+      { id: "ai_attributes", x: 18, y: 155, w: 155, h: 62, label: "AI 三大獨特性", sub: "自主/自學/黑箱+廣泛性", color: "var(--slate)", soft: "var(--slate-soft)" },
+      { id: "exercisable_options", x: 225, y: 155, w: 170, h: 64, label: "H1 內部 AI 專精", sub: "Make-to-Buy (β=+0.456*)", color: "var(--sage)", soft: "var(--sage-soft)" },
+      { id: "tech_uncertainty", x: 455, y: 25, w: 180, h: 58, label: "H2 技術不確定性", sub: "標的 R&D 強度 (β=−1.377*)", color: "var(--terracotta)", soft: "var(--terracotta-soft)" },
+      { id: "modal_uncertainty", x: 455, y: 112, w: 180, h: 58, label: "H3 模式不確定性", sub: "自我流動性 (β=+0.405**)", color: "var(--ochre)", soft: "var(--ochre-soft)" },
+      { id: "comp_uncertainty", x: 455, y: 199, w: 180, h: 58, label: "H4 互補不確定性", sub: "市場重疊 (β=+0.359*)", color: "var(--sage)", soft: "var(--sage-soft)" },
+      { id: "table_d1", x: 455, y: 290, w: 180, h: 58, label: "Table D1 互補擴張", sub: "窄專精買異質 AI (β=−0.50*)", color: "var(--plum)", soft: "var(--plum-soft)" },
+      { id: "dual_track", x: 690, y: 95, w: 155, h: 64, label: "雙軌 M&A 劇本", sub: "立即行使 vs. 獨立試煉", color: "var(--slate)", soft: "var(--slate-soft)" },
+      { id: "dual_role", x: 690, y: 225, w: 155, h: 64, label: "雙重策略角色", sub: "獨立產品 vs. 流程賦能", color: "var(--ochre)", soft: "var(--ochre-soft)" }
+    ];
+    const CMAP_EDGES = [
+      { from: "ai_attributes", to: "exercisable_options", label: "需吸收能力" },
+      { from: "exercisable_options", to: "tech_uncertainty", label: "負向調節" },
+      { from: "exercisable_options", to: "modal_uncertainty", label: "正向調節" },
+      { from: "exercisable_options", to: "comp_uncertainty", label: "正向調節" },
+      { from: "exercisable_options", to: "table_d1", label: "技術互補" },
+      { from: "tech_uncertainty", to: "dual_track", label: "定行使成本" },
+      { from: "modal_uncertainty", to: "dual_track", label: "定行使成本" },
+      { from: "comp_uncertainty", to: "dual_track", label: "定行使成本" },
+      { from: "table_d1", to: "dual_role", label: "定策略定位" },
+      { from: "dual_track", to: "dual_role", label: "投後整合" }
+    ];
+
+    const FLAWS_DATA = [
+      { id: "f1", isFlaw: true, text: "「內部自建 AI 與外部併購 AI 是互斥替代品：自己 AI 越專精，就越不需要去併購 AI 公司。」", why: "【為什麼這是致命謬誤？】Li et al. (2025) 376 筆併購實證完全相反（H1 β = +0.456*, p < 0.05）：AI 具備黑箱與自我學習特質，唯有內部先累積高 AI 專精與吸收能力，才能看懂並整合外部 AI 標的，把外部併購轉化為『可行使的成長選擇權（Make-to-Buy, pp. 2, 7–8）』。" },
+      { id: "f2", isFlaw: false, text: "「AI 具自主性、自我學習與黑箱不可窺探性，且具跨任務廣泛應用性，迥異於 RFID 等單一靜態技術。」", why: "【為什麼這句是正確的？】論文 p. 6 明確援引 Berente et al. (2021) 與 Hochreiter (2022)，以此區分 AI 與傳統靜態技術，說明為何需要實質選擇權視角。" },
+      { id: "f3", isFlaw: true, text: "「用傳統靜態淨現值（NPV）就能精準評估高變動 AI 併購的策略彈性，不需要實質選擇權框架。」", why: "【為什麼這是致命謬誤？】傳統 NPV 假設投資不可逆且未來現金流靜態可算，完全無法捕捉 AI 技術前沿劇烈變動下的『策略彈性』與『延遲／行使選擇權價值』（pp. 2, 4）。" },
+      { id: "f4", isFlaw: true, text: "「沒有內部 AI 基礎的公司，應該立刻去搶購最前沿、高度動態的 AI 標的來直接整合進核心業務。」", why: "【為什麼這是致命謬誤？】對低 AI 專精企業而言，缺乏吸收能力會讓高度動態的 AI 併購淪為『不可行使的選擇權（unexercisable options）』，貿然併入核心只會引發嚴重整合失敗（pp. 2, 8, 29–30）。" },
+      { id: "f5", isFlaw: false, text: "「實質選擇權是否行使，取決於標的內部不確定性所決定的行使成本是否低於預期報酬。」", why: "【為什麼這句是正確的？】這正是本文突破傳統 ROT 僅看財務波動、進而拆解三維度內部不確定性的核心機制（pp. 8–9）。" }
+    ];
+
+    const MATCH_LEFT = [
+      { id: "L1", title: "H1 內部 AI 專精（吸收能力）", sub: "將外部標的轉化為可行使選擇權" },
+      { id: "L2", title: "H2 技術不確定性（Technical）", sub: "技術仍在實驗期、易過時推升行使成本" },
+      { id: "L3", title: "H3 商業化模式不確定性（Modal）", sub: "技術能否走出象牙塔變成市場產品" },
+      { id: "L4", title: "H4 互補性不確定性（Complementarity）", sub: "技術整合與產品配置的歧義程度" }
+    ];
+    const MATCH_RIGHT = [
+      { id: "R3", matchLeft: "L3", title: "標的自我流動性（10-K 產品描述變動）｜正向調節 β = +0.405**", color: "var(--ochre)", soft: "var(--ochre-soft)", why: "【為什麼配對正確？】高自我流動性代表標的產品組合持續創新變動，證明其 AI 技術能走出象牙塔成功商業化，大幅降低模式不確定性與行使成本（H3, pp. 10–11, 21）。" },
+      { id: "R1", matchLeft: "L1", title: "買方 AI 專利佔比（AI Specialization）｜主效果正向 β = +0.456*", color: "var(--slate)", soft: "var(--slate-soft)", why: "【為什麼配對正確？】買方 AI 專利數÷總專利數代表內部 AI 專精與吸收能力，讓企業有能力辨識並整合外部 AI 標的，促成 Make-to-Buy 主效果（H1, pp. 7–8, 14）。" },
+      { id: "R4", matchLeft: "L4", title: "雙方 SIC 產品市場重疊度（Synopsys–Ansys）｜正向調節 β = +0.359*", color: "var(--sage)", soft: "var(--sage-soft)", why: "【為什麼配對正確？】如同 2024 年 Synopsys 收購 Ansys，雙方處於相同產品市場（高 SIC 重疊）能消除整合歧義、降低互補性不確定性，促使高 AI 專精買方積極出手（H4, pp. 11–12）。" },
+      { id: "R2", matchLeft: "L2", title: "標的 R&D 強度（研發費用÷營收）｜負向調節 β = −1.377*", color: "var(--terracotta)", soft: "var(--terracotta-soft)", why: "【為什麼配對正確？】高 R&D 強度意味標的技術仍在高度不確定的實驗前沿，推升選擇權行使成本，導致高 AI 專精買方顯著迴避甚至在高 R&D 時斜率反轉為負（H2, pp. 8–10, 23–24）。" }
+    ];
+
+    const SIM_QUIZ = [
+      {
+        q: "Q1. 當標的 R&D 強度非常高（+1 SD）時，買方 AI 專精程度對併購 AI 標的的邊際效果（Fig. 1）為什麼會反轉成負值？",
+        options: ["因為高 AI 專精公司沒錢買", "因為高 R&D 強度代表技術不確定性極高、易過時且大幅推升行使成本，有能力看懂技術風險的高 AI 專精買方反而會主動避開（95% CI = [−0.289, −0.007]）", "這只是統計誤差"],
+        answer: 1,
+        explain: "【為什麼選 B？】Fig. 1 (pp. 23–24) 是整篇論文最反直覺的實證亮點：高 AI 專精買方追求的是『行使成本低於預期報酬』的成長選擇權，看到仍在燒錢實驗期的標的會精準避險，而非盲目追高。"
+      },
+      {
+        q: "Q2. 論文為何以 10-K 產品描述的年變動度（標的自我流動性）衡量「商業化模式不確定性」？",
+        options: ["流動性越高代表標的現金越多", "產品描述年變動度越高，證明標的不只會發專利（象牙塔知識），而能持續把 AI 技術轉譯為可銷售產品，降低商業化失敗風險", "代表標的員工流動率高"],
+        answer: 1,
+        explain: "【為什麼選 B？】援引 Babina et al. (2024) 與 Hoberg et al. (2014) (pp. 10–11, 14)，自我流動性衡量的是『產品組合的動態創新力』，直接反映技術落地變現的能力。"
+      },
+      {
+        q: "Q3. 為什麼作者除了主 Logit 模型外，還要加做 cloglog、Heckman 兩階段與 RIR 內生性檢定？",
+        options: ["為了湊頁數", "cloglog 處理 AI(273) vs. 非 AI(103) 樣本不平衡；Heckman 修正自選擇偏誤；RIR 證明需 26%–40% 樣本有偏誤才會推翻結論，確保因果推論極度穩健", "因為主模型沒有顯著"],
+        answer: 1,
+        explain: "【為什麼選 B？】pp. 21, 24–28 透過五道嚴密穩健性防線，排除樣本不平衡、自選擇與遺漏變數疑慮，讓 H1–H4 的策略意涵站得極穩。"
+      }
+    ];
+
+    const BUCKET_CARDS = [
+      { id: "c1", title: "技術已成熟（低 R&D 強度）", desc: "研發已過實驗期，無須承擔高度技術過時風險。", target: "high", clue: "【為什麼屬高 AI 專精買方？】低技術不確定性大幅壓低行使成本，最利於高 AI 專精買方立即行使變現（H2, p. 10）。" },
+      { id: "c2", title: "產品落地快（高自我流動性）", desc: "10-K 顯示產品線持續商業化迭代，非象牙塔專利。", target: "high", clue: "【為什麼屬高 AI 專精買方？】低商業化模式不確定性讓買方能迅速接軌變現（H3, p. 11）。" },
+      { id: "c3", title: "同市場高度重疊（如 Synopsys–Ansys）", desc: "相同 SIC 市場，技術與客群整合歧義極低。", target: "high", clue: "【為什麼屬高 AI 專精買方？】低互補性不確定性消除投後整合摩擦（H4, pp. 11–12）。" },
+      { id: "c4", title: "不同細分 AI 類別（如 NLP 買 CV）", desc: "AI 專精較窄的企業藉併購異質 AI 類別擴張技術版圖。", target: "high", clue: "【為什麼屬高 AI 專精買方？】Table D1 (p. 27) 證實 AI 集中度越高越傾向併購不同 AI 類別（β = −0.50*）。" },
+      { id: "c5", title: "高 R&D 強度＋低自我流動性", desc: "仍在研發儲備期、產品線穩定的標的，適合當作長期學習選擇權。", target: "low", clue: "【為什麼屬低 AI 專精買方？】低 AI 專精買方缺乏即時消化動態 AI 的能力，買入研發儲備反而能換取長期學習時間（pp. 29–30）。" },
+      { id: "c6", title: "非重疊新市場（獨立運作）", desc: "與母體現有產品市場隔離，作為低 AI 專精企業的獨立試煉場。", target: "low", clue: "【為什麼屬低 AI 專精買方？】隔離既有核心業務可避免整合失敗拖垮母體，適合當作獨立試煉場（p. 30）。" }
+    ];
+
+    const RPG_SCENARIOS = [
+      {
+        id: "r1",
+        title: "交易拍板一：高 AI 專精（專長 NLP）的上市軟體集團，眼下有兩家 AI 標的二選一",
+        prompt: "甲標的：同處工業軟體市場、技術已商業化（低 R&D、高自我流動性），專長是電腦視覺（CV，與我方 NLP 互補）；乙標的：跨領域實驗室型新創（極高 R&D 強度、尚未商業化、完全不同市場）。你建議買哪家？",
+        choices: [
+          { label: "A. 收購甲標的：三維度不確定性皆低（行使成本最低），且 CV 與既有 NLP 形成互補擴張", ok: true, reply: "✅ 【為什麼這是滿分交易？】甲標的同時滿足『低技術不確定性(H2)＋低模式不確定性(H3)＋低互補不確定性(H4)』三大低行使成本條件，再加上符合 Table D1 (β = −0.50*)『同市場但異質 AI 細分類別互補』的黃金擴張公式！" },
+          { label: "B. 收購乙標的：高 R&D 強度代表最具未來潛力，趁早買下來直接併入核心部門", ok: false, reply: "❌ 【為什麼這樣會踩雷？】Fig. 1 實證已證明高 AI 專精買方在高 R&D 標的上斜率反轉為顯著負值；加上乙標的尚未商業化（象牙塔風險）又跨市場（整合歧義高），三維度不確定性全高會讓行使成本爆表！" }
+        ]
+      },
+      {
+        id: "r2",
+        title: "交易拍板二：零 AI 基礎的傳統製造子公司，想透過併購踏入 AI 領域",
+        prompt: "子公司總經理打算立刻收購一家產品變動極快、與現有產線高度重疊的 AI 公司，宣稱「一季內全面替換產線系統」。你如何給出實質選擇權建議？",
+        choices: [
+          { label: "A. 同意立刻收購並全面整合，才能追上產業 AI 浪潮", ok: false, reply: "❌ 【為什麼極度危險？】在低 AI 專精（低吸收能力）下，這類高度動態且牽動核心產線的 AI 標的屬於『不可行使的選擇權（unexercisable option, pp. 2, 8）』，硬吞極易導致核心產線癱瘓與整合失敗。" },
+          { label: "B. 建議先建立內部基礎 AI 團隊（Make-to-Buy），或改以『長期探索選擇權』思維收購高研發儲備、非核心重疊的標的獨立試煉，並先釐清要做流程賦能還是獨立產品", ok: true, reply: "✅ 【為什麼這是戰略正解？】完美結合『Make-to-Buy 累積吸收能力』、『低 AI 專精雙軌試煉劇本（pp. 29–30）』與『釐清獨立產品 vs. 流程賦能雙重角色（p. 31）』三大實務鐵律！" }
+        ]
+      }
+    ];
+
+    // Render 6-facet cards & Concept Map
+    function buildConceptCardHTML(c, openByDefault = false) {
+      return `
+        <details class="concept-card" ${openByDefault ? "open" : ""} data-concept-id="${c.id}">
+          <summary>
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="text-xs font-bold px-2 py-0.5 rounded" style="background:${c.soft};color:${c.color};border:1px solid ${c.color}">${c.tag}</span>
+              <span class="text-sm sm:text-base">${c.title}</span>
+            </div>
+            <span class="text-xs text-[var(--ink-muted)] shrink-0">展開六維拆解 ▾</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-xs sm:text-sm">
+            <div><span class="facet-badge" style="background:var(--ochre-soft);color:var(--ink-main)">b. 原話解釋（原文中譯）</span><div class="quote-box mt-1">${c.quote}</div></div>
+            <div><span class="facet-badge" style="background:var(--sage-soft);color:var(--ink-main)">c. 白話說明（口語版）</span><span>${c.plain}</span></div>
+            <div><span class="facet-badge" style="background:var(--slate-soft);color:var(--ink-main)">d. 背後推導與動機</span><span class="text-[var(--ink-muted)]">${c.rationale}</span></div>
+            <div><span class="facet-badge" style="background:var(--plum-soft);color:var(--ink-main)">e. 傳達的核心訊息</span><span class="font-semibold">${c.message}</span></div>
+            <div><span class="facet-badge" style="background:var(--terracotta-soft);color:var(--ink-main)">f. 跨場景應用發想</span><span class="text-[var(--ink-muted)]">${c.apply}</span></div>
+          </div>
+        </details>
+      `;
+    }
+    function renderConceptCards() {
+      [0, 1, 3, 4].forEach(actIdx => {
+        const container = document.getElementById(`concepts-act-${actIdx}`);
+        if (!container) return;
+        const list = CONCEPTS.filter(c => c.act === actIdx);
+        container.innerHTML = list.map((c, idx) => buildConceptCardHTML(c, idx === 0)).join("");
+      });
+    }
+
+    let activeMapNodeId = null;
+    function renderConceptMap() {
+      const edgesG = document.getElementById("cmap-edges"), nodesG = document.getElementById("cmap-nodes");
+      edgesG.innerHTML = ""; nodesG.innerHTML = "";
+      const nodeMap = {}; CMAP_NODES.forEach(n => { nodeMap[n.id] = n; });
+      const conn = new Set();
+      if (activeMapNodeId) { conn.add(activeMapNodeId); CMAP_EDGES.forEach(e => { if (e.from === activeMapNodeId) conn.add(e.to); if (e.to === activeMapNodeId) conn.add(e.from); }); }
+      CMAP_EDGES.forEach(e => {
+        const a = nodeMap[e.from], b = nodeMap[e.to];
+        const x1 = a.x + a.w, y1 = a.y + a.h/2, x2 = b.x, y2 = b.y + b.h/2, mx = (x1+x2)/2, my = (y1+y2)/2;
+        const isRel = activeMapNodeId && (e.from === activeMapNodeId || e.to === activeMapNodeId);
+        const cls = "cmap-edge" + (activeMapNodeId ? (isRel ? " hi" : " dim") : "");
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", isRel ? "var(--terracotta)" : "var(--line-ink)");
+        p.setAttribute("stroke-width", isRel ? "2.8" : "1.6"); p.setAttribute("stroke-dasharray", isRel ? "none" : "5 3");
+        p.setAttribute("marker-end", "url(#arrow)"); p.setAttribute("class", cls); edgesG.appendChild(p);
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t.setAttribute("x", mx); t.setAttribute("y", my - 4); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "10.5"); t.setAttribute("fill", "var(--ink-muted)"); t.setAttribute("class", cls); t.textContent = e.label; edgesG.appendChild(t);
+      });
+      CMAP_NODES.forEach(n => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "cmap-node" + (activeMapNodeId && !conn.has(n.id) ? " dim" : ""));
+        g.addEventListener("click", () => {
+          activeMapNodeId = activeMapNodeId === n.id ? null : n.id; renderConceptMap();
+          const d = document.getElementById("cmap-detail");
+          if (activeMapNodeId) { d.innerHTML = buildConceptCardHTML(CONCEPTS.find(x => x.id === activeMapNodeId), true); applyAnnotationsToContainer("cmap-detail"); }
+          else d.innerHTML = `<p class="text-xs text-[var(--ink-muted)]">👆 點擊上方概念地圖中的任一節點，即可高亮上下游關聯並展開六維拆解！</p>`;
+        });
+        const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        r.setAttribute("x", n.x); r.setAttribute("y", n.y); r.setAttribute("width", n.w); r.setAttribute("height", n.h); r.setAttribute("rx", "12");
+        r.setAttribute("fill", n.soft); r.setAttribute("stroke", activeMapNodeId === n.id ? "var(--terracotta)" : n.color); r.setAttribute("stroke-width", activeMapNodeId === n.id ? "3" : "1.8"); g.appendChild(r);
+        const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t1.setAttribute("x", n.x+n.w/2); t1.setAttribute("y", n.y+25); t1.setAttribute("text-anchor", "middle"); t1.setAttribute("font-size", "12.5"); t1.setAttribute("font-weight", "700"); t1.setAttribute("fill", "var(--ink-main)"); t1.textContent = n.label; g.appendChild(t1);
+        const t2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t2.setAttribute("x", n.x+n.w/2); t2.setAttribute("y", n.y+44); t2.setAttribute("text-anchor", "middle"); t2.setAttribute("font-size", "10"); t2.setAttribute("fill", "var(--ink-muted)"); t2.textContent = n.sub; g.appendChild(t2);
+        nodesG.appendChild(g);
+      });
+    }
+    document.getElementById("cmap-reset-btn").addEventListener("click", () => { activeMapNodeId = null; renderConceptMap(); document.getElementById("cmap-detail").innerHTML = `<p class="text-xs text-[var(--ink-muted)]">👆 點擊上方概念地圖中的任一節點，即可高亮上下游關聯並展開六維拆解！</p>`; });
+
+    // Annotation Engine
+    let pendingSelection = null, selectedHlColor = "ochre", inspectingHlId = null;
+    const hlToolbar = document.getElementById("hl-toolbar"), hlNoteInput = document.getElementById("hl-note-input"), hlInspector = document.getElementById("hl-inspector");
+    document.querySelectorAll(".hl-color-btn").forEach(btn => btn.addEventListener("click", () => { selectedHlColor = btn.dataset.color; document.querySelectorAll(".hl-color-btn").forEach(b => { b.style.borderWidth = b === btn ? "2.5px" : "1px"; }); }));
+    function findAnnotatableParent(node) { let c = node && node.nodeType === 3 ? node.parentElement : node; while (c && c !== document.body) { if (c.classList && c.classList.contains("annotatable") && c.id) return c; c = c.parentElement; } return null; }
+    function getOccurrenceIndex(container, range, text) { const pr = document.createRange(); pr.selectNodeContents(container); pr.setEnd(range.startContainer, range.startOffset); const b = pr.toString(); let i = 0, p = 0; while ((p = b.indexOf(text, p)) !== -1) { i++; p += text.length; } return i; }
+    function handleTextSelection() {
+      const sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+      const text = sel.toString().trim(); if (text.length < 2 || text.length > 260) return;
+      const range = sel.getRangeAt(0), container = findAnnotatableParent(range.commonAncestorContainer); if (!container) return;
+      const rect = range.getBoundingClientRect(); if (!rect.width && !rect.height) return;
+      pendingSelection = { actIdx: state.currentAct, containerId: container.id, exactText: text, occurrenceIndex: getOccurrenceIndex(container, range, text) };
+      hlToolbar.style.top = `${Math.max(70, Math.min(window.innerHeight - 165, rect.bottom + 8))}px`;
+      hlToolbar.style.left = `${Math.max(12, Math.min(window.innerWidth - 300, rect.left))}px`;
+      hlNoteInput.value = ""; hlInspector.classList.add("hidden"); hlToolbar.classList.remove("hidden");
+    }
+    document.addEventListener("mouseup", e => { if (hlToolbar.contains(e.target) || hlInspector.contains(e.target)) return; setTimeout(handleTextSelection, 10); });
+    let touchTimer = null;
+    document.addEventListener("selectionchange", () => { if (!("ontouchstart" in window)) return; clearTimeout(touchTimer); touchTimer = setTimeout(handleTextSelection, 350); });
+    document.getElementById("hl-cancel-btn").addEventListener("click", () => { hlToolbar.classList.add("hidden"); pendingSelection = null; window.getSelection()?.removeAllRanges(); });
+    document.getElementById("hl-save-btn").addEventListener("click", () => {
+      if (!pendingSelection) return;
+      state.annotations.push({ id: "hl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), ...pendingSelection, color: selectedHlColor, note: hlNoteInput.value.trim() });
+      hlToolbar.classList.add("hidden"); pendingSelection = null; window.getSelection()?.removeAllRanges(); applyAllAnnotations(); saveState();
+    });
+    function clearHighlightsIn(c) { c.querySelectorAll("mark.user-hl").forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); }); }
+    function wrapExactText(container, ann) {
+      const w = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null), nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
+      let seen = 0;
+      for (const tn of nodes) {
+        let idx = -1, st = 0;
+        while ((idx = tn.nodeValue.indexOf(ann.exactText, st)) !== -1) {
+          if (seen === ann.occurrenceIndex) {
+            const r = document.createRange(); r.setStart(tn, idx); r.setEnd(tn, idx + ann.exactText.length);
+            const m = document.createElement("mark"); m.className = `user-hl hl-${ann.color}` + (ann.note ? " hl-has-note" : ""); m.dataset.hlId = ann.id;
+            r.surroundContents(m); return true;
+          }
+          seen++; st = idx + ann.exactText.length;
+        }
+      }
+      return false;
+    }
+    function applyAnnotationsToContainer(id) { const el = document.getElementById(id); if (!el) return; clearHighlightsIn(el); state.annotations.filter(a => a.containerId === id).forEach(a => { try { wrapExactText(el, a); } catch {} }); }
+    function applyAllAnnotations() { document.querySelectorAll(".annotatable[id]").forEach(el => applyAnnotationsToContainer(el.id)); }
+    document.addEventListener("click", e => {
+      const mark = e.target.closest("mark.user-hl");
+      if (mark) {
+        e.stopPropagation(); const ann = state.annotations.find(a => a.id === mark.dataset.hlId); if (!ann) return;
+        inspectingHlId = ann.id; const rect = mark.getBoundingClientRect();
+        hlInspector.style.top = `${Math.max(70, Math.min(window.innerHeight - 190, rect.bottom + 8))}px`;
+        hlInspector.style.left = `${Math.max(12, Math.min(window.innerWidth - 300, rect.left))}px`;
+        document.getElementById("hl-insp-quote").textContent = `「${ann.exactText}」`;
+        document.getElementById("hl-insp-note").value = ann.note || "";
+        hlToolbar.classList.add("hidden"); hlInspector.classList.remove("hidden");
+      } else if (!hlInspector.contains(e.target) && !hlToolbar.contains(e.target)) hlInspector.classList.add("hidden");
+    });
+    document.getElementById("hl-insp-close").addEventListener("click", () => hlInspector.classList.add("hidden"));
+    document.getElementById("hl-insp-update").addEventListener("click", () => { const a = state.annotations.find(x => x.id === inspectingHlId); if (a) { a.note = document.getElementById("hl-insp-note").value.trim(); applyAllAnnotations(); saveState(); } hlInspector.classList.add("hidden"); });
+    document.getElementById("hl-insp-del").addEventListener("click", () => { state.annotations = state.annotations.filter(x => x.id !== inspectingHlId); applyAllAnnotations(); saveState(); hlInspector.classList.add("hidden"); });
+
+    const notesBtn = document.getElementById("notes-menu-btn"), notesPop = document.getElementById("notes-popover");
+    notesBtn.addEventListener("click", e => { e.stopPropagation(); savePop.classList.add("hidden"); const h = notesPop.classList.toggle("hidden"); notesBtn.setAttribute("aria-expanded", String(!h)); });
+    function renderNotesDrawer() {
+      document.getElementById("notes-count").textContent = String(state.annotations.length);
+      const list = document.getElementById("notes-list");
+      if (!state.annotations.length) { list.innerHTML = `<p class="text-[var(--ink-muted)] py-2">尚無反白附註。反白任意導讀或六維拆解卡文字即可新增！</p>`; return; }
+      list.innerHTML = "";
+      state.annotations.forEach(ann => {
+        const card = document.createElement("div"); card.className = "p-2.5 rounded-lg border border-[var(--line-pencil)] bg-[var(--paper-tint)] space-y-1";
+        card.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-bold text-[11px] px-1.5 py-0.5 rounded hl-${ann.color}">第 ${ann.actIdx+1} 幕</span><div class="flex gap-1.5"><button class="jump-hl text-[11px] underline text-[var(--slate)] font-semibold">定位</button><button class="del-hl text-[11px] underline text-[var(--terracotta)]">刪除</button></div></div><div class="italic">「${ann.exactText}」</div>${ann.note ? `<div class="text-[var(--ink-muted)]">✎ ${ann.note}</div>` : ""}`;
+        card.querySelector(".jump-hl").addEventListener("click", () => { notesPop.classList.add("hidden"); goAct(ann.actIdx); setTimeout(() => { document.querySelector(`mark[data-hl-id="${ann.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 120); });
+        card.querySelector(".del-hl").addEventListener("click", () => { state.annotations = state.annotations.filter(a => a.id !== ann.id); applyAllAnnotations(); saveState(); });
+        list.appendChild(card);
+      });
+    }
+
+    // Standard Acts 1-5 Mechanics
+    function goAct(idx) {
+      state.currentAct = idx;
+      document.querySelectorAll(".act-section").forEach((s, i) => s.classList.toggle("hidden", i !== idx));
+      document.querySelectorAll("#chapter-nav .nav-pill").forEach((b, i) => { b.classList.toggle("active", i === idx); if (i === idx) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (idx === 1) setTimeout(drawMatchLines, 60);
+      saveState();
+    }
+    document.querySelectorAll("#chapter-nav .nav-pill").forEach(b => b.addEventListener("click", () => goAct(Number(b.dataset.act))));
+
+    function renderAct1() {
+      const el = document.getElementById("flaw-list"); el.innerHTML = "";
+      FLAWS_DATA.forEach(item => {
+        const found = state.flawsFound.has(item.id);
+        const btn = document.createElement("button"); btn.className = "w-full text-left sketch-btn p-3.5 text-sm flex items-start justify-between gap-3";
+        if (found) { btn.style.background = "var(--sage-soft)"; btn.style.borderColor = "var(--sage)"; }
+        btn.innerHTML = `<span>${item.text}</span><span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded ${found ? "bg-[var(--sage)] text-white" : "bg-[var(--paper-tint)] text-[var(--ink-muted)]"}">${found ? "✓ 已揪出" : "點擊診斷"}</span>`;
+        btn.addEventListener("click", () => {
+          const fb = document.getElementById("flaw-feedback"); fb.classList.remove("hidden", "toast-shake"); void fb.offsetWidth;
+          fb.innerHTML = `<div class="font-bold">${item.isFlaw ? "🎯 揪出致命謬誤！" : "💡 這句其實符合論文原意！"}</div><div>${item.why}</div>`;
+          if (item.isFlaw) { state.flawsFound.add(item.id); fb.style.borderColor = "var(--sage)"; fb.style.background = "var(--sage-soft)"; renderAct1(); saveState(); }
+          else { fb.style.borderColor = "var(--ochre)"; fb.style.background = "var(--ochre-soft)"; fb.classList.add("toast-shake"); }
+        });
+        el.appendChild(btn);
+      });
+      document.getElementById("flaw-counter").textContent = `已揪出 ${state.flawsFound.size} / 3`;
+    }
+
+    let pickedLeftId = null;
+    function renderAct2() {
+      const lw = document.getElementById("match-left"), rw = document.getElementById("match-right"), mb = document.getElementById("match-mobile-banner");
+      lw.innerHTML = ""; rw.innerHTML = "";
+      if (pickedLeftId) { mb.textContent = `👇 已選取「${MATCH_LEFT.find(x => x.id === pickedLeftId).title}」，請點選下方對應變數與方向`; mb.classList.remove("hidden"); } else mb.classList.add("hidden");
+      MATCH_LEFT.forEach((item, idx) => {
+        const mR = state.matchedPairs[item.id], rObj = mR ? MATCH_RIGHT.find(r => r.id === mR) : null;
+        const c = document.createElement("div"); c.className = "match-card text-sm" + (pickedLeftId === item.id ? " picking" : "") + (rObj ? " matched" : ""); c.dataset.leftId = item.id;
+        if (rObj) { c.style.borderColor = rObj.color; c.style.background = rObj.soft; }
+        c.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-bold">${item.title}</span>${rObj ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full text-white" style="background:${rObj.color}">配對 #${idx+1}</span>` : ""}</div><div class="text-xs text-[var(--ink-muted)] mt-0.5">${item.sub}</div>`;
+        c.addEventListener("click", () => { if (rObj) return; pickedLeftId = pickedLeftId === item.id ? null : item.id; renderAct2(); });
+        lw.appendChild(c);
+      });
+      MATCH_RIGHT.forEach(item => {
+        const mL = Object.keys(state.matchedPairs).find(k => state.matchedPairs[k] === item.id);
+        const lIdx = mL ? MATCH_LEFT.findIndex(x => x.id === mL) : -1;
+        const c = document.createElement("div"); c.className = "match-card text-xs sm:text-sm" + (mL ? " matched" : ""); c.dataset.rightId = item.id;
+        if (mL) { c.style.borderColor = item.color; c.style.background = item.soft; }
+        c.innerHTML = `<div class="flex items-start justify-between gap-2"><span>${item.title}</span>${mL ? `<span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full text-white" style="background:${item.color}">配對 #${lIdx+1}</span>` : ""}</div>`;
+        c.addEventListener("click", () => {
+          if (mL || !pickedLeftId) return;
+          const clue = document.getElementById("match-clue"); clue.classList.remove("hidden", "toast-shake"); void clue.offsetWidth;
+          if (item.matchLeft === pickedLeftId) { state.matchedPairs[pickedLeftId] = item.id; pickedLeftId = null; clue.style.borderColor = "var(--sage)"; clue.style.background = "var(--sage-soft)"; clue.innerHTML = `<div class="font-bold text-[var(--sage)]">✓ 配對成功！</div><div>${item.why}</div>`; renderAct2(); saveState(); }
+          else { clue.style.borderColor = "var(--terracotta)"; clue.style.background = "var(--terracotta-soft)"; clue.innerHTML = `<div class="font-bold text-[var(--terracotta)]">↺ 還沒對上！</div><div>提示：技術→R&amp;D 負向(H2)、模式→自我流動性正向(H3)、互補→市場重疊正向(H4)。</div>`; clue.classList.add("toast-shake"); }
+        });
+        rw.appendChild(c);
+      });
+      document.getElementById("match-counter").textContent = `已配對 ${Object.keys(state.matchedPairs).length} / 4`;
+      requestAnimationFrame(drawMatchLines);
+    }
+    function drawMatchLines() {
+      const svg = document.getElementById("match-svg"); if (!svg || window.innerWidth < 768) return;
+      const sr = svg.getBoundingClientRect(); if (!sr.width || !sr.height) return;
+      svg.innerHTML = "";
+      Object.entries(state.matchedPairs).forEach(([lId, rId]) => {
+        const lEl = document.querySelector(`[data-left-id="${lId}"]`), rEl = document.querySelector(`[data-right-id="${rId}"]`), rObj = MATCH_RIGHT.find(r => r.id === rId);
+        if (!lEl || !rEl || !rObj) return;
+        const lr = lEl.getBoundingClientRect(), rr = rEl.getBoundingClientRect();
+        const y1 = lr.top + lr.height/2 - sr.top, y2 = rr.top + rr.height/2 - sr.top;
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", `M 0 ${y1} C ${sr.width*0.42} ${y1}, ${sr.width*0.58} ${y2}, ${sr.width} ${y2}`);
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", getComputedStyle(document.documentElement).getPropertyValue(rObj.color.slice(4,-1)).trim() || "#6A8270");
+        p.setAttribute("stroke-width", "2.6"); p.setAttribute("stroke-dasharray", "6 4"); p.setAttribute("stroke-linecap", "round");
+        svg.appendChild(p);
+      });
+    }
+    window.addEventListener("resize", drawMatchLines);
+
+    function renderOptSim() {
+      document.getElementById("rd-slider").value = String(state.rd);
+      document.getElementById("fl-slider").value = String(state.fl);
+      document.getElementById("ov-slider").value = String(state.ov);
+      document.getElementById("rd-val").textContent = state.rd ? "高（風險↑）" : "低（成熟✓）";
+      document.getElementById("fl-val").textContent = state.fl ? "高（落地✓）" : "低（象牙塔）";
+      document.getElementById("ov-val").textContent = state.ov ? "高（同市場✓）" : "低（跨市場）";
+      const score = (state.rd === 0 ? 1 : 0) + state.fl + state.ov;
+      const out = document.getElementById("opt-output");
+      if (score === 3) { out.style.borderColor = "var(--sage)"; out.style.background = "var(--sage-soft)"; out.innerHTML = `<div class="font-bold text-sm text-[var(--sage)]">🟢 黃金行使區（Exercise Cost ≪ Expected Payoff）</div><p class="text-xs mt-1">三維度內部不確定性全低！高 AI 專精企業將最積極行使這項 AI 併購成長選擇權（如 2024 年 Synopsys 收購 Ansys）。</p>`; }
+      else if (state.rd === 1 && score <= 1) { out.style.borderColor = "var(--terracotta)"; out.style.background = "var(--terracotta-soft)"; out.innerHTML = `<div class="font-bold text-sm text-[var(--terracotta)]">🔴 高度退縮區（Exercise Cost ≫ Expected Payoff）</div><p class="text-xs mt-1">高 R&amp;D 強度使高 AI 專精買方斜率反轉為顯著負值（Fig. 1），加上缺乏產品化或市場重疊，行使成本過高！</p>`; }
+      else { out.style.borderColor = "var(--ochre)"; out.style.background = "var(--ochre-soft)"; out.innerHTML = `<div class="font-bold text-sm text-[var(--ochre)]">🟡 條件觀望區（尚有 ${3-score} 項不確定性未消除）</div><p class="text-xs mt-1">實證顯示在低自我流動性（Fig. 2）或低市場重疊（Fig. 3）時，買方 AI 專精的主效果會變得不顯著，建議強化盡調。</p>`; }
+    }
+    ["rd","fl","ov"].forEach(k => document.getElementById(k+"-slider").addEventListener("input", e => { state[k] = Number(e.target.value); renderOptSim(); saveState(); }));
+
+    function renderAct3Quiz() {
+      const w = document.getElementById("sim-quiz"); w.innerHTML = "";
+      SIM_QUIZ.forEach((item, qi) => {
+        const solved = state.simSolved.has(qi);
+        const box = document.createElement("div"); box.className = "sketch-card-soft p-4 space-y-2.5";
+        box.innerHTML = `<div class="font-bold text-sm">${item.q}</div>`;
+        const ow = document.createElement("div"); ow.className = "space-y-1.5";
+        const fb = document.createElement("div"); fb.className = "text-xs p-3 rounded leading-relaxed " + (solved ? "bg-[var(--sage-soft)] border border-[var(--sage)]" : "hidden");
+        if (solved) fb.textContent = item.explain;
+        item.options.forEach((t, oi) => {
+          const b = document.createElement("button"); b.className = "w-full text-left sketch-btn text-xs sm:text-sm py-2 px-3";
+          if (solved && oi === item.answer) { b.style.background = "var(--sage-soft)"; b.style.borderColor = "var(--sage)"; }
+          b.textContent = t;
+          b.addEventListener("click", () => {
+            fb.classList.remove("hidden", "toast-shake"); void fb.offsetWidth;
+            if (oi === item.answer) { state.simSolved.add(qi); renderAct3Quiz(); saveState(); }
+            else { fb.style.background = "var(--terracotta-soft)"; fb.style.border = "1px solid var(--terracotta)"; fb.textContent = "↺ 再核對上方實證數據與選擇權模擬器！"; fb.classList.add("toast-shake"); }
+          });
+          ow.appendChild(b);
+        });
+        box.appendChild(ow); box.appendChild(fb); w.appendChild(box);
+      });
+      document.getElementById("sim-counter").textContent = `診斷 ${state.simSolved.size} / ${SIM_QUIZ.length}`;
+    }
+
+    let selectedCardId = null;
+    function updateBucketHighlights() {
+      const b = document.getElementById("bucket-selection-banner"), zones = document.querySelectorAll(".drop-zone");
+      if (selectedCardId) { b.textContent = `👇 已選取「${BUCKET_CARDS.find(c => c.id === selectedCardId).title}」，請點選下方對應買方類型`; b.classList.remove("hidden"); zones.forEach(z => z.classList.add("ready-target")); }
+      else { b.classList.add("hidden"); zones.forEach(z => z.classList.remove("ready-target")); }
+    }
+    function attemptDrop(cardId, key) {
+      const card = BUCKET_CARDS.find(c => c.id === cardId); if (!card) return;
+      const clue = document.getElementById("bucket-clue"); clue.classList.remove("hidden", "toast-shake"); void clue.offsetWidth;
+      if (card.target === key) { state.bucketPlaced[cardId] = key; selectedCardId = null; clue.style.borderColor = "var(--sage)"; clue.style.background = "var(--sage-soft)"; clue.innerHTML = `<strong>✓ 分流正確！</strong> ${card.clue}`; renderAct4(); saveState(); }
+      else { selectedCardId = null; clue.style.borderColor = "var(--terracotta)"; clue.style.background = "var(--terracotta-soft)"; clue.innerHTML = `<strong>↺ 再想想：</strong> ${card.clue}`; clue.classList.add("toast-shake"); renderAct4(); }
+    }
+    function renderAct4() {
+      const pool = document.getElementById("bucket-pool"); pool.innerHTML = "";
+      document.querySelectorAll(".drop-zone .bucket-items").forEach(e => { e.innerHTML = ""; });
+      let count = 0;
+      BUCKET_CARDS.forEach(card => {
+        const pk = state.bucketPlaced[card.id];
+        if (pk) {
+          count++;
+          const zi = document.querySelector(`.drop-zone[data-bucket="${pk}"] .bucket-items`);
+          if (zi) { const ch = document.createElement("div"); ch.className = "p-2 rounded bg-[var(--paper-card)] border border-[var(--sage)] text-xs"; ch.innerHTML = `<strong class="text-[var(--sage)]">✓ ${card.title}</strong><div class="text-[var(--ink-muted)] mt-0.5">${card.desc}</div>`; zi.appendChild(ch); }
+        } else {
+          const el = document.createElement("div"); el.className = "drag-card text-xs sm:text-sm" + (selectedCardId === card.id ? " selected" : "");
+          el.draggable = true; el.innerHTML = `<div class="font-bold">${card.title}</div><div class="text-xs text-[var(--ink-muted)] mt-0.5">${card.desc}</div>`;
+          el.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", card.id); selectedCardId = card.id; updateBucketHighlights(); });
+          el.addEventListener("dragend", () => { selectedCardId = null; updateBucketHighlights(); });
+          el.addEventListener("click", () => { selectedCardId = selectedCardId === card.id ? null : card.id; renderAct4(); });
+          pool.appendChild(el);
+        }
+      });
+      document.getElementById("bucket-counter").textContent = `已歸檔 ${count} / ${BUCKET_CARDS.length}`;
+      updateBucketHighlights();
+    }
+    document.querySelectorAll(".drop-zone").forEach(z => {
+      z.addEventListener("dragover", e => { e.preventDefault(); z.classList.add("drag-over"); });
+      z.addEventListener("dragleave", () => z.classList.remove("drag-over"));
+      z.addEventListener("drop", e => { e.preventDefault(); z.classList.remove("drag-over"); const id = e.dataTransfer.getData("text/plain") || selectedCardId; if (id) attemptDrop(id, z.dataset.bucket); });
+      z.addEventListener("click", () => { if (selectedCardId) attemptDrop(selectedCardId, z.dataset.bucket); });
+    });
+
+    function renderAct5() {
+      const w = document.getElementById("rpg-container"); w.innerHTML = ""; let ok = 0;
+      RPG_SCENARIOS.forEach(sc => {
+        const ci = state.rpgAnswers[sc.id], co = typeof ci === "number" ? sc.choices[ci] : null;
+        if (co && co.ok) ok++;
+        const card = document.createElement("div"); card.className = "sketch-card-soft p-4 space-y-3";
+        card.innerHTML = `<div class="font-bold text-base">${sc.title}</div><p class="text-sm text-[var(--ink-muted)]">${sc.prompt}</p>`;
+        const btns = document.createElement("div"); btns.className = "space-y-2";
+        sc.choices.forEach((ch, idx) => {
+          const b = document.createElement("button"); b.className = "w-full text-left sketch-btn text-xs sm:text-sm py-2.5 px-3.5";
+          if (ci === idx) { b.style.background = ch.ok ? "var(--sage-soft)" : "var(--terracotta-soft)"; b.style.borderColor = ch.ok ? "var(--sage)" : "var(--terracotta)"; }
+          b.textContent = ch.label;
+          b.addEventListener("click", () => { state.rpgAnswers[sc.id] = idx; renderAct5(); saveState(); });
+          btns.appendChild(b);
+        });
+        card.appendChild(btns);
+        if (co) { const fb = document.createElement("div"); fb.className = "p-3.5 rounded text-xs sm:text-sm border leading-relaxed"; fb.style.background = co.ok ? "var(--sage-soft)" : "var(--terracotta-soft)"; fb.style.borderColor = co.ok ? "var(--sage)" : "var(--terracotta)"; fb.textContent = co.reply; card.appendChild(fb); }
+        w.appendChild(card);
+      });
+      document.getElementById("rpg-counter").textContent = `已拍板 ${ok} / ${RPG_SCENARIOS.length}`;
+    }
+
+    function updateMarkdownPreview() {
+      const c = Array.from(document.querySelectorAll(".md-opt:checked")).map(e => e.value);
+      const out = ["# AI 併購的實質選擇權｜Li, Boivie, McNamara & Tang (2025, JMS) 深度筆記\n"];
+      if (c.includes("rot")) {
+        out.push("## 1. 實質選擇權核心邏輯（Make-to-Buy）",
+          "- **AI 獨特屬性**：自主性、自我學習、黑箱不可窺探性＋廣泛應用性。",
+          "- **內部 AI 專精＝吸收能力**：把外部 AI 標的轉化為「可行使的成長選擇權」，而非替代併購。",
+          "- **三維度內部不確定性**：技術（Target R&D）、商業化模式（Target Self-Fluidity）、互補性（Product Market Overlap）決定行使成本。\n");
+      }
+      if (c.includes("emp")) {
+        out.push("## 2. 實證結果（2004–2015，N = 376，USPTO AIPD）",
+          "- **H1**：AI Specialization → AI Acquisition（β = +0.456*, p < 0.05）",
+          "- **H2**：× Target R&D Intensity（β = −1.377*, p < 0.05；高 R&D 時斜率反轉為負）",
+          "- **H3**：× Target Self-Fluidity（β = +0.405**, p < 0.01）",
+          "- **H4**：× Product Market Overlap（β = +0.359*, p < 0.05；例：Synopsys–Ansys）",
+          "- **Table D1**：AI 集中度越高，越傾向併購不同類別 AI 專利（β = −0.50*）。\n");
+      }
+      if (c.includes("playbook")) {
+        out.push("## 3. 雙軌 M&A 劇本與盡調清單",
+          "- **高 AI 專精買方**：買低 R&D＋高自我流動性＋高市場重疊（＋互補 AI 細分類別），迅速變現。",
+          "- **低 AI 專精買方**：買高 R&D 儲備＋低自我流動性＋非重疊市場，當作獨立長期學習試煉場。",
+          "- **策略定位**：併購前先釐清目標是「獨立終端產品」還是「流程賦能工具」。\n");
+      }
+      if (c.includes("myNotes") && state.annotations.length) {
+        out.push("## 4. 我的個人反白與附註筆記");
+        state.annotations.forEach((a, i) => { out.push(`${i+1}. **[第 ${a.actIdx+1} 幕]** 「${a.exactText}」${a.note ? `\n   - 附註：${a.note}` : ""}`); });
+      }
+      document.getElementById("md-preview").value = out.join("\n");
+    }
+    document.querySelectorAll(".md-opt").forEach(cb => cb.addEventListener("change", updateMarkdownPreview));
+    document.getElementById("btn-copy-md").addEventListener("click", async () => { const t = document.getElementById("md-preview").value, s = document.getElementById("md-status"); try { await navigator.clipboard.writeText(t); s.textContent = "✓ 已複製！"; } catch { document.getElementById("md-preview").select(); document.execCommand("copy"); s.textContent = "✓ 已複製！"; } setTimeout(() => { s.textContent = ""; }, 2500); });
+    document.getElementById("btn-dl-md").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([document.getElementById("md-preview").value], { type: "text/markdown;charset=utf-8" })); a.download = "li_2025_deep_notes.md"; a.click(); });
+
+    function updateProgressUI() {
+      const flags = [state.flawsFound.size >= 3, Object.keys(state.matchedPairs).length >= 4, state.simSolved.size >= SIM_QUIZ.length, Object.keys(state.bucketPlaced).length >= BUCKET_CARDS.length, RPG_SCENARIOS.every(sc => typeof state.rpgAnswers[sc.id] === "number" && sc.choices[state.rpgAnswers[sc.id]].ok)];
+      document.getElementById("overall-progress-badge").textContent = `進度 ${flags.filter(Boolean).length} / 5 幕`;
+      flags.forEach((d, i) => { document.querySelector(`#chapter-nav .nav-pill[data-act="${i}"]`)?.classList.toggle("done", d); document.getElementById(`badge-act-${i}`)?.classList.toggle("hidden", !d); });
+    }
+    function applyTheme() { const dark = state.theme === "dark"; document.documentElement.classList.toggle("dark-sketch", dark); document.getElementById("theme-toggle").textContent = dark ? "☀️ 暖色紙" : "🌙 夜讀紙"; setTimeout(drawMatchLines, 50); }
+    document.getElementById("theme-toggle").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); });
+
+    const saveBtn = document.getElementById("save-menu-btn"), savePop = document.getElementById("save-popover"), saveFb = document.getElementById("save-feedback");
+    saveBtn.addEventListener("click", e => { e.stopPropagation(); notesPop.classList.add("hidden"); const h = savePop.classList.toggle("hidden"); saveBtn.setAttribute("aria-expanded", String(!h)); });
+    document.addEventListener("click", e => {
+      if (!savePop.contains(e.target) && e.target !== saveBtn) { savePop.classList.add("hidden"); saveBtn.setAttribute("aria-expanded", "false"); }
+      if (!notesPop.contains(e.target) && e.target !== notesBtn) { notesPop.classList.add("hidden"); notesBtn.setAttribute("aria-expanded", "false"); }
+    });
+    document.getElementById("btn-copy-link").addEventListener("click", async () => { try { history.replaceState(null, "", "#s=" + encodeURIComponent(encodeHash(state))); await navigator.clipboard.writeText(location.href); saveFb.textContent = "✓ 已複製含進度與附註的連結！"; } catch { saveFb.textContent = "✓ 已更新網址列。"; } });
+    document.getElementById("btn-export-json").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(serializeState(state), null, 2)], { type: "application/json" })); a.download = "li_2025_progress_notes.json"; a.click(); saveFb.textContent = "✓ 已匯出。"; });
+    document.getElementById("input-import-json").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { state = deserializeState(JSON.parse(r.result)); initAll(); saveState(); saveFb.textContent = "✓ 已載入！"; } catch { saveFb.textContent = "⚠ 格式無效。"; } }; r.readAsText(f); });
+    document.getElementById("btn-reset-all").addEventListener("click", () => { if (!confirm("確定重置全部進度與反白附註嗎？")) return; state = createDefaultState(); try { localStorage.removeItem(STORAGE_KEY); } catch {} history.replaceState(null, "", location.pathname + location.search); initAll(); saveState(); saveFb.textContent = "↺ 已重置。"; });
+
+    function initAll() { applyTheme(); renderConceptCards(); renderConceptMap(); renderAct1(); renderAct2(); renderOptSim(); renderAct3Quiz(); renderAct4(); renderAct5(); applyAllAnnotations(); renderNotesDrawer(); updateMarkdownPreview(); goAct(state.currentAct); updateProgressUI(); }
+    initAll();
+  </script>
+</body>
+</html>
