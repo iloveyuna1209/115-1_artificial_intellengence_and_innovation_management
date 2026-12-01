@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 賦能開放式創新（深度導讀版）｜Broekhuizen et al. (2023, JBR)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper-bg: #F6F3EB; --paper-card: #FCFBF7; --paper-tint: #EFECE2;
+      --ink-main: #35322D; --ink-muted: #645F57; --ink-light: #928B80;
+      --line-pencil: #CFC8B8; --line-ink: #4A453E;
+      --sage: #6A8270; --sage-soft: #E4ECE5;
+      --terracotta: #B67463; --terracotta-soft: #F4E5E0;
+      --slate: #61798A; --slate-soft: #E2EAF0;
+      --ochre: #BC9C5E; --ochre-soft: #F4ECD7;
+      --plum: #877283; --plum-soft: #ECE5EB;
+    }
+    html.dark-sketch {
+      --paper-bg: #22211E; --paper-card: #2B2925; --paper-tint: #35322C;
+      --ink-main: #EAE4D7; --ink-muted: #BEB7A9; --ink-light: #8D867A;
+      --line-pencil: #4E4A42; --line-ink: #A8A090;
+      --sage: #8EA694; --sage-soft: #2A362D;
+      --terracotta: #D18E7D; --terracotta-soft: #3E2B26;
+      --slate: #89A3B8; --slate-soft: #26333D;
+      --ochre: #D6B97E; --ochre-soft: #3C3423;
+      --plum: #B099AC; --plum-soft: #372D36;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; overflow-x: hidden; background-color: var(--paper-bg); color: var(--ink-main);
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, sans-serif;
+      line-height: 1.78;
+      background-image: radial-gradient(var(--line-pencil) 0.85px, transparent 0.85px),
+        linear-gradient(to bottom, transparent 31px, rgba(160, 150, 130, 0.08) 32px);
+      background-size: 24px 24px, 100% 32px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-hand { font-family: "Kaiti TC", "DFKai-SB", "BiauKai", "Noto Serif TC", Georgia, serif; letter-spacing: 0.02em; }
+    .sketch-card {
+      background: var(--paper-card); border: 1.8px solid var(--line-ink);
+      border-radius: 22px 6px 18px 8px / 7px 20px 6px 22px;
+      box-shadow: 3px 4px 0px rgba(53, 50, 45, 0.11); position: relative;
+    }
+    html.dark-sketch .sketch-card { box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.35); }
+    .sketch-card-soft { background: var(--paper-tint); border: 1.4px dashed var(--line-pencil); border-radius: 14px 5px 16px 6px / 6px 15px 5px 14px; }
+    .washi-tape { position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-1.5deg); width: 112px; height: 22px; background: var(--ochre-soft); border: 1px solid var(--ochre); opacity: 0.88; border-radius: 2px; pointer-events: none; }
+    .ink-stamp { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 1.8px solid var(--sage); color: var(--sage); background: var(--sage-soft); border-radius: 999px; font-size: 0.78rem; font-weight: 700; transform: rotate(-2deg); }
+    .term { background: var(--ochre-soft); color: var(--ink-main); padding: 0.06em 0.36em; border-radius: 5px 2px 6px 2px; border-bottom: 1.6px dotted var(--ochre); font-weight: 600; }
+    .term-sage { background: var(--sage-soft); border-bottom-color: var(--sage); }
+    .term-slate { background: var(--slate-soft); border-bottom-color: var(--slate); }
+    .term-terra { background: var(--terracotta-soft); border-bottom-color: var(--terracotta); }
+    .term-plum { background: var(--plum-soft); border-bottom-color: var(--plum); }
+    .cite { font-size: 0.82em; color: var(--ink-muted); font-style: italic; }
+
+    .sketch-btn, .drag-card, .drop-zone, .match-card { touch-action: manipulation; }
+    .sketch-btn {
+      background: var(--paper-card); color: var(--ink-main); border: 1.6px solid var(--line-ink);
+      border-radius: 12px 4px 10px 5px / 5px 11px 4px 12px;
+      box-shadow: 2px 2.5px 0px rgba(53, 50, 45, 0.14); padding: 0.48rem 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .sketch-btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3.5px 0px rgba(53, 50, 45, 0.18); }
+    .sketch-btn-primary { background: var(--sage); color: #FCFBF7; border-color: var(--line-ink); }
+    html.dark-sketch .sketch-btn-primary { color: #1F1E1B; }
+
+    #chapter-nav { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    #chapter-nav::-webkit-scrollbar { display: none; }
+    .nav-pill { white-space: nowrap; flex-shrink: 0; padding: 0.42rem 0.85rem; border-radius: 14px 4px 12px 5px; border: 1.5px solid var(--line-pencil); background: var(--paper-card); color: var(--ink-muted); font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .nav-pill.active { border-color: var(--line-ink); background: var(--ink-main); color: var(--paper-card); }
+    .nav-pill.done:not(.active) { border-color: var(--sage); background: var(--sage-soft); color: var(--ink-main); }
+
+    .drag-card { background: var(--paper-card); border: 1.6px solid var(--line-ink); border-radius: 10px 4px 12px 4px; padding: 0.65rem 0.8rem; cursor: grab; user-select: none; }
+    .drag-card.selected { border: 2.2px solid var(--terracotta); background: var(--terracotta-soft); transform: translateY(-2px); }
+    .drop-zone { border: 1.8px dashed var(--line-pencil); border-radius: 14px 5px 14px 6px; background: var(--paper-tint); min-height: 120px; padding: 0.7rem; transition: all 0.18s ease; }
+    .drop-zone.ready-target { border: 2px dashed var(--terracotta); background: var(--terracotta-soft); cursor: pointer; }
+    .drop-zone.drag-over { border-style: solid; border-color: var(--sage); background: var(--sage-soft); }
+
+    .match-card { border: 1.6px solid var(--line-ink); border-radius: 11px 4px 12px 5px; background: var(--paper-card); padding: 0.7rem 0.85rem; cursor: pointer; }
+    .match-card.picking { border-color: var(--terracotta); background: var(--terracotta-soft); }
+    .match-card.matched { border-width: 2px; }
+
+    input[type="range"].sketch-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; background: var(--line-pencil); outline: none; }
+    input[type="range"].sketch-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--sage); border: 2px solid var(--line-ink); cursor: pointer; }
+    @media (pointer: coarse) { input[type="range"].sketch-slider::-webkit-slider-thumb { width: 28px; height: 28px; } }
+
+    .bridge-banner { border-left: 4px solid var(--slate); background: var(--slate-soft); padding: 0.75rem 1rem; border-radius: 0 10px 10px 0; font-size: 0.94rem; }
+    .quote-box { border-left: 3px solid var(--ochre); background: var(--paper-card); padding: 0.55rem 0.85rem; font-family: Georgia, "Noto Serif TC", serif; font-size: 0.86rem; font-style: italic; color: var(--ink-muted); border-radius: 0 8px 8px 0; }
+
+    details.concept-card { background: var(--paper-tint); border: 1.5px solid var(--line-pencil); border-radius: 14px 5px 15px 6px; padding: 0.75rem 1rem; }
+    details.concept-card[open] { border-color: var(--line-ink); background: var(--paper-card); }
+    details.concept-card summary { cursor: pointer; list-style: none; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    details.concept-card summary::-webkit-details-marker { display: none; }
+    .facet-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 7px; border-radius: 5px; margin-right: 6px; }
+
+    .cmap-node { cursor: pointer; transition: opacity 0.2s ease; }
+    .cmap-node:hover rect { stroke-width: 2.8; }
+    .cmap-node.dim { opacity: 0.35; }
+    .cmap-edge { transition: opacity 0.2s ease, stroke-width 0.2s ease; }
+    .cmap-edge.dim { opacity: 0.18; }
+    .cmap-edge.hi { stroke-width: 2.8; opacity: 1; }
+
+    mark.user-hl { padding: 0.05em 0.15em; border-radius: 4px; cursor: pointer; color: inherit; border-bottom: 2px solid rgba(53, 50, 45, 0.35); }
+    mark.hl-ochre { background: rgba(214, 185, 126, 0.48); border-bottom-color: var(--ochre); }
+    mark.hl-sage { background: rgba(142, 166, 148, 0.42); border-bottom-color: var(--sage); }
+    mark.hl-terra { background: rgba(209, 142, 125, 0.44); border-bottom-color: var(--terracotta); }
+    mark.hl-plum { background: rgba(176, 153, 172, 0.44); border-bottom-color: var(--plum); }
+    mark.hl-has-note::after { content: "✎"; font-size: 0.72em; margin-left: 2px; vertical-align: super; opacity: 0.75; }
+
+    .toast-shake { animation: shake 0.34s ease; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    @media print { header, #chapter-nav, .no-print, #hl-toolbar, #hl-inspector { display: none !important; } body { background: #fff !important; color: #111 !important; } }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <header class="sticky top-0 z-40 border-b border-[var(--line-pencil)] bg-[var(--paper-bg)]/95 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--ochre-soft)] text-[var(--ink-main)] border border-[var(--ochre)]">Broekhuizen et al. (2023, JBR)</span>
+          <span id="overall-progress-badge" class="text-xs font-semibold text-[var(--ink-muted)]">進度 0 / 5 幕</span>
+        </div>
+        <h1 class="font-hand text-lg sm:text-xl font-bold truncate mt-0.5">AI 賦能開放式創新：3×3 九大角色與雙熱力圖策略</h1>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
+        <button id="theme-toggle" class="sketch-btn text-xs sm:text-sm py-1.5 px-2.5">🌙 夜讀紙</button>
+        <button id="notes-menu-btn" class="sketch-btn text-xs sm:text-sm py-1.5 px-2.5" aria-expanded="false">🖍️ 附註 (<span id="notes-count">0</span>)</button>
+        <button id="save-menu-btn" class="sketch-btn text-xs sm:text-sm py-1.5 px-2.5" aria-expanded="false">💾 進度</button>
+
+        <div id="notes-popover" class="hidden absolute right-0 top-12 w-80 sm:w-96 max-h-[70vh] overflow-y-auto sketch-card p-3.5 z-50 text-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--line-pencil)] pb-2">
+            <span class="font-bold">🖍️ 我的反白與附註筆記</span>
+            <span class="text-[11px] text-[var(--ink-muted)]">反白任意內文即可新增</span>
+          </div>
+          <div id="notes-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div id="save-popover" class="hidden absolute right-0 top-12 w-72 sketch-card p-3.5 z-50 text-sm">
+          <div class="flex items-center justify-between border-b border-[var(--line-pencil)] pb-2 mb-2.5">
+            <span class="font-bold">進度與附註保存</span>
+            <span id="storage-status" class="text-xs font-semibold text-[var(--sage)]">✓ 已自動存檔</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button id="btn-copy-link" class="sketch-btn text-left text-xs py-2">🔗 複製含進度與附註的連結</button>
+            <button id="btn-export-json" class="sketch-btn text-left text-xs py-2">⬇️ 匯出進度＋附註 (.json)</button>
+            <label class="sketch-btn text-left text-xs py-2 cursor-pointer block">⬆️ 載入進度＋附註 (.json)<input id="input-import-json" type="file" accept="application/json" class="hidden" /></label>
+            <button id="btn-reset-all" class="sketch-btn text-left text-xs py-2 text-[var(--terracotta)] border-[var(--terracotta)]">↺ 重置全部進度與附註</button>
+          </div>
+          <p id="save-feedback" class="text-xs text-[var(--ink-muted)] mt-2 min-h-[1rem]"></p>
+        </div>
+      </div>
+    </div>
+
+    <nav id="chapter-nav" class="max-w-5xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto">
+      <button class="nav-pill" data-act="0">第 1 幕｜三大管理職能</button>
+      <button class="nav-pill" data-act="1">第 2 幕｜啟動與開發六角色</button>
+      <button class="nav-pill" data-act="2">第 3 幕｜實現與九宮格實戰</button>
+      <button class="nav-pill" data-act="3">第 4 幕｜雙熱力圖診斷法</button>
+      <button class="nav-pill" data-act="4">第 5 幕｜暗面、故事總複習與概念地圖</button>
+    </nav>
+  </header>
+
+  <!-- Highlight Toolbar & Inspector -->
+  <div id="hl-toolbar" class="hidden fixed z-50 sketch-card p-2.5 shadow-lg w-72 text-xs space-y-2 no-print">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-bold">🖍️ 反白所選文字</span>
+      <div class="flex items-center gap-1.5">
+        <button class="hl-color-btn w-5 h-5 rounded-full border-2 border-[var(--line-ink)]" data-color="ochre" style="background:var(--ochre-soft)"></button>
+        <button class="hl-color-btn w-5 h-5 rounded-full border border-[var(--line-ink)]" data-color="sage" style="background:var(--sage-soft)"></button>
+        <button class="hl-color-btn w-5 h-5 rounded-full border border-[var(--line-ink)]" data-color="terra" style="background:var(--terracotta-soft)"></button>
+        <button class="hl-color-btn w-5 h-5 rounded-full border border-[var(--line-ink)]" data-color="plum" style="background:var(--plum-soft)"></button>
+      </div>
+    </div>
+    <input id="hl-note-input" type="text" placeholder="輸入你的附註想法（可留空）..." class="w-full px-2.5 py-1.5 rounded border border-[var(--line-pencil)] bg-[var(--paper-tint)] text-[var(--ink-main)] text-xs" />
+    <div class="flex justify-end gap-1.5">
+      <button id="hl-cancel-btn" class="sketch-btn text-xs py-1 px-2">取消</button>
+      <button id="hl-save-btn" class="sketch-btn sketch-btn-primary text-xs py-1 px-2.5">✓ 儲存反白</button>
+    </div>
+  </div>
+
+  <div id="hl-inspector" class="hidden fixed z-50 sketch-card p-3 shadow-lg w-72 text-xs space-y-2 no-print">
+    <div class="flex items-center justify-between border-b border-[var(--line-pencil)] pb-1.5">
+      <span class="font-bold">✎ 反白附註內容</span>
+      <button id="hl-insp-close" class="text-[var(--ink-muted)] font-bold px-1">✕</button>
+    </div>
+    <div id="hl-insp-quote" class="text-[11px] italic text-[var(--ink-muted)] line-clamp-2"></div>
+    <textarea id="hl-insp-note" rows="2" class="w-full p-2 rounded border border-[var(--line-pencil)] bg-[var(--paper-tint)] text-[var(--ink-main)] text-xs" placeholder="新增或修改附註..."></textarea>
+    <div class="flex justify-between items-center">
+      <button id="hl-insp-del" class="sketch-btn text-xs py-1 px-2 text-[var(--terracotta)] border-[var(--terracotta)]">🗑️ 刪除反白</button>
+      <button id="hl-insp-update" class="sketch-btn sketch-btn-primary text-xs py-1 px-2.5">儲存修改</button>
+    </div>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+    <div class="text-xs text-[var(--ink-muted)] px-1 no-print">
+      💡 <strong>閱讀提示</strong>：反白任意內文即可加上彩色螢光筆與個人附註（自動存檔並可匯出成 Markdown）；點開「六維深度拆解卡」可看原文中譯、口語白話、推導動機與跨場景套用。
+    </div>
+
+    <!-- ACT 1 -->
+    <section id="act-0" class="act-section space-y-6">
+      <div class="bridge-banner">
+        <strong>🎬 論文真實現場開場｜2017–2022 年全球企業 AI 採用翻倍的悖論：</strong>
+        根據 <strong>McKinsey 2022 全球調查</strong>，企業採用 AI 的比例五年內翻了一倍，但絕大多數企業卻依然「看不出商業價值」！六位來自荷蘭 Groningen、VU Amsterdam、Open University 與哥本哈根商學院的學者（<strong>Broekhuizen 等人, 2023</strong>）指出：過去大家都把 AI 放在審計、HR、供應鏈等結構化任務，卻忽略了像 <strong>Nestlé 與 General Mills 聯合研發合資企業</strong>這類高度非結構化、跨組織邊界的<strong>開放式創新（Open Innovation, OI）</strong>。於是他們展開一場系統性拆解，找出 AI 究竟在 OI 裡「何時、如何」創造價值！
+      </div>
+
+      <article id="art-0" class="annotatable sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">Act 1 · 先學｜OI 生產力與三大管理職能 (pp. 1–4, Tables 1–2)</span>
+          <span id="badge-act-0" class="ink-stamp hidden">✓ 第 1 幕通關</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">跳脫「技術玩具」思維：用 Mapping、Coordinating、Controlling 撐起執行空間</h2>
+
+        <p>
+          作者延伸雙鑽石架構（問題空間＋解法空間），新增第三個<strong>執行空間（execution space）</strong><span class="cite">(p. 3)</span>，並借鏡管理學經典（Fayol, 1916），把 AI 重新定義為執行<strong>繪圖（Mapping）</strong>、<strong>協調（Coordinating）</strong>與<strong>控制（Controlling）</strong>三大管理職能的系統，核心目標是拉升<strong>OI 生產力</strong>（創新產出價值 ÷ 投入資源）<span class="cite">(p. 2)</span>。
+        </p>
+
+        <div id="concepts-act-0" class="space-y-3 pt-1"></div>
+      </article>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 1：揪出企業導入 AI 的 3 個迷思（含完整因果詳解）</span>
+            <h3 class="font-hand text-xl font-bold">點選違背 Broekhuizen et al. (2023) 觀點的 3 句話</h3>
+          </div>
+          <span id="flaw-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">已揪出 0 / 3</span>
+        </div>
+        <div id="flaw-list" class="space-y-2.5"></div>
+        <div id="flaw-feedback" class="hidden sketch-card-soft p-4 text-sm space-y-1.5"></div>
+      </div>
+
+      <div class="flex justify-end"><button class="sketch-btn sketch-btn-primary" onclick="goAct(1)">前往第 2 幕：啟動與開發六大真實 AI 角色 →</button></div>
+    </section>
+
+    <!-- ACT 2 -->
+    <section id="act-1" class="act-section hidden space-y-6">
+      <div class="bridge-banner">
+        <strong>🔗 承接上幕｜走進 Palantir、Origenis、Pfizer 與 AMdEX 的跨組織戰場：</strong>
+        確立三大管理職能後，Broekhuizen 等人把它們橫跨進開放式創新的前兩大階段——<strong>啟動（Initiation）</strong>與<strong>開發（Development）</strong>。在真實世界裡，<strong>Kanetix、Palantir Foundry、Origenis、Pfizer &amp; IBM Watson（分析 2,500 萬篇醫學摘要）、Autodesk Spacemaker、AMdEX 與 Wheesbee</strong> 已經分別演活了矩陣前 6 大角色，正面迎戰「創新-成本兩難」、「非我發明症候群（NIH）」與「開放悖論」！
+      </div>
+
+      <article id="art-1" class="annotatable sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">Act 2 · 先學｜3×3 矩陣前六大角色與加密資料主權 (pp. 4–6, Fig. 1)</span>
+          <span id="badge-act-1" class="ink-stamp hidden">✓ 第 2 幕通關</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">啟動三角色 × 開發三角色：從偵察兵到吹哨者的實戰演出</h2>
+
+        <div id="concepts-act-1" class="space-y-3 pt-1"></div>
+      </article>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 2：AI 角色 × 痛點破局連線（含因果詳解）</span>
+            <h3 class="font-hand text-xl font-bold">點選左側 AI 角色，再點選右側對應的實戰解決方案</h3>
+          </div>
+          <span id="match-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">已配對 0 / 4</span>
+        </div>
+        <div id="match-mobile-banner" class="hidden md:hidden px-3.5 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-[var(--terracotta)] text-sm font-semibold"></div>
+        <div id="match-clue" class="hidden sketch-card-soft p-3.5 text-sm space-y-1"></div>
+        <div class="relative grid grid-cols-1 md:grid-cols-[1fr_96px_1fr] gap-3 md:gap-0 items-stretch">
+          <div id="match-left" class="space-y-2.5 z-10"></div>
+          <div class="hidden md:block relative"><svg id="match-svg" class="w-full h-full absolute inset-0 pointer-events-none"></svg></div>
+          <div id="match-right" class="space-y-2.5 z-10"></div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button class="sketch-btn" onclick="goAct(0)">← 回第 1 幕</button>
+        <button class="sketch-btn sketch-btn-primary" onclick="goAct(2)">前往第 3 幕：商業化實現三角色與九宮格 →</button>
+      </div>
+    </section>
+
+    <!-- ACT 3 -->
+    <section id="act-2" class="act-section hidden space-y-6">
+      <div class="bridge-banner">
+        <strong>🔗 承接上幕｜來到最殘酷的商業化分潤戰場（ITONICS、Heineken、SIOPE）：</strong>
+        研發做出原型只是半場——一旦進入<strong>實現階段（Realization）</strong>，夥伴間立刻面臨「共同把餅做大（joint value creation）」與「各自搶分利潤（firm value capture）」的拉鋸，還有不完全契約的重談判與斷鏈危機。<strong>ITONICS、Heineken &amp; Blue Yonder、SIOPE DIPG Network</strong> 補齊了九宮格最後三塊拼圖！
+      </div>
+
+      <article id="art-2" class="annotatable sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">Act 3 · 先學｜Realization 三大角色 (pp. 6–7)</span>
+          <span id="badge-act-2" class="ink-stamp hidden">✓ 第 3 幕通關</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">實現階段三角色：先鋒避平庸、經紀人防斷鏈、守護者管履約</h2>
+
+        <div id="concepts-act-2" class="space-y-3 pt-1"></div>
+      </article>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 3：6 個真實 AI-OI 平台雙棲歸類（拖曳 or 點選）</span>
+            <h3 class="font-hand text-xl font-bold">將論文中的 6 個代表性企業平台歸類到三大管理職能箱</h3>
+          </div>
+          <span id="bucket-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">已歸檔 0 / 6</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">💻 電腦拖曳卡片進箱子；📱 手機點選卡片 → 點選下方目標箱。</p>
+        <div id="bucket-selection-banner" class="hidden px-3.5 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-[var(--terracotta)] text-sm font-semibold"></div>
+        <div id="bucket-pool" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="bucket-clue" class="hidden sketch-card-soft p-3.5 text-sm"></div>
+
+        <div class="grid sm:grid-cols-3 gap-3.5 pt-1">
+          <div class="drop-zone" data-bucket="mapping">
+            <div class="font-bold text-sm text-[var(--slate)] mb-1">🗺️ Mapping（繪圖／掃描）</div>
+            <div class="text-xs text-[var(--ink-muted)] mb-2">Scout / Cartographer / Vanguard</div>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+          <div class="drop-zone" data-bucket="coordinating">
+            <div class="font-bold text-sm text-[var(--ochre)] mb-1">🤝 Coordinating（協調）</div>
+            <div class="text-xs text-[var(--ink-muted)] mb-2">Matchmaker / Conductor / Broker</div>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+          <div class="drop-zone" data-bucket="controlling">
+            <div class="font-bold text-sm text-[var(--terracotta)] mb-1">🛡️ Controlling（控制）</div>
+            <div class="text-xs text-[var(--ink-muted)] mb-2">Forecaster / Whistleblower / Custodian</div>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button class="sketch-btn" onclick="goAct(1)">← 回第 2 幕</button>
+        <button class="sketch-btn sketch-btn-primary" onclick="goAct(3)">前往第 4 幕：雙熱力圖優先序診斷法 →</button>
+      </div>
+    </section>
+
+    <!-- ACT 4 -->
+    <section id="act-3" class="act-section hidden space-y-6">
+      <div class="bridge-banner">
+        <strong>🔗 承接上幕｜預算有限，九宮格該先做哪幾格？（Fig. 2 實戰診斷）：</strong>
+        九大角色雖然完整，但任何企業都不可能一次導入全部 9 格！於是 Broekhuizen 等人在 Section 3.3 (pp. 7–8) 設計了一套極具落地感的<strong>雙熱力圖診斷法（Dual-Heatmap Strategy）</strong>——把「OI 痛點嚴重度（紅）」與「AI 技術就緒度（綠）」兩張圖疊在一起，立刻算出投資先後順序。
+      </div>
+
+      <article id="art-3" class="annotatable sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">Act 4 · 先學｜雙熱力圖診斷法與三種行動策略 (Fig. 2, pp. 7–8)</span>
+          <span id="badge-act-3" class="ink-stamp hidden">✓ 第 4 幕通關</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">別盲目買 AI：用「挑戰嚴重度 × 技術就緒度」決定投資優先序</h2>
+        <div id="concepts-act-3" class="space-y-3 pt-1"></div>
+      </article>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 4：雙熱力圖決策模擬器 × 3 題因果詳解</span>
+            <h3 class="font-hand text-xl font-bold">調整「挑戰嚴重度」與「AI 就緒度」滑桿看策略建議，再完成 3 題</h3>
+          </div>
+          <span id="sim-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">診斷 0 / 3</span>
+        </div>
+
+        <div class="sketch-card-soft p-4 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span>🔥 OI 挑戰嚴重度（紅）</span><span id="sev-val">高</span></div>
+              <input id="sev-slider" type="range" min="0" max="1" step="1" value="1" class="sketch-slider" />
+              <div class="flex justify-between text-[11px] text-[var(--ink-muted)] mt-1"><span>白（非主要痛點）</span><span>紅（嚴重痛點）</span></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span>🤖 AI 技術就緒度（綠）</span><span id="rdy-val">高</span></div>
+              <input id="rdy-slider" type="range" min="0" max="1" step="1" value="1" class="sketch-slider" />
+              <div class="flex justify-between text-[11px] text-[var(--ink-muted)] mt-1"><span>白（技術未成熟）</span><span>綠（技術已就緒）</span></div>
+            </div>
+          </div>
+          <div id="heatmap-output" class="p-3.5 rounded-lg bg-[var(--paper-card)] border-2"></div>
+        </div>
+
+        <div id="sim-quiz" class="space-y-3"></div>
+      </div>
+
+      <div class="flex justify-between">
+        <button class="sketch-btn" onclick="goAct(2)">← 回第 3 幕</button>
+        <button class="sketch-btn sketch-btn-primary" onclick="goAct(4)">前往第 5 幕：暗面、故事總複習與概念地圖 →</button>
+      </div>
+    </section>
+
+    <!-- ACT 5: DARK SIDE + STORY RECAP + CONCEPT MAP + 3x3 TABLE + MD -->
+    <section id="act-4" class="act-section hidden space-y-6">
+      <div class="bridge-banner">
+        <strong>🔗 承接上幕｜故事的最後警示（Tables 4–6 與 2023 年千人連署暫停 AI 訓練）：</strong>
+        工具上線後，真正的挑戰才剛浮現——為了讓 AI 媒合，企業得事前公開更多 R&amp;D 資料反而放大<strong>開放悖論</strong>；<strong>Meta、Microsoft、Alphabet</strong> 等數據巨頭可能憑算力排擠中小企業引發<strong>反托拉斯</strong>；內部資深研發人員則面臨<strong>去技能化、演算法厭惡與科技壓力</strong>！完成最後 2 題高管拍板後，下方將為你總複習完整故事與全域概念地圖。
+      </div>
+
+      <article id="art-4" class="annotatable sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">Act 5 · 終局收斂｜AI 的人性面與四大暗面張力 (pp. 8–11, Tables 4–6)</span>
+          <span id="badge-act-4" class="ink-stamp hidden">✓ 全劇通關</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">別只投資 IT 基礎設施：管好「AI 的人性面」與資料主權</h2>
+        <div id="concepts-act-4" class="space-y-3 pt-1"></div>
+      </article>
+
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">馬上動手｜互動演練 5：開放式創新治理最終拍板（RPG 詳解版）</span>
+            <h3 class="font-hand text-xl font-bold">解決導入 AI 後最棘手的 2 道組織暗面兩難</h3>
+          </div>
+          <span id="rpg-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)]">已拍板 0 / 2</span>
+        </div>
+        <div id="rpg-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Full Story Recap -->
+      <article id="art-recap" class="annotatable sketch-card p-5 sm:p-7 space-y-3">
+        <div class="washi-tape"></div>
+        <span class="text-xs font-bold tracking-wider uppercase text-[var(--sage)]">📖 終極複習 1｜完整故事總回顧（人事時地物一次串起）</span>
+        <h3 class="font-hand text-2xl font-bold">從 2017–2022 商業價值焦慮到 3×3 九宮格實戰：AI 管理開放式創新的完整旅程</h3>
+        <div class="space-y-2.5 text-sm leading-relaxed">
+          <p><strong>【起｜企業採用翻倍卻看不見價值】</strong> 2017 至 2022 年全球企業 AI 採用率翻倍（McKinsey 調查），但多數公司只把 AI 用在結構化職能，面對像 <strong>Nestlé &amp; General Mills 合資研發</strong>這類複雜跨組織的開放式創新（OI）卻束手無策。六位歐洲學者（Broekhuizen 等人, 2023）提出：必須把 AI 定位為執行 <strong>Mapping（問題空間）、Coordinating（解法空間）、Controlling（執行空間）</strong>三大管理職能的系統，以提升 <strong>OI 生產力</strong>。</p>
+          <p><strong>【承｜九大角色在真實企業落地】</strong> 將三大職能對齊 OI 三階段，誕生了 3×3 九大角色：啟動期有 <strong>Kanetix（偵察兵）</strong>、<strong>Palantir Foundry（媒合者）</strong>、<strong>Origenis（預測者）</strong>克服創新-成本兩難；開發期有 <strong>Pfizer &amp; IBM Watson（製圖師，掃描 2,500 萬篇醫學摘要降 NIH）</strong>、<strong>AMdEX &amp; Autodesk Spacemaker（指揮家，加密共享保資料主權）</strong>、<strong>Wheesbee（吹哨者，預警夥伴偷簽對手）</strong>；實現期有 <strong>ITONICS（先鋒）</strong>、<strong>Heineken &amp; Blue Yonder（經紀人）</strong>、<strong>SIOPE DIPG &amp; AMdEX（守護者）</strong>解決商業化與分潤履約。</p>
+          <p><strong>【轉｜用雙熱力圖決定投資優先序】</strong> 預算有限不能全做，作者設計了 <strong>Fig. 2 雙熱力圖</strong>：把「OI 痛點嚴重度（紅）」疊上「AI 就緒度（綠）」，分流出紅×綠立即導入、紅×白持續追蹤、白×綠評估額外增益三種策略。</p>
+          <p><strong>【合｜警惕四大暗面，聚焦 AI 的人性面】</strong> 最後論文點出事前開放放大<strong>開放悖論</strong>、<strong>Meta/Microsoft/Alphabet</strong> 數據壟斷引發<strong>反托拉斯</strong>，以及內部<strong>去技能化、演算法厭惡與科技壓力</strong>，呼籲企業必須以「資料主權技術（AMdEX／區塊鏈）＋關注 AI 的人性面」並行，才能真正把 AI 變成開放式創新的長期護城河。</p>
+        </div>
+      </article>
+
+      <!-- (g) Interactive Concept Map in Final Summary -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold tracking-wider uppercase text-[var(--slate)]">🗺️ 終極複習 2｜全域互動概念地圖（Concept Map）</span>
+            <h3 class="font-hand text-2xl font-bold mt-0.5">點擊任一節點，檢視全篇概念關聯與六維拆解</h3>
+          </div>
+          <button id="cmap-reset-btn" class="sketch-btn text-xs py-1 px-2.5">顯示全部關聯</button>
+        </div>
+        <div class="overflow-x-auto pb-2">
+          <svg id="concept-map-svg" viewBox="0 0 860 390" class="w-full min-w-[660px] h-auto select-none">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--line-ink)" />
+              </marker>
+            </defs>
+            <g id="cmap-edges"></g>
+            <g id="cmap-nodes"></g>
+          </svg>
+        </div>
+        <div id="cmap-detail" class="annotatable sketch-card-soft p-4 text-sm">
+          <p class="text-xs text-[var(--ink-muted)]">👆 點擊上方概念地圖中的任一節點，即可高亮上下游關聯，並展開該概念的 <strong>b. 原話中譯 / c. 口語白話 / d. 推導動機 / e. 核心訊息 / f. 跨場景應用</strong>！</p>
+        </div>
+      </article>
+
+      <!-- 3x3 Synthesis Table -->
+      <div id="art-table" class="annotatable sketch-card p-5 sm:p-6 space-y-3 overflow-x-auto">
+        <h3 class="font-hand text-xl font-bold">📊 Broekhuizen et al. (2023) 3×3 AI-OI 九大角色整理總表（Fig. 1, p. 5）</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
+          <thead>
+            <tr class="border-b-2 border-[var(--line-ink)] bg-[var(--paper-tint)]">
+              <th class="p-2.5">OI 階段 \ AI 職能</th>
+              <th class="p-2.5">Mapping（問題空間）</th>
+              <th class="p-2.5">Coordinating（解法空間）</th>
+              <th class="p-2.5">Controlling（執行空間）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--line-pencil)]">
+            <tr>
+              <td class="p-2.5 font-bold">Initiation（啟動）</td>
+              <td class="p-2.5"><strong>I. Scout 偵察兵</strong><br>跨界搜尋夥伴與機會（Kanetix）</td>
+              <td class="p-2.5"><strong>II. Matchmaker 媒合者</strong><br>偵測落差與導入夥伴（Palantir）</td>
+              <td class="p-2.5"><strong>III. Forecaster 預測者</strong><br>預警專利重疊與風險（Origenis）</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-bold">Development（開發）</td>
+              <td class="p-2.5"><strong>IV. Cartographer 製圖師</strong><br>發掘知識重組、降 NIH（Pfizer）</td>
+              <td class="p-2.5"><strong>V. Conductor 指揮家</strong><br>加密共享與知識整合（AMdEX）</td>
+              <td class="p-2.5"><strong>VI. Whistleblower 吹哨者</strong><br>預警夥伴投機背叛（Wheesbee）</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-bold">Realization（實現）</td>
+              <td class="p-2.5"><strong>VII. Vanguard 先鋒</strong><br>模擬商模避平庸（ITONICS）</td>
+              <td class="p-2.5"><strong>VIII. Broker 經紀人</strong><br>最佳化聯合供應鏈（Heineken）</td>
+              <td class="p-2.5"><strong>IX. Custodian 守護者</strong><br>智財防護與自動履約（SIOPE）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Markdown Generator -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <h3 class="font-hand text-xl font-bold">📝 可客製化 Markdown 速查表生成器（可一併匯出你的反白附註）</h3>
+        <div class="flex flex-wrap gap-3 text-sm">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt accent-[var(--sage)]" value="matrix" checked /><span>3×3 九大 AI 角色與案例</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt accent-[var(--sage)]" value="heatmap" checked /><span>雙熱力圖三種行動策略</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt accent-[var(--sage)]" value="agenda" checked /><span>四大暗面張力與管理建議</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt accent-[var(--terracotta)]" value="myNotes" checked /><span>🖍️ 包含我的反白與附註筆記</span></label>
+        </div>
+        <textarea id="md-preview" rows="10" readonly class="w-full p-3.5 text-xs sm:text-sm font-mono rounded-lg border border-[var(--line-pencil)] bg-[var(--paper-tint)] text-[var(--ink-main)]"></textarea>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button id="btn-copy-md" class="sketch-btn sketch-btn-primary text-sm">📋 複製 Markdown</button>
+          <button id="btn-dl-md" class="sketch-btn text-sm">⬇️ 下載 .md 檔</button>
+          <button onclick="window.print()" class="sketch-btn text-sm">🖨️ 列印 / 存成 PDF</button>
+          <span id="md-status" class="text-xs text-[var(--sage)] self-center font-semibold"></span>
+        </div>
+      </div>
+
+      <div class="flex justify-start"><button class="sketch-btn" onclick="goAct(3)">← 回第 4 幕</button></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "deck_progress::" + location.pathname;
+    function createDefaultState() { return { currentAct: 0, theme: "light", flawsFound: new Set(), matchedPairs: {}, bucketPlaced: {}, sev: 1, rdy: 1, simSolved: new Set(), rpgAnswers: {}, annotations: [] }; }
+    function serializeState(st) { return { ...st, flawsFound: Array.from(st.flawsFound), simSolved: Array.from(st.simSolved) }; }
+    function deserializeState(r) {
+      const d = createDefaultState(); if (!r || typeof r !== "object") return d;
+      return {
+        currentAct: typeof r.currentAct === "number" ? Math.min(4, Math.max(0, r.currentAct)) : 0,
+        theme: r.theme === "dark" ? "dark" : "light",
+        flawsFound: new Set(Array.isArray(r.flawsFound) ? r.flawsFound : []),
+        matchedPairs: r.matchedPairs && typeof r.matchedPairs === "object" ? r.matchedPairs : {},
+        bucketPlaced: r.bucketPlaced && typeof r.bucketPlaced === "object" ? r.bucketPlaced : {},
+        sev: r.sev === 0 ? 0 : 1, rdy: r.rdy === 0 ? 0 : 1,
+        simSolved: new Set(Array.isArray(r.simSolved) ? r.simSolved : []),
+        rpgAnswers: r.rpgAnswers && typeof r.rpgAnswers === "object" ? r.rpgAnswers : {},
+        annotations: Array.isArray(r.annotations) ? r.annotations : []
+      };
+    }
+    function encodeHash(o) { const b = new TextEncoder().encode(JSON.stringify(serializeState(o))); let s = ""; b.forEach(x => { s += String.fromCharCode(x); }); return btoa(s); }
+    function decodeHash(s) { const b = Uint8Array.from(atob(s), c => c.charCodeAt(0)); return JSON.parse(new TextDecoder().decode(b)); }
+    function loadState() {
+      try { const m = location.hash.match(/#s=([^&]+)/); if (m && m[1]) return deserializeState(decodeHash(decodeURIComponent(m[1]))); } catch {}
+      try { const s = localStorage.getItem(STORAGE_KEY); if (s) return deserializeState(JSON.parse(s)); } catch {}
+      return createDefaultState();
+    }
+    let state = loadState();
+    function saveState() {
+      const el = document.getElementById("storage-status");
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeState(state))); if (el) { el.textContent = "✓ 已自動存檔"; el.style.color = "var(--sage)"; } }
+      catch { if (el) { el.textContent = "⚠ 本機存檔受限"; el.style.color = "var(--terracotta)"; } }
+      updateProgressUI(); renderNotesDrawer(); updateMarkdownPreview();
+    }
+
+    const CONCEPTS = [
+      {
+        id: "oi_functions", act: 0, color: "var(--slate)", soft: "var(--slate-soft)",
+        title: "三大 AI 管理職能 × 執行空間（Mapping / Coordinating / Controlling）", tag: "核心架構 · pp. 2–4",
+        quote: "「我們探索企業如何運用 AI 執行三大核心管理職能：繪圖（在問題空間掃描機會）、協調（在解法空間促進合作）以及控制（在執行空間引導期望行為），以解決常見的開放式創新管理挑戰並提升 OI 生產力。」（原文中譯, p. 2）",
+        plain: "講白話就是：別再盲目買 AI 工具！把 AI 當成三個角色來派工——『找機會的雷達（繪圖）』、『拉大家一起幹活的總管（協調）』、以及『防作弊顧品質的風紀股長（控制）』。",
+        rationale: "作者延伸 Bouschery et al. (2023) 的雙鑽石架構（問題＋解法空間），發現少了一塊商業化落地的治理，於是補上『執行空間（execution space）』並結合 Fayol 經典管理職能，填補技術導向文獻忽視非結構化 OI 的缺口。",
+        message: "AI 在開放式創新創造價值的關鍵，在於精準對應管理職能與創新空間，並以『增強人類智慧』為主、而非幻想全面自動化取代人類。",
+        apply: "【跨場景套用發想】台灣生技或綠能聯盟導入 AI 時，可先按三大職能切預算：繪圖買專利掃描工具、協調建跨校專案排程平台、控制則用區塊鏈＋異常偵測保護臨床數據。"
+      },
+      {
+        id: "init_roles", act: 1, color: "var(--slate)", soft: "var(--slate-soft)",
+        title: "啟動三角色（Scout / Matchmaker / Forecaster）× 創新-成本兩難", tag: "啟動階段 · pp. 4–5",
+        quote: "「AI 作為偵察兵可突破認知限制擴大搜尋；作為媒合者可預測資訊落差並設計溝通標準；作為預測者則能克服人類因職涯誘因不願揭露最壞情境的偏誤，預警專利重疊與夥伴風險。」（原文中譯彙整, p. 5）",
+        plain: "簡單說就是『找對人、對好頻、先排雷』！以前找太多陌生夥伴協調成本會爆炸（創新-成本兩難），主管也怕講壞話得罪人；現在讓 AI 幫你找陌生高手（Kanetix）、配對溝通節奏（Palantir）、提前抓專利踩雷（Origenis）。",
+        rationale: "傳統夥伴搜尋充滿熟悉偏誤（只找熟人）與資訊處理瓶頸，作者透過真實工業 4.0（Palantir）與生技專利盡調（Origenis）案例，歸納出啟動階段三種 AI 解方。",
+        message: "啟動合作前最貴的不是找夥伴的錢，而是選錯夥伴與沒看見隱藏衝突的代價——AI 能客觀扮演『敢說真話的烏鴉』。",
+        apply: "【跨場景套用發想】半導體設備廠尋找海外新供應商時，可用 Forecaster AI 事前掃描對方的訴訟史、專利重疊度與財務風險，避免簽約後才發現智財地雷。"
+      },
+      {
+        id: "dev_roles", act: 1, color: "var(--sage)", soft: "var(--sage-soft)",
+        title: "開發三角色（Cartographer / Conductor / Whistleblower）× 開放悖論", tag: "開發階段 · p. 6",
+        quote: "「開放會產生張力，即所謂『開放悖論（paradox of openness）』。企業因此需要知識保護機制，在不妨礙共同創造知識的前提下防止知識外洩。」（原文中譯, p. 6）",
+        plain: "白話講就是合作研發最兩難的『不給看做不出來、給看了怕被偷』！AI 製圖師（Pfizer & Watson）幫你看見重組潛力、消除內部排斥（NIH）；指揮家幫你協調整合；吹哨者（Wheesbee）則幫你盯著夥伴有沒有偷跑去簽競爭對手。",
+        rationale: "援引 Arora et al. (2016) 與 Laursen & Salter (2014) 的開放悖論，指出跨組織共同開發常死於內部『非我發明症候群（NIH）』與夥伴搭便車／投機背叛。",
+        message: "共同研發不能只靠口頭信任，要把『知識重組視覺化』跟『投機行為早期預警』同時嵌進流程裡。",
+        apply: "【跨場景套用發想】電動車聯盟共同開發電池管理系統時，用製圖師 AI 視覺化各廠專利的互補價值降低工程師排外心態，並用公開新聞與招聘資料監控夥伴動向。"
+      },
+      {
+        id: "amdex", act: 1, color: "var(--ochre)", soft: "var(--ochre-soft)",
+        title: "AMdEX 加密資料主權共享（共享資料但不喪失控制權）", tag: "關鍵機制 · pp. 6, 11",
+        quote: "「像 AMdEX 這類方法能讓夥伴在加密原始知識來源的情況下共享資料，使參與者在不犧牲資料控制權的前提下獲得分析回饋，同時鼓勵自由資訊交換並保護智財權。」（原文中譯, p. 6）",
+        plain: "口語說就是『把核心配方鎖在保險箱裡，但讓 AI 伸手進去算完結果再報給你』——大家都能拿到合作紅利，卻誰也偷不走對方的原始機密！",
+        rationale: "AI 雖然強化了搜尋與媒合，卻要求企業『事前（ex ante）』提供更多 R&D 數據，反而把開放悖論越放越大。作者舉荷蘭 AMdEX 與區塊鏈為破局關鍵技術。",
+        message: "未來開放式創新的技術護城河，在於『可驗證、不交出原檔的加密協作架構』。",
+        apply: "【跨場景套用發想】多家台灣醫院合作訓練癌症影像 AI 時，可透過聯邦學習或加密資料市集架構，讓各院病歷不出院區就能共享模型參數與回饋。"
+      },
+      {
+        id: "real_roles", act: 2, color: "var(--terracotta)", soft: "var(--terracotta-soft)",
+        title: "實現三角色（Vanguard / Broker / Custodian）× 價值創造與捕獲", tag: "實現階段 · pp. 6–7",
+        quote: "「先鋒透過全面模擬避免只選最小公約數商模；經紀人克服高度互賴營運下的注意力限制以最佳化聯合資源；守護者則因應不完全契約的重談判，自動執行協議並偵測智財侵權。」（原文中譯彙整, pp. 6–7）",
+        plain: "白話說就是產品要上市分錢時最容易吵架：先鋒（ITONICS）幫你模擬最強商模不妥協平庸；經紀人（Heineken & Blue Yonder）幫你調度庫存防斷鏈；守護者（SIOPE & AMdEX）照合約自動結算與抓侵權，減少撕破臉。",
+        rationale: "商業化階段的核心張力在於『共同做大餅（joint value creation）』與『各自搶分餅（firm value capture）』，加上契約永遠寫不完所有意外（incomplete contracts）。",
+        message: "研發成功不等於商業成功，AI 在商業化階段最大的貢獻是消除妥協平庸與降低履約摩擦。",
+        apply: "【跨場景套用發想】品牌商與通路商聯名推出新品時，可用 Broker AI 動態預測各區域銷量調整備貨，並用智慧合約＋Custodian 機制透明結算分潤。"
+      },
+      {
+        id: "dual_heatmap", act: 3, color: "var(--sage)", soft: "var(--sage-soft)",
+        title: "雙熱力圖診斷法（Fig. 2：挑戰嚴重度 × AI 就緒度）", tag: "實戰工具 · pp. 7–8",
+        quote: "「管理者可將 AI-OI 矩陣作為熱力圖，標出當前 OI 專案挑戰最嚴重的區域以凸顯 AI 潛在價值；同時繪製另一張熱力圖辨識各格 AI 工具的就緒度，交集比對出行動優先序。」（原文中譯, p. 7）",
+        plain: "超直白的投資選題法：拿兩張透明片疊起來——『最痛（紅）』又『技術最熟（綠）』的格子立刻砸錢做；『很痛（紅）』但『AI 還笨（白）』的先別硬上，持續觀察就好！",
+        rationale: "解決前言點出的企業困境：為什麼 AI 買了一堆卻沒 ROI？因為企業常被廠商推銷牽著走，在技術不成熟或根本不痛的地方亂花錢。",
+        message: "導入 AI 的順序必須由『OI 管理痛點』與『技術成熟度』的交集決定，而不是跟風買最炫的工具。",
+        apply: "【跨場景套用發想】企業數位轉型委員會每季盤點提案時，強制所有部門把提案放進『痛點嚴重度 × 技術就緒度』雙熱力圖，砍掉盲目跟風的『紅×白』硬上案。"
+      },
+      {
+        id: "dark_monopoly", act: 4, color: "var(--terracotta)", soft: "var(--terracotta-soft)",
+        title: "開放悖論放大與數據巨頭反托拉斯風險", tag: "宏觀暗面 · p. 10",
+        quote: "「雖然降低交易成本有助新創尋找夥伴，但擁有龐大資料池與昂貴 AI 門檻的大型數據巨頭（如 Meta、Microsoft、Alphabet）可能進一步壟斷市場，將中小企業排除在特定 OI 專案之外，引發反托拉斯疑慮。」（原文中譯彙整, p. 10）",
+        plain: "白話就是『AI 看似幫小公司省找夥伴的錢，但真正玩得起頂級 AI 跟海量資料的還是那幾家科技巨頭』，搞不好最後中小企業反而被排擠出局，還要小心事前公開研發資料被大廠抄走！",
+        rationale: "作者在 Section 4.3 (Table 6) 反思 AI 導入後的產業結構後果，甚至在註腳 11 提到 2023 年 3 月逾千名專家連署呼籲暫停訓練比 GPT-4 更強的系統，凸顯治理急迫性。",
+        message: "中小企業參與 AI 驅動的開放式創新，必須善用中立第三方聯盟或開源工具，避免被單一數據巨頭鎖死。",
+        apply: "【跨場景套用發想】台灣中小製造業可透過公協會或研究法人（如工研院）共組中立的跨廠資料聯盟，集體分攤 AI 門檻並對抗單一雲端巨頭的議價壟斷。"
+      },
+      {
+        id: "human_side", act: 4, color: "var(--plum)", soft: "var(--plum-soft)",
+        title: "AI 的人性面：演算法厭惡、去技能化與科技壓力", tag: "組織與行為暗面 · pp. 10–11",
+        quote: "「本研究不單關注技術基礎設施，更強調『AI 的人性面（human-side of AI）』……由於 OI 任務高度主觀且具人性特質，演算法厭惡（algorithmic aversion）可能特別強烈，而持續監控更可能引發科技壓力（technostress）。」（原文中譯彙整, pp. 10–11）",
+        plain: "講白話就是『系統再強，員工討厭它或被它盯到崩潰就全完了』！研發老鳥怕被 AI 搶飯碗（去技能化）、覺得 AI 不懂人情味（演算法厭惡），天天被演算法評分還會怕犯錯不敢創新（科技壓力）。",
+        rationale: "援引 Castelo et al. (2019)、Ayyagari et al. (2011) 與技術主導理論，指出 AI 協調可能導致組織集權化、權力轉移到『程式設計者與 AI 管理者』手上，破壞內隱知識傳承。",
+        message: "成功導入 AI-OI 的關鍵不在買最貴的伺服器，而在保護研發人員自主性、透明化規則，讓 AI 當『神隊友』而不是『監工』。",
+        apply: "【跨場景套用發想】企業導入 AI 研發助手時，明文規定 AI 監控數據『只用於團隊異常預警與輔助學習，不直接連結個人懲處考績』，大幅降低科技壓力與抗拒。"
+      }
+    ];
+
+    const CMAP_NODES = [
+      { id: "oi_functions", x: 18, y: 155, w: 165, h: 62, label: "三大 AI 管理職能", sub: "繪圖 / 協調 / 控制", color: "var(--slate)", soft: "var(--slate-soft)" },
+      { id: "init_roles", x: 235, y: 25, w: 175, h: 58, label: "啟動三角色 (I–III)", sub: "偵察 / 媒合 / 預測", color: "var(--slate)", soft: "var(--slate-soft)" },
+      { id: "dev_roles", x: 235, y: 120, w: 175, h: 58, label: "開發三角色 (IV–VI)", sub: "製圖 / 指揮 / 吹哨", color: "var(--sage)", soft: "var(--sage-soft)" },
+      { id: "amdex", x: 235, y: 215, w: 175, h: 58, label: "AMdEX 資料主權", sub: "加密共享不失控", color: "var(--ochre)", soft: "var(--ochre-soft)" },
+      { id: "real_roles", x: 235, y: 308, w: 175, h: 58, label: "實現三角色 (VII–IX)", sub: "先鋒 / 經紀 / 守護", color: "var(--terracotta)", soft: "var(--terracotta-soft)" },
+      { id: "dual_heatmap", x: 470, y: 155, w: 175, h: 64, label: "雙熱力圖診斷法", sub: "痛點(紅) × 就緒(綠)", color: "var(--sage)", soft: "var(--sage-soft)" },
+      { id: "dark_monopoly", x: 695, y: 75, w: 150, h: 64, label: "開放悖論與壟斷", sub: "事前揭露 / 反托拉斯", color: "var(--terracotta)", soft: "var(--terracotta-soft)" },
+      { id: "human_side", x: 695, y: 235, w: 150, h: 64, label: "AI 的人性面", sub: "演算法厭惡 / 科技壓力", color: "var(--plum)", soft: "var(--plum-soft)" }
+    ];
+    const CMAP_EDGES = [
+      { from: "oi_functions", to: "init_roles", label: "啟動" },
+      { from: "oi_functions", to: "dev_roles", label: "開發" },
+      { from: "oi_functions", to: "real_roles", label: "實現" },
+      { from: "dev_roles", to: "amdex", label: "解開放悖論" },
+      { from: "init_roles", to: "dual_heatmap", label: "排優先序" },
+      { from: "dev_roles", to: "dual_heatmap", label: "排優先序" },
+      { from: "real_roles", to: "dual_heatmap", label: "排優先序" },
+      { from: "dual_heatmap", to: "dark_monopoly", label: "宏觀風險" },
+      { from: "dual_heatmap", to: "human_side", label: "組織暗面" }
+    ];
+
+    const FLAWS_DATA = [
+      { id: "f1", isFlaw: true, text: "「只要買最先進的 AI，就能在開放式創新中全面取代人類處理情感信任、夥伴談判與創意發想。」", why: "【為什麼這是致命謬誤？】Broekhuizen et al. (2023: 2–3) 明確區分『自動化』與『增強』：規則明確的機械任務可交給 Narrow AI，但開放式創新高度涉及情境感知、直覺思考與同理情感任務，短期內 AI 無法可靠替代人類，核心定位必須是『增強（augment）人類智慧』。" },
+      { id: "f2", isFlaw: false, text: "「AI 在 OI 的價值體現在 Mapping、Coordinating 與 Controlling 三大管理職能，橫跨問題、解法與執行三大空間。」", why: "【為什麼這句是正確的？】作者延伸雙鑽石架構新增『執行空間（execution space, p. 3）』，並以這三大職能連結 OI 三階段，才建構出整篇論文的核心 3×3 矩陣。" },
+      { id: "f3", isFlaw: true, text: "「開放式創新三階段是嚴格線性單向的，絕不會重疊或反覆迭代。」", why: "【為什麼這是致命謬誤？】論文在 Section 3.1 (p. 4) 特別註明（援引 Grönlund et al., 2010; Huizingh, 2011）：啟動、開發與實現三階段在實務上經常重疊、跳過或反覆迭代，因此 AI 工具也必須具備跨階段彈性。" },
+      { id: "f4", isFlaw: true, text: "「導入 AI 之後就不再需要關注資料治理或人性阻力，只要 IT 基礎設施夠強就能直接變現。」", why: "【為什麼這是致命謬誤？】作者在 Section 4.4 (p. 11) 強烈警告不能只看 IT 基礎設施，必須聚焦『AI 的人性面（Human-side of AI）』與資料主權治理，否則演算法厭惡、科技壓力與知識外洩會讓投資打水漂。" },
+      { id: "f5", isFlaw: false, text: "「當控制職能涉及敏感資料安全與可驗證性時，可結合區塊鏈提供不可竄改帳本。」", why: "【為什麼這句是正確的？】論文 p. 4 明確提及 AI Controlling 結合區塊鏈（Muheidat & Tawalbeh, 2021）可在跨組織合作中建立可驗證的信任機制。" }
+    ];
+
+    const MATCH_LEFT = [
+      { id: "L1", title: "III. Forecaster 預測者", sub: "啟動 × 控制（例：Origenis）" },
+      { id: "L2", title: "IV. Cartographer 製圖師", sub: "開發 × 繪圖（例：Pfizer & Watson）" },
+      { id: "L3", title: "V. Conductor 指揮家", sub: "開發 × 協調（例：AMdEX）" },
+      { id: "L4", title: "VI. Whistleblower 吹哨者", sub: "開發 × 控制（例：Wheesbee）" }
+    ];
+    const MATCH_RIGHT = [
+      { id: "R2", matchLeft: "L2", title: "從海量論文與專利視覺化夥伴知識互補與重組潛力，降低內部 NIH 抗拒", color: "var(--sage)", soft: "var(--sage-soft)", why: "【為什麼配對正確？】Pfizer 與 IBM Watson 在新冠疫苗期間掃描 2,500 萬篇醫學摘要與 400 萬件專利，把跨組織知識重組的具體潛力視覺化，讓內部科學家親眼看見外部知識價值，大幅降低『非我發明症候群（NIH, p. 6）』。" },
+      { id: "R4", matchLeft: "L4", title: "監控公開數據與語意動態，早期預警夥伴詐欺或偷簽競爭對手等投機行為", color: "var(--terracotta)", soft: "var(--terracotta-soft)", why: "【為什麼配對正確？】Wheesbee 專責連結歐洲中小企業並追蹤公開技術與專案動態，一旦偵測到合作夥伴暗中簽下己方競爭對手便提前示警，這正是開發階段『控制職能』的吹哨者角色（p. 6）。" },
+      { id: "R1", matchLeft: "L1", title: "克服人類職涯誘因不願提最壞情境的偏誤，主動模擬專利重疊與合作障礙", color: "var(--slate)", soft: "var(--slate-soft)", why: "【為什麼配對正確？】人類經理常為了讓專案過關或保住職涯形象而報喜不報憂；Origenis 透過 AI 分析化學結構與專利重疊，客觀提前示警潛在障礙，完美詮釋啟動階段的預測者角色（p. 5）。" },
+      { id: "R3", matchLeft: "L3", title: "協調異質格式知識整合，在加密原始來源下促成可信交換並保護智財", color: "var(--ochre)", soft: "var(--ochre-soft)", why: "【為什麼配對正確？】AMdEX 讓夥伴在不交出原始機密檔案（加密來源）的情況下進行分析回饋，同時解決『協調整合』與『開放悖論』兩大難題（p. 6）。" }
+    ];
+
+    const BUCKET_CARDS = [
+      { id: "c1", title: "Pfizer & IBM Watson", desc: "分析 2,500 萬篇醫學摘要與 400 萬件專利尋找疫苗化合物重組。", target: "mapping", clue: "【為什麼是 Mapping？】核心動作是大規模掃描並視覺化知識重組機會（Cell IV 製圖師, p. 6）。" },
+      { id: "c2", title: "ITONICS", desc: "以 AI 機器人模擬環境、技術與競爭者，評估新商模機會。", target: "mapping", clue: "【為什麼是 Mapping？】掃描外部競爭環境與商機以避開平庸商模（Cell VII 先鋒, p. 6）。" },
+      { id: "c3", title: "Palantir Foundry", desc: "工業 4.0 夥伴導入、持續偵測知識缺口並協調資料共享標準。", target: "coordinating", clue: "【為什麼是 Coordinating？】重點在於連結夥伴、對齊溝通與資料共享流程（Cell II 媒合者, p. 5）。" },
+      { id: "c4", title: "Heineken & Blue Yonder", desc: "以 ML 緩解疫情供應鏈中斷、最佳化跨組織庫存與資源部署。", target: "coordinating", clue: "【為什麼是 Coordinating？】克服高度互賴營運下的資源調度與庫存協調（Cell VIII 經紀人, p. 7）。" },
+      { id: "c5", title: "Origenis", desc: "分析專利化學結構進行盡職調查與專利重疊預警。", target: "controlling", clue: "【為什麼是 Controlling？】核心是事前偵測異常風險與專利重疊問題（Cell III 預測者, p. 5）。" },
+      { id: "c6", title: "SIOPE DIPG & AMdEX", desc: "自動執行多方合作協議與智財條款，扮演中立守護者。", target: "controlling", clue: "【為什麼是 Controlling？】自動履約、防侵權與維護合作規範（Cell IX 守護者, p. 7）。" }
+    ];
+
+    const SIM_QUIZ = [
+      {
+        q: "Q1. 在雙熱力圖診斷中，如果某個 OI 任務痛點極度嚴重（紅），但 AI 技術就緒度很低（白，例如需高度同理心的夥伴紛爭調解），為什麼不該立刻砸錢導入？",
+        options: ["因為這個痛點其實不重要", "策略 2：技術未成熟時硬上不只無法解決情感與信任問題，還會浪費預算並引發演算法厭惡，應先由人類處理並追蹤技術演進", "應該直接取消該合作案"],
+        answer: 1,
+        explain: "【為什麼選 B？】Fig. 2 (p. 8) 強調『紅×白』區雖有高需求，但現階段 AI 缺乏同理心與情境感知，強行導入會導致失敗與員工反感；正確做法是列為觀察名單、等待技術成熟。"
+      },
+      {
+        q: "Q2. 為什麼論文在 Section 4.2 (p. 8) 強調不同 AI 職能之間需要考慮「綜效／互補性（complementarities）」？",
+        options: ["例如用 Cell V 指揮家促成知識整合時，若不搭配 Cell VI 吹哨者監控投機外洩，就會放大開放悖論風險", "因為軟體廠商只賣整套", "單一職能就能完美解決所有問題"],
+        answer: 0,
+        explain: "【為什麼選 A？】開放式創新同時存在『創造價值』與『保護知識』兩股拉力，只做協調不做控制會被搭便車，只做控制不做協調會扼殺創意，因此跨格綜效至關重要（p. 8）。"
+      },
+      {
+        q: "Q3. 什麼條件下企業可以考慮策略 3（白 × 綠｜非主要痛點 × 高 AI 就緒度）？",
+        options: ["完全禁止使用", "評估成熟 AI 工具（如 Cell II 媒合者）能否以低門檻帶來額外效率增益，但優先級次於紅×綠區", "必須先故意製造嚴重痛點才能用"],
+        answer: 1,
+        explain: "【為什麼選 B？】Fig. 2 (p. 8) 指出白×綠區代表工具已很成熟且導入成本低，可在行有餘力時評估錦上添花的效益，但不應排擠紅×綠核心痛點的預算。"
+      }
+    ];
+
+    const RPG_SCENARIOS = [
+      {
+        id: "r1",
+        title: "兩難一：要吸引頂尖外部新創，必須事前開放 R&D 資料讓 AI 媒合，但法務極力反對外洩風險",
+        prompt: "這正是『開放悖論被 AI 放大』的經典困境。你該如何向董事會提出兼顧開放與保護的落地方案？",
+        choices: [
+          { label: "A. 把所有 R&D 資料鎖回防火牆內，改回只找熟人合作的傳統封閉模式", ok: false, reply: "❌ 【為什麼這樣不可行？】退回只找熟人會立刻掉回人類的『熟悉偏誤』與認知搜尋瓶頸，錯失遠距激進創新與多元夥伴紅利（pp. 4–5）。" },
+          { label: "B. 導入如 AMdEX 或 AI＋區塊鏈的資料主權架構，在加密原始來源下進行分析媒合，並同步培訓員工資料治理意識", ok: true, reply: "✅ 【為什麼這是正解？】Broekhuizen et al. (2023: 6, 11) 明確指出，破解『事前開放 vs. 外洩風險』的關鍵不是封閉自己，而是採用 AMdEX／區塊鏈等『共享資料但不喪失控制權』的技術，搭配員工資安素養培訓。" }
+        ]
+      },
+      {
+        id: "r2",
+        title: "兩難二：導入 AI 監控績效與知識整合後，資深研發人員爆發演算法厭惡與科技壓力",
+        prompt: "資深工程師抗議 AI 讓他們感到被監視且害怕犯錯、不願嘗試高風險點子，同時擔心自己被『去技能化』。你怎麼處理？",
+        choices: [
+          { label: "A. 強制規定所有提案都由 AI 機器人法官自動評分淘汰，誰不配合就扣績效", ok: false, reply: "❌ 【為什麼這樣會適得其反？】論文 pp. 8, 10–11 指出，當 AI 變成強勢的『機器人法官』，權力會轉移給演算法設計者，只會引爆劇烈的演算法厭惡、科技壓力與去技能化，徹底扼殺組織學習與內隱知識傳承。" },
+          { label: "B. 重新定位 AI 為『增強型助手』釋放重複搜尋負擔，讓資深專家主導提問、創意與說服，並透明溝通 AI 評審規則與資料價值", ok: true, reply: "✅ 【為什麼這是正解？】完全呼應 Section 4.1 & 4.3–4.4 (pp. 8, 10–11)：把管理焦點拉回『AI 的人性面』，讓 AI 處理高重複性資訊過濾、把自主權與高階創意留給人類專家，才能兼顧生產力與組織學習。" }
+        ]
+      }
+    ];
+
+    // Render 6-facet cards & Concept Map
+    function buildConceptCardHTML(c, openByDefault = false) {
+      return `
+        <details class="concept-card" ${openByDefault ? "open" : ""} data-concept-id="${c.id}">
+          <summary>
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="text-xs font-bold px-2 py-0.5 rounded" style="background:${c.soft};color:${c.color};border:1px solid ${c.color}">${c.tag}</span>
+              <span class="text-sm sm:text-base">${c.title}</span>
+            </div>
+            <span class="text-xs text-[var(--ink-muted)] shrink-0">展開六維拆解 ▾</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-xs sm:text-sm">
+            <div><span class="facet-badge" style="background:var(--ochre-soft);color:var(--ink-main)">b. 原話解釋（原文中譯）</span><div class="quote-box mt-1">${c.quote}</div></div>
+            <div><span class="facet-badge" style="background:var(--sage-soft);color:var(--ink-main)">c. 白話說明（口語版）</span><span>${c.plain}</span></div>
+            <div><span class="facet-badge" style="background:var(--slate-soft);color:var(--ink-main)">d. 背後推導與動機</span><span class="text-[var(--ink-muted)]">${c.rationale}</span></div>
+            <div><span class="facet-badge" style="background:var(--plum-soft);color:var(--ink-main)">e. 傳達的核心訊息</span><span class="font-semibold">${c.message}</span></div>
+            <div><span class="facet-badge" style="background:var(--terracotta-soft);color:var(--ink-main)">f. 跨場景應用發想</span><span class="text-[var(--ink-muted)]">${c.apply}</span></div>
+          </div>
+        </details>
+      `;
+    }
+    function renderConceptCards() {
+      [0, 1, 2, 3, 4].forEach(actIdx => {
+        const container = document.getElementById(`concepts-act-${actIdx}`);
+        if (!container) return;
+        const list = CONCEPTS.filter(c => c.act === actIdx);
+        container.innerHTML = list.map((c, idx) => buildConceptCardHTML(c, idx === 0)).join("");
+      });
+    }
+
+    let activeMapNodeId = null;
+    function renderConceptMap() {
+      const edgesG = document.getElementById("cmap-edges"), nodesG = document.getElementById("cmap-nodes");
+      edgesG.innerHTML = ""; nodesG.innerHTML = "";
+      const nodeMap = {}; CMAP_NODES.forEach(n => { nodeMap[n.id] = n; });
+      const conn = new Set();
+      if (activeMapNodeId) { conn.add(activeMapNodeId); CMAP_EDGES.forEach(e => { if (e.from === activeMapNodeId) conn.add(e.to); if (e.to === activeMapNodeId) conn.add(e.from); }); }
+      CMAP_EDGES.forEach(e => {
+        const a = nodeMap[e.from], b = nodeMap[e.to];
+        const x1 = a.x + a.w, y1 = a.y + a.h/2, x2 = b.x, y2 = b.y + b.h/2, mx = (x1+x2)/2, my = (y1+y2)/2;
+        const isRel = activeMapNodeId && (e.from === activeMapNodeId || e.to === activeMapNodeId);
+        const cls = "cmap-edge" + (activeMapNodeId ? (isRel ? " hi" : " dim") : "");
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", isRel ? "var(--terracotta)" : "var(--line-ink)");
+        p.setAttribute("stroke-width", isRel ? "2.8" : "1.6"); p.setAttribute("stroke-dasharray", isRel ? "none" : "5 3");
+        p.setAttribute("marker-end", "url(#arrow)"); p.setAttribute("class", cls); edgesG.appendChild(p);
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t.setAttribute("x", mx); t.setAttribute("y", my - 4); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "10.5"); t.setAttribute("fill", "var(--ink-muted)"); t.setAttribute("class", cls); t.textContent = e.label; edgesG.appendChild(t);
+      });
+      CMAP_NODES.forEach(n => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "cmap-node" + (activeMapNodeId && !conn.has(n.id) ? " dim" : ""));
+        g.addEventListener("click", () => {
+          activeMapNodeId = activeMapNodeId === n.id ? null : n.id; renderConceptMap();
+          const d = document.getElementById("cmap-detail");
+          if (activeMapNodeId) { d.innerHTML = buildConceptCardHTML(CONCEPTS.find(x => x.id === activeMapNodeId), true); applyAnnotationsToContainer("cmap-detail"); }
+          else d.innerHTML = `<p class="text-xs text-[var(--ink-muted)]">👆 點擊上方概念地圖中的任一節點，即可高亮上下游關聯並展開六維拆解！</p>`;
+        });
+        const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        r.setAttribute("x", n.x); r.setAttribute("y", n.y); r.setAttribute("width", n.w); r.setAttribute("height", n.h); r.setAttribute("rx", "12");
+        r.setAttribute("fill", n.soft); r.setAttribute("stroke", activeMapNodeId === n.id ? "var(--terracotta)" : n.color); r.setAttribute("stroke-width", activeMapNodeId === n.id ? "3" : "1.8"); g.appendChild(r);
+        const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t1.setAttribute("x", n.x+n.w/2); t1.setAttribute("y", n.y+25); t1.setAttribute("text-anchor", "middle"); t1.setAttribute("font-size", "12.5"); t1.setAttribute("font-weight", "700"); t1.setAttribute("fill", "var(--ink-main)"); t1.textContent = n.label; g.appendChild(t1);
+        const t2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t2.setAttribute("x", n.x+n.w/2); t2.setAttribute("y", n.y+44); t2.setAttribute("text-anchor", "middle"); t2.setAttribute("font-size", "10.5"); t2.setAttribute("fill", "var(--ink-muted)"); t2.textContent = n.sub; g.appendChild(t2);
+        nodesG.appendChild(g);
+      });
+    }
+    document.getElementById("cmap-reset-btn").addEventListener("click", () => { activeMapNodeId = null; renderConceptMap(); document.getElementById("cmap-detail").innerHTML = `<p class="text-xs text-[var(--ink-muted)]">👆 點擊上方概念地圖中的任一節點，即可高亮上下游關聯並展開六維拆解！</p>`; });
+
+    // Annotation Engine
+    let pendingSelection = null, selectedHlColor = "ochre", inspectingHlId = null;
+    const hlToolbar = document.getElementById("hl-toolbar"), hlNoteInput = document.getElementById("hl-note-input"), hlInspector = document.getElementById("hl-inspector");
+    document.querySelectorAll(".hl-color-btn").forEach(btn => btn.addEventListener("click", () => { selectedHlColor = btn.dataset.color; document.querySelectorAll(".hl-color-btn").forEach(b => { b.style.borderWidth = b === btn ? "2.5px" : "1px"; }); }));
+    function findAnnotatableParent(node) { let c = node && node.nodeType === 3 ? node.parentElement : node; while (c && c !== document.body) { if (c.classList && c.classList.contains("annotatable") && c.id) return c; c = c.parentElement; } return null; }
+    function getOccurrenceIndex(container, range, text) { const pr = document.createRange(); pr.selectNodeContents(container); pr.setEnd(range.startContainer, range.startOffset); const b = pr.toString(); let i = 0, p = 0; while ((p = b.indexOf(text, p)) !== -1) { i++; p += text.length; } return i; }
+    function handleTextSelection() {
+      const sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+      const text = sel.toString().trim(); if (text.length < 2 || text.length > 260) return;
+      const range = sel.getRangeAt(0), container = findAnnotatableParent(range.commonAncestorContainer); if (!container) return;
+      const rect = range.getBoundingClientRect(); if (!rect.width && !rect.height) return;
+      pendingSelection = { actIdx: state.currentAct, containerId: container.id, exactText: text, occurrenceIndex: getOccurrenceIndex(container, range, text) };
+      hlToolbar.style.top = `${Math.max(70, Math.min(window.innerHeight - 165, rect.bottom + 8))}px`;
+      hlToolbar.style.left = `${Math.max(12, Math.min(window.innerWidth - 300, rect.left))}px`;
+      hlNoteInput.value = ""; hlInspector.classList.add("hidden"); hlToolbar.classList.remove("hidden");
+    }
+    document.addEventListener("mouseup", e => { if (hlToolbar.contains(e.target) || hlInspector.contains(e.target)) return; setTimeout(handleTextSelection, 10); });
+    let touchTimer = null;
+    document.addEventListener("selectionchange", () => { if (!("ontouchstart" in window)) return; clearTimeout(touchTimer); touchTimer = setTimeout(handleTextSelection, 350); });
+    document.getElementById("hl-cancel-btn").addEventListener("click", () => { hlToolbar.classList.add("hidden"); pendingSelection = null; window.getSelection()?.removeAllRanges(); });
+    document.getElementById("hl-save-btn").addEventListener("click", () => {
+      if (!pendingSelection) return;
+      state.annotations.push({ id: "hl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), ...pendingSelection, color: selectedHlColor, note: hlNoteInput.value.trim() });
+      hlToolbar.classList.add("hidden"); pendingSelection = null; window.getSelection()?.removeAllRanges(); applyAllAnnotations(); saveState();
+    });
+    function clearHighlightsIn(c) { c.querySelectorAll("mark.user-hl").forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); }); }
+    function wrapExactText(container, ann) {
+      const w = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null), nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
+      let seen = 0;
+      for (const tn of nodes) {
+        let idx = -1, st = 0;
+        while ((idx = tn.nodeValue.indexOf(ann.exactText, st)) !== -1) {
+          if (seen === ann.occurrenceIndex) {
+            const r = document.createRange(); r.setStart(tn, idx); r.setEnd(tn, idx + ann.exactText.length);
+            const m = document.createElement("mark"); m.className = `user-hl hl-${ann.color}` + (ann.note ? " hl-has-note" : ""); m.dataset.hlId = ann.id;
+            r.surroundContents(m); return true;
+          }
+          seen++; st = idx + ann.exactText.length;
+        }
+      }
+      return false;
+    }
+    function applyAnnotationsToContainer(id) { const el = document.getElementById(id); if (!el) return; clearHighlightsIn(el); state.annotations.filter(a => a.containerId === id).forEach(a => { try { wrapExactText(el, a); } catch {} }); }
+    function applyAllAnnotations() { document.querySelectorAll(".annotatable[id]").forEach(el => applyAnnotationsToContainer(el.id)); }
+    document.addEventListener("click", e => {
+      const mark = e.target.closest("mark.user-hl");
+      if (mark) {
+        e.stopPropagation(); const ann = state.annotations.find(a => a.id === mark.dataset.hlId); if (!ann) return;
+        inspectingHlId = ann.id; const rect = mark.getBoundingClientRect();
+        hlInspector.style.top = `${Math.max(70, Math.min(window.innerHeight - 190, rect.bottom + 8))}px`;
+        hlInspector.style.left = `${Math.max(12, Math.min(window.innerWidth - 300, rect.left))}px`;
+        document.getElementById("hl-insp-quote").textContent = `「${ann.exactText}」`;
+        document.getElementById("hl-insp-note").value = ann.note || "";
+        hlToolbar.classList.add("hidden"); hlInspector.classList.remove("hidden");
+      } else if (!hlInspector.contains(e.target) && !hlToolbar.contains(e.target)) hlInspector.classList.add("hidden");
+    });
+    document.getElementById("hl-insp-close").addEventListener("click", () => hlInspector.classList.add("hidden"));
+    document.getElementById("hl-insp-update").addEventListener("click", () => { const a = state.annotations.find(x => x.id === inspectingHlId); if (a) { a.note = document.getElementById("hl-insp-note").value.trim(); applyAllAnnotations(); saveState(); } hlInspector.classList.add("hidden"); });
+    document.getElementById("hl-insp-del").addEventListener("click", () => { state.annotations = state.annotations.filter(x => x.id !== inspectingHlId); applyAllAnnotations(); saveState(); hlInspector.classList.add("hidden"); });
+
+    const notesBtn = document.getElementById("notes-menu-btn"), notesPop = document.getElementById("notes-popover");
+    notesBtn.addEventListener("click", e => { e.stopPropagation(); savePop.classList.add("hidden"); const h = notesPop.classList.toggle("hidden"); notesBtn.setAttribute("aria-expanded", String(!h)); });
+    function renderNotesDrawer() {
+      document.getElementById("notes-count").textContent = String(state.annotations.length);
+      const list = document.getElementById("notes-list");
+      if (!state.annotations.length) { list.innerHTML = `<p class="text-[var(--ink-muted)] py-2">尚無反白附註。反白任意導讀或六維拆解卡文字即可新增！</p>`; return; }
+      list.innerHTML = "";
+      state.annotations.forEach(ann => {
+        const card = document.createElement("div"); card.className = "p-2.5 rounded-lg border border-[var(--line-pencil)] bg-[var(--paper-tint)] space-y-1";
+        card.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-bold text-[11px] px-1.5 py-0.5 rounded hl-${ann.color}">第 ${ann.actIdx+1} 幕</span><div class="flex gap-1.5"><button class="jump-hl text-[11px] underline text-[var(--slate)] font-semibold">定位</button><button class="del-hl text-[11px] underline text-[var(--terracotta)]">刪除</button></div></div><div class="italic">「${ann.exactText}」</div>${ann.note ? `<div class="text-[var(--ink-muted)]">✎ ${ann.note}</div>` : ""}`;
+        card.querySelector(".jump-hl").addEventListener("click", () => { notesPop.classList.add("hidden"); goAct(ann.actIdx); setTimeout(() => { document.querySelector(`mark[data-hl-id="${ann.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 120); });
+        card.querySelector(".del-hl").addEventListener("click", () => { state.annotations = state.annotations.filter(a => a.id !== ann.id); applyAllAnnotations(); saveState(); });
+        list.appendChild(card);
+      });
+    }
+
+    // Standard Acts 1-5 Mechanics
+    function goAct(idx) {
+      state.currentAct = idx;
+      document.querySelectorAll(".act-section").forEach((s, i) => s.classList.toggle("hidden", i !== idx));
+      document.querySelectorAll("#chapter-nav .nav-pill").forEach((b, i) => { b.classList.toggle("active", i === idx); if (i === idx) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (idx === 1) setTimeout(drawMatchLines, 60);
+      saveState();
+    }
+    document.querySelectorAll("#chapter-nav .nav-pill").forEach(b => b.addEventListener("click", () => goAct(Number(b.dataset.act))));
+
+    function renderAct1() {
+      const el = document.getElementById("flaw-list"); el.innerHTML = "";
+      FLAWS_DATA.forEach(item => {
+        const found = state.flawsFound.has(item.id);
+        const btn = document.createElement("button"); btn.className = "w-full text-left sketch-btn p-3.5 text-sm flex items-start justify-between gap-3";
+        if (found) { btn.style.background = "var(--sage-soft)"; btn.style.borderColor = "var(--sage)"; }
+        btn.innerHTML = `<span>${item.text}</span><span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded ${found ? "bg-[var(--sage)] text-white" : "bg-[var(--paper-tint)] text-[var(--ink-muted)]"}">${found ? "✓ 已揪出" : "點擊診斷"}</span>`;
+        btn.addEventListener("click", () => {
+          const fb = document.getElementById("flaw-feedback"); fb.classList.remove("hidden", "toast-shake"); void fb.offsetWidth;
+          fb.innerHTML = `<div class="font-bold">${item.isFlaw ? "🎯 揪出致命謬誤！" : "💡 這句其實符合論文原意！"}</div><div>${item.why}</div>`;
+          if (item.isFlaw) { state.flawsFound.add(item.id); fb.style.borderColor = "var(--sage)"; fb.style.background = "var(--sage-soft)"; renderAct1(); saveState(); }
+          else { fb.style.borderColor = "var(--ochre)"; fb.style.background = "var(--ochre-soft)"; fb.classList.add("toast-shake"); }
+        });
+        el.appendChild(btn);
+      });
+      document.getElementById("flaw-counter").textContent = `已揪出 ${state.flawsFound.size} / 3`;
+    }
+
+    let pickedLeftId = null;
+    function renderAct2() {
+      const lw = document.getElementById("match-left"), rw = document.getElementById("match-right"), mb = document.getElementById("match-mobile-banner");
+      lw.innerHTML = ""; rw.innerHTML = "";
+      if (pickedLeftId) { mb.textContent = `👇 已選取「${MATCH_LEFT.find(x => x.id === pickedLeftId).title}」，請點選下方對應解方`; mb.classList.remove("hidden"); } else mb.classList.add("hidden");
+      MATCH_LEFT.forEach((item, idx) => {
+        const mR = state.matchedPairs[item.id], rObj = mR ? MATCH_RIGHT.find(r => r.id === mR) : null;
+        const c = document.createElement("div"); c.className = "match-card text-sm" + (pickedLeftId === item.id ? " picking" : "") + (rObj ? " matched" : ""); c.dataset.leftId = item.id;
+        if (rObj) { c.style.borderColor = rObj.color; c.style.background = rObj.soft; }
+        c.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-bold">${item.title}</span>${rObj ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full text-white" style="background:${rObj.color}">配對 #${idx+1}</span>` : ""}</div><div class="text-xs text-[var(--ink-muted)] mt-0.5">${item.sub}</div>`;
+        c.addEventListener("click", () => { if (rObj) return; pickedLeftId = pickedLeftId === item.id ? null : item.id; renderAct2(); });
+        lw.appendChild(c);
+      });
+      MATCH_RIGHT.forEach(item => {
+        const mL = Object.keys(state.matchedPairs).find(k => state.matchedPairs[k] === item.id);
+        const lIdx = mL ? MATCH_LEFT.findIndex(x => x.id === mL) : -1;
+        const c = document.createElement("div"); c.className = "match-card text-xs sm:text-sm" + (mL ? " matched" : ""); c.dataset.rightId = item.id;
+        if (mL) { c.style.borderColor = item.color; c.style.background = item.soft; }
+        c.innerHTML = `<div class="flex items-start justify-between gap-2"><span>${item.title}</span>${mL ? `<span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full text-white" style="background:${item.color}">配對 #${lIdx+1}</span>` : ""}</div>`;
+        c.addEventListener("click", () => {
+          if (mL || !pickedLeftId) return;
+          const clue = document.getElementById("match-clue"); clue.classList.remove("hidden", "toast-shake"); void clue.offsetWidth;
+          if (item.matchLeft === pickedLeftId) { state.matchedPairs[pickedLeftId] = item.id; pickedLeftId = null; clue.style.borderColor = "var(--sage)"; clue.style.background = "var(--sage-soft)"; clue.innerHTML = `<div class="font-bold text-[var(--sage)]">✓ 配對成功！</div><div>${item.why}</div>`; renderAct2(); saveState(); }
+          else { clue.style.borderColor = "var(--terracotta)"; clue.style.background = "var(--terracotta-soft)"; clue.innerHTML = `<div class="font-bold text-[var(--terracotta)]">↺ 再對照一下！</div><div>提示：Origenis(預測專利重疊)、Pfizer(製圖降NIH)、AMdEX(加密指揮整合)、Wheesbee(吹哨抓背叛)。</div>`; clue.classList.add("toast-shake"); }
+        });
+        rw.appendChild(c);
+      });
+      document.getElementById("match-counter").textContent = `已配對 ${Object.keys(state.matchedPairs).length} / 4`;
+      requestAnimationFrame(drawMatchLines);
+    }
+    function drawMatchLines() {
+      const svg = document.getElementById("match-svg"); if (!svg || window.innerWidth < 768) return;
+      const sr = svg.getBoundingClientRect(); if (!sr.width || !sr.height) return;
+      svg.innerHTML = "";
+      Object.entries(state.matchedPairs).forEach(([lId, rId]) => {
+        const lEl = document.querySelector(`[data-left-id="${lId}"]`), rEl = document.querySelector(`[data-right-id="${rId}"]`), rObj = MATCH_RIGHT.find(r => r.id === rId);
+        if (!lEl || !rEl || !rObj) return;
+        const lr = lEl.getBoundingClientRect(), rr = rEl.getBoundingClientRect();
+        const y1 = lr.top + lr.height/2 - sr.top, y2 = rr.top + rr.height/2 - sr.top;
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", `M 0 ${y1} C ${sr.width*0.42} ${y1}, ${sr.width*0.58} ${y2}, ${sr.width} ${y2}`);
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", getComputedStyle(document.documentElement).getPropertyValue(rObj.color.slice(4,-1)).trim() || "#6A8270");
+        p.setAttribute("stroke-width", "2.6"); p.setAttribute("stroke-dasharray", "6 4"); p.setAttribute("stroke-linecap", "round");
+        svg.appendChild(p);
+      });
+    }
+    window.addEventListener("resize", drawMatchLines);
+
+    let selectedCardId = null;
+    function updateBucketHighlights() {
+      const b = document.getElementById("bucket-selection-banner"), zones = document.querySelectorAll(".drop-zone");
+      if (selectedCardId) { b.textContent = `👇 已選取「${BUCKET_CARDS.find(c => c.id === selectedCardId).title}」，請點選下方目標職能箱`; b.classList.remove("hidden"); zones.forEach(z => z.classList.add("ready-target")); }
+      else { b.classList.add("hidden"); zones.forEach(z => z.classList.remove("ready-target")); }
+    }
+    function attemptDrop(cardId, key) {
+      const card = BUCKET_CARDS.find(c => c.id === cardId); if (!card) return;
+      const clue = document.getElementById("bucket-clue"); clue.classList.remove("hidden", "toast-shake"); void clue.offsetWidth;
+      if (card.target === key) { state.bucketPlaced[cardId] = key; selectedCardId = null; clue.style.borderColor = "var(--sage)"; clue.style.background = "var(--sage-soft)"; clue.innerHTML = `<strong>✓ 歸類正確！</strong> ${card.clue}`; renderAct3(); saveState(); }
+      else { selectedCardId = null; clue.style.borderColor = "var(--terracotta)"; clue.style.background = "var(--terracotta-soft)"; clue.innerHTML = `<strong>↺ 再想想：</strong> ${card.clue}`; clue.classList.add("toast-shake"); renderAct3(); }
+    }
+    function renderAct3() {
+      const pool = document.getElementById("bucket-pool"); pool.innerHTML = "";
+      document.querySelectorAll(".drop-zone .bucket-items").forEach(e => { e.innerHTML = ""; });
+      let count = 0;
+      BUCKET_CARDS.forEach(card => {
+        const pk = state.bucketPlaced[card.id];
+        if (pk) {
+          count++;
+          const zi = document.querySelector(`.drop-zone[data-bucket="${pk}"] .bucket-items`);
+          if (zi) { const ch = document.createElement("div"); ch.className = "p-2 rounded bg-[var(--paper-card)] border border-[var(--sage)] text-xs"; ch.innerHTML = `<strong class="text-[var(--sage)]">✓ ${card.title}</strong><div class="text-[var(--ink-muted)] mt-0.5">${card.desc}</div>`; zi.appendChild(ch); }
+        } else {
+          const el = document.createElement("div"); el.className = "drag-card text-xs sm:text-sm" + (selectedCardId === card.id ? " selected" : "");
+          el.draggable = true; el.innerHTML = `<div class="font-bold">${card.title}</div><div class="text-xs text-[var(--ink-muted)] mt-0.5">${card.desc}</div>`;
+          el.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", card.id); selectedCardId = card.id; updateBucketHighlights(); });
+          el.addEventListener("dragend", () => { selectedCardId = null; updateBucketHighlights(); });
+          el.addEventListener("click", () => { selectedCardId = selectedCardId === card.id ? null : card.id; renderAct3(); });
+          pool.appendChild(el);
+        }
+      });
+      document.getElementById("bucket-counter").textContent = `已歸檔 ${count} / ${BUCKET_CARDS.length}`;
+      updateBucketHighlights();
+    }
+    document.querySelectorAll(".drop-zone").forEach(z => {
+      z.addEventListener("dragover", e => { e.preventDefault(); z.classList.add("drag-over"); });
+      z.addEventListener("dragleave", () => z.classList.remove("drag-over"));
+      z.addEventListener("drop", e => { e.preventDefault(); z.classList.remove("drag-over"); const id = e.dataTransfer.getData("text/plain") || selectedCardId; if (id) attemptDrop(id, z.dataset.bucket); });
+      z.addEventListener("click", () => { if (selectedCardId) attemptDrop(selectedCardId, z.dataset.bucket); });
+    });
+
+    function renderHeatmap() {
+      document.getElementById("sev-slider").value = String(state.sev); document.getElementById("rdy-slider").value = String(state.rdy);
+      document.getElementById("sev-val").textContent = state.sev ? "高（紅）" : "低（白）";
+      document.getElementById("rdy-val").textContent = state.rdy ? "高（綠）" : "低（白）";
+      const out = document.getElementById("heatmap-output");
+      if (state.sev === 1 && state.rdy === 1) { out.style.borderColor = "var(--sage)"; out.style.background = "var(--sage-soft)"; out.innerHTML = `<div class="font-bold text-sm text-[var(--sage)]">🟢 策略 1：紅 × 綠（立即啟動導入）</div><p class="text-xs mt-1">痛點嚴重且 AI 技術高度就緒（如論文範例中的 Cell I、IV、V、VI、VII），優先配置資源快速創造商業價值！</p>`; }
+      else if (state.sev === 1 && state.rdy === 0) { out.style.borderColor = "var(--ochre)"; out.style.background = "var(--ochre-soft)"; out.innerHTML = `<div class="font-bold text-sm text-[var(--ochre)]">🟡 策略 2：紅 × 白（密切追蹤、暫緩硬上）</div><p class="text-xs mt-1">痛點雖嚴重但 AI 尚未成熟（如高度情感同理調解），先由人類專家處理並持續追蹤技術演進。</p>`; }
+      else if (state.sev === 0 && state.rdy === 1) { out.style.borderColor = "var(--slate)"; out.style.background = "var(--slate-soft)"; out.innerHTML = `<div class="font-bold text-sm text-[var(--slate)]">🔵 策略 3：白 × 綠（評估錦上添花增益）</div><p class="text-xs mt-1">目前並非最大痛點但 AI 工具高度成熟（如 Cell II 媒合者），可評估低成本導入帶來額外效率紅利。</p>`; }
+      else { out.style.borderColor = "var(--line-pencil)"; out.style.background = "var(--paper-card)"; out.innerHTML = `<div class="font-bold text-sm text-[var(--ink-muted)]">⚪ 低優先級區（白 × 白）</div><p class="text-xs mt-1">既非關鍵痛點、AI 技術也未成熟，暫無需投入預算。</p>`; }
+    }
+    document.getElementById("sev-slider").addEventListener("input", e => { state.sev = Number(e.target.value); renderHeatmap(); saveState(); });
+    document.getElementById("rdy-slider").addEventListener("input", e => { state.rdy = Number(e.target.value); renderHeatmap(); saveState(); });
+
+    function renderAct4Quiz() {
+      const w = document.getElementById("sim-quiz"); w.innerHTML = "";
+      SIM_QUIZ.forEach((item, qi) => {
+        const solved = state.simSolved.has(qi);
+        const box = document.createElement("div"); box.className = "sketch-card-soft p-4 space-y-2.5";
+        box.innerHTML = `<div class="font-bold text-sm">${item.q}</div>`;
+        const ow = document.createElement("div"); ow.className = "space-y-1.5";
+        const fb = document.createElement("div"); fb.className = "text-xs p-3 rounded leading-relaxed " + (solved ? "bg-[var(--sage-soft)] border border-[var(--sage)]" : "hidden");
+        if (solved) fb.textContent = item.explain;
+        item.options.forEach((t, oi) => {
+          const b = document.createElement("button"); b.className = "w-full text-left sketch-btn text-xs sm:text-sm py-2 px-3";
+          if (solved && oi === item.answer) { b.style.background = "var(--sage-soft)"; b.style.borderColor = "var(--sage)"; }
+          b.textContent = t;
+          b.addEventListener("click", () => {
+            fb.classList.remove("hidden", "toast-shake"); void fb.offsetWidth;
+            if (oi === item.answer) { state.simSolved.add(qi); renderAct4Quiz(); saveState(); }
+            else { fb.style.background = "var(--terracotta-soft)"; fb.style.border = "1px solid var(--terracotta)"; fb.textContent = "↺ 調調看上方雙熱力圖滑桿，思考痛點與技術就緒度的交集！"; fb.classList.add("toast-shake"); }
+          });
+          ow.appendChild(b);
+        });
+        box.appendChild(ow); box.appendChild(fb); w.appendChild(box);
+      });
+      document.getElementById("sim-counter").textContent = `診斷 ${state.simSolved.size} / ${SIM_QUIZ.length}`;
+    }
+
+    function renderAct5() {
+      const w = document.getElementById("rpg-container"); w.innerHTML = ""; let ok = 0;
+      RPG_SCENARIOS.forEach(sc => {
+        const ci = state.rpgAnswers[sc.id], co = typeof ci === "number" ? sc.choices[ci] : null;
+        if (co && co.ok) ok++;
+        const card = document.createElement("div"); card.className = "sketch-card-soft p-4 space-y-3";
+        card.innerHTML = `<div class="font-bold text-base">${sc.title}</div><p class="text-sm text-[var(--ink-muted)]">${sc.prompt}</p>`;
+        const btns = document.createElement("div"); btns.className = "space-y-2";
+        sc.choices.forEach((ch, idx) => {
+          const b = document.createElement("button"); b.className = "w-full text-left sketch-btn text-xs sm:text-sm py-2.5 px-3.5";
+          if (ci === idx) { b.style.background = ch.ok ? "var(--sage-soft)" : "var(--terracotta-soft)"; b.style.borderColor = ch.ok ? "var(--sage)" : "var(--terracotta)"; }
+          b.textContent = ch.label;
+          b.addEventListener("click", () => { state.rpgAnswers[sc.id] = idx; renderAct5(); saveState(); });
+          btns.appendChild(b);
+        });
+        card.appendChild(btns);
+        if (co) { const fb = document.createElement("div"); fb.className = "p-3.5 rounded text-xs sm:text-sm border leading-relaxed"; fb.style.background = co.ok ? "var(--sage-soft)" : "var(--terracotta-soft)"; fb.style.borderColor = co.ok ? "var(--sage)" : "var(--terracotta)"; fb.textContent = co.reply; card.appendChild(fb); }
+        w.appendChild(card);
+      });
+      document.getElementById("rpg-counter").textContent = `已拍板 ${ok} / ${RPG_SCENARIOS.length}`;
+    }
+
+    function updateMarkdownPreview() {
+      const c = Array.from(document.querySelectorAll(".md-opt:checked")).map(e => e.value);
+      const out = ["# AI 賦能開放式創新｜Broekhuizen et al. (2023, JBR 167:114196) 深度筆記\n"];
+      if (c.includes("matrix")) {
+        out.push("## 1. 3×3 AI-OI 九大角色（Mapping / Coordinating / Controlling）",
+          "- **Initiation 啟動**：I. Scout 偵察兵（Kanetix）、II. Matchmaker 媒合者（Palantir Foundry）、III. Forecaster 預測者（Origenis）",
+          "- **Development 開發**：IV. Cartographer 製圖師（Pfizer & IBM Watson）、V. Conductor 指揮家（AMdEX / Spacemaker）、VI. Whistleblower 吹哨者（Wheesbee）",
+          "- **Realization 實現**：VII. Vanguard 先鋒（ITONICS）、VIII. Broker 經紀人（Heineken & Blue Yonder）、IX. Custodian 守護者（SIOPE & AMdEX）\n");
+      }
+      if (c.includes("heatmap")) {
+        out.push("## 2. 雙熱力圖診斷策略（Fig. 2）",
+          "- **紅 × 綠（嚴重痛點 × 高就緒）**：立即導入，最快變現。",
+          "- **紅 × 白（嚴重痛點 × 低就緒）**：暫緩硬上，持續追蹤 AI 演進。",
+          "- **白 × 綠（非痛點 × 高就緒）**：評估低門檻額外增益。\n");
+      }
+      if (c.includes("agenda")) {
+        out.push("## 3. 四大暗面張力與管理建議",
+          "- **開放悖論放大**：採加密資料主權架構（AMdEX / 區塊鏈）共享資料但不失控。",
+          "- **市場壟斷風險**：數據巨頭（Meta/Microsoft/Alphabet）可能排擠中小企業。",
+          "- **AI 的人性面**：防範集權化、去技能化、演算法厭惡與科技壓力。\n");
+      }
+      if (c.includes("myNotes") && state.annotations.length) {
+        out.push("## 4. 我的個人反白與附註筆記");
+        state.annotations.forEach((a, i) => { out.push(`${i+1}. **[第 ${a.actIdx+1} 幕]** 「${a.exactText}」${a.note ? `\n   - 附註：${a.note}` : ""}`); });
+      }
+      document.getElementById("md-preview").value = out.join("\n");
+    }
+    document.querySelectorAll(".md-opt").forEach(cb => cb.addEventListener("change", updateMarkdownPreview));
+    document.getElementById("btn-copy-md").addEventListener("click", async () => { const t = document.getElementById("md-preview").value, s = document.getElementById("md-status"); try { await navigator.clipboard.writeText(t); s.textContent = "✓ 已複製！"; } catch { document.getElementById("md-preview").select(); document.execCommand("copy"); s.textContent = "✓ 已複製！"; } setTimeout(() => { s.textContent = ""; }, 2500); });
+    document.getElementById("btn-dl-md").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([document.getElementById("md-preview").value], { type: "text/markdown;charset=utf-8" })); a.download = "broekhuizen_2023_deep_notes.md"; a.click(); });
+
+    function updateProgressUI() {
+      const flags = [state.flawsFound.size >= 3, Object.keys(state.matchedPairs).length >= 4, Object.keys(state.bucketPlaced).length >= BUCKET_CARDS.length, state.simSolved.size >= SIM_QUIZ.length, RPG_SCENARIOS.every(sc => typeof state.rpgAnswers[sc.id] === "number" && sc.choices[state.rpgAnswers[sc.id]].ok)];
+      document.getElementById("overall-progress-badge").textContent = `進度 ${flags.filter(Boolean).length} / 5 幕`;
+      flags.forEach((d, i) => { document.querySelector(`#chapter-nav .nav-pill[data-act="${i}"]`)?.classList.toggle("done", d); document.getElementById(`badge-act-${i}`)?.classList.toggle("hidden", !d); });
+    }
+    function applyTheme() { const dark = state.theme === "dark"; document.documentElement.classList.toggle("dark-sketch", dark); document.getElementById("theme-toggle").textContent = dark ? "☀️ 暖色紙" : "🌙 夜讀紙"; setTimeout(drawMatchLines, 50); }
+    document.getElementById("theme-toggle").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); });
+
+    const saveBtn = document.getElementById("save-menu-btn"), savePop = document.getElementById("save-popover"), saveFb = document.getElementById("save-feedback");
+    saveBtn.addEventListener("click", e => { e.stopPropagation(); notesPop.classList.add("hidden"); const h = savePop.classList.toggle("hidden"); saveBtn.setAttribute("aria-expanded", String(!h)); });
+    document.addEventListener("click", e => {
+      if (!savePop.contains(e.target) && e.target !== saveBtn) { savePop.classList.add("hidden"); saveBtn.setAttribute("aria-expanded", "false"); }
+      if (!notesPop.contains(e.target) && e.target !== notesBtn) { notesPop.classList.add("hidden"); notesBtn.setAttribute("aria-expanded", "false"); }
+    });
+    document.getElementById("btn-copy-link").addEventListener("click", async () => { try { history.replaceState(null, "", "#s=" + encodeURIComponent(encodeHash(state))); await navigator.clipboard.writeText(location.href); saveFb.textContent = "✓ 已複製含進度與附註的連結！"; } catch { saveFb.textContent = "✓ 已更新網址列。"; } });
+    document.getElementById("btn-export-json").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(serializeState(state), null, 2)], { type: "application/json" })); a.download = "broekhuizen_2023_progress_notes.json"; a.click(); saveFb.textContent = "✓ 已匯出。"; });
+    document.getElementById("input-import-json").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { state = deserializeState(JSON.parse(r.result)); initAll(); saveState(); saveFb.textContent = "✓ 已載入！"; } catch { saveFb.textContent = "⚠ 格式無效。"; } }; r.readAsText(f); });
+    document.getElementById("btn-reset-all").addEventListener("click", () => { if (!confirm("確定重置全部進度與反白附註嗎？")) return; state = createDefaultState(); try { localStorage.removeItem(STORAGE_KEY); } catch {} history.replaceState(null, "", location.pathname + location.search); initAll(); saveState(); saveFb.textContent = "↺ 已重置。"; });
+
+    function initAll() { applyTheme(); renderConceptCards(); renderConceptMap(); renderAct1(); renderAct2(); renderAct3(); renderHeatmap(); renderAct4Quiz(); renderAct5(); applyAllAnnotations(); renderNotesDrawer(); updateMarkdownPreview(); goAct(state.currentAct); updateProgressUI(); }
+    initAll();
+  </script>
+</body>
+</html>
