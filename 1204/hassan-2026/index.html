@@ -1498,21 +1498,6 @@
     }
     initAll();
   </script>
-<!-- Auto-injected QA Notes Link -->
-<style data-qa-link-style="true">
-  .qa-notes-fab {
-    position: fixed; right: 18px; bottom: 18px; z-index: 9999;
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 15px; background: #fcfbf7; color: #141414;
-    border: 2px solid #141414; border-radius: 999px;
-    font-family: "LXGW WenKai TC", "Noto Sans TC", sans-serif;
-    font-size: 14px; font-weight: 700; text-decoration: none;
-    box-shadow: 3px 3px 0 #141414; transition: transform 0.12s ease, background 0.12s ease;
-  }
-  .qa-notes-fab:hover { background: #141414; color: #fff; transform: translate(-1px, -1px); }
-  @media print { .qa-notes-fab { display: none !important; } }
-</style>
-<a class="qa-notes-fab" data-qa-link-injected="true" href="./qa.html" title="檢視 NotebookLM 討論筆記">💬 討論筆記</a>
 <!-- Auto-injected Portal Home Link -->
 <style data-portal-home-style="true">
   .portal-home-fab {
@@ -1528,5 +1513,72 @@
   @media print { .portal-home-fab { display: none !important; } }
 </style>
 <a class="portal-home-fab" data-portal-home-injected="true" href="../../" title="返回總目錄">🏠 返回總目錄</a>
+<!-- Auto-injected Embedded QA Notes Modal -->
+<style data-qa-modal-style="true">
+  .qa-notes-fab {
+    position: fixed; right: 18px; bottom: 18px; z-index: 9998;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 15px; background: #fcfbf7; color: #141414;
+    border: 2px solid #141414; border-radius: 999px;
+    font-family: "LXGW WenKai TC", "Noto Sans TC", sans-serif;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 3px 3px 0 #141414; transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .qa-notes-fab:hover { background: #141414; color: #fff; transform: translate(-1px, -1px); }
+  .qa-modal-backdrop {
+    position: fixed; inset: 0; z-index: 10000; display: none;
+    background: rgba(20, 20, 20, 0.58); backdrop-filter: blur(2px);
+    padding: 18px; align-items: center; justify-content: center;
+  }
+  .qa-modal-backdrop.open { display: flex; }
+  .qa-modal-shell {
+    width: min(1180px, 96vw); height: min(92vh, 960px);
+    background: #f8f6f0; border: 3px solid #141414; border-radius: 14px;
+    box-shadow: 8px 8px 0 #141414; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .qa-modal-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; background: #141414; color: #fff;
+    font-family: "Noto Sans TC", sans-serif; font-size: 14px; font-weight: 700;
+  }
+  .qa-modal-actions { display: flex; align-items: center; gap: 8px; }
+  .qa-modal-btn {
+    background: #fff; color: #141414; border: 1.5px solid #fff; border-radius: 6px;
+    padding: 4px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .qa-modal-btn:hover { background: #e8e5dd; }
+  .qa-modal-frame { flex: 1; width: 100%; border: 0; background: #f8f6f0; }
+  @media print { .qa-notes-fab, .qa-modal-backdrop { display: none !important; } }
+</style>
+<button type="button" class="qa-notes-fab" data-qa-modal-injected="true" onclick="window.__openQaModal()" title="開啟內嵌 NotebookLM 討論筆記">💬 討論筆記</button>
+<div id="qa-modal-backdrop" class="qa-modal-backdrop" onclick="if(event.target===this)window.__closeQaModal()">
+  <div class="qa-modal-shell" role="dialog" aria-modal="true" aria-label="NotebookLM 討論筆記">
+    <div class="qa-modal-bar">
+      <span>💬 討論筆記（內嵌預覽）</span>
+      <div class="qa-modal-actions">
+        <a class="qa-modal-btn" href="./qa.html" target="_blank" rel="noopener">↗ 獨立分頁開啟</a>
+        <button type="button" class="qa-modal-btn" onclick="window.__closeQaModal()">✕ 關閉</button>
+      </div>
+    </div>
+    <iframe id="qa-modal-frame" class="qa-modal-frame" data-src="./qa.html" title="NotebookLM 討論筆記"></iframe>
+  </div>
+</div>
+<script data-qa-modal-script="true">
+  window.__openQaModal = function () {
+    var bd = document.getElementById("qa-modal-backdrop");
+    var fr = document.getElementById("qa-modal-frame");
+    if (fr && !fr.getAttribute("src")) fr.setAttribute("src", fr.getAttribute("data-src"));
+    if (bd) bd.classList.add("open");
+    document.body.style.overflow = "hidden";
+  };
+  window.__closeQaModal = function () {
+    var bd = document.getElementById("qa-modal-backdrop");
+    if (bd) bd.classList.remove("open");
+    document.body.style.overflow = "";
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") window.__closeQaModal();
+  });
+</script>
 </body>
 </html>
