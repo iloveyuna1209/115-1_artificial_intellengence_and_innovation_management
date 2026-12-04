@@ -1068,5 +1068,20 @@
     function initAll() { applyTheme(); renderConceptCards(); renderConceptMap(); renderAct1(); renderAct2(); renderOptSim(); renderAct3Quiz(); renderAct4(); renderAct5(); applyAllAnnotations(); renderNotesDrawer(); updateMarkdownPreview(); goAct(state.currentAct); updateProgressUI(); }
     initAll();
   </script>
+<!-- Auto-injected QA Notes Link -->
+<style data-qa-link-style="true">
+  .qa-notes-fab {
+    position: fixed; right: 18px; bottom: 18px; z-index: 9999;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 15px; background: #fcfbf7; color: #141414;
+    border: 2px solid #141414; border-radius: 999px;
+    font-family: "LXGW WenKai TC", "Noto Sans TC", sans-serif;
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    box-shadow: 3px 3px 0 #141414; transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .qa-notes-fab:hover { background: #141414; color: #fff; transform: translate(-1px, -1px); }
+  @media print { .qa-notes-fab { display: none !important; } }
+</style>
+<a class="qa-notes-fab" data-qa-link-injected="true" href="./qa.html" title="檢視 NotebookLM 討論筆記">💬 討論筆記</a>
 </body>
 </html>

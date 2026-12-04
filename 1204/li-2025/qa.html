@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Li et al. (2026) — AI 專業化與科技併購｜NotebookLM 討論筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #141414;
+      --ink-soft: #2e2e2e;
+      --ink-muted: #555555;
+      --paper: #f8f6f0;
+      --card-bg: #fcfbf7;
+      --hatch: rgba(20, 20, 20, 0.08);
+      --font-hand: "LXGW WenKai TC", "DFKai-SB", "BiauKai", "Noto Sans TC", serif;
+      --font-sans: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --font-en: "Patrick Hand", "LXGW WenKai TC", cursive;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e6e3db;
+      color: var(--ink);
+      font-family: var(--font-hand);
+      line-height: 1.68;
+      padding: 24px 16px 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    body.pure-white {
+      --paper: #ffffff;
+      --card-bg: #ffffff;
+      background: #f0f0f0;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      justify-content: center;
+      font-family: var(--font-sans);
+      width: 100%;
+      max-width: 1060px;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.12s ease;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .toolbar a:hover,
+    .toolbar button:hover,
+    .toolbar button.active {
+      background: var(--ink);
+      color: #fff;
+      transform: translate(-1px, -1px);
+    }
+
+    /* Main Poster */
+    .poster {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(20, 20, 20, 0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border: 3px solid var(--ink);
+      border-radius: 14px 20px 15px 18px / 18px 14px 20px 15px;
+      box-shadow: 8px 8px 0 rgba(20, 20, 20, 0.88);
+      padding: 34px 36px 32px;
+      transition: max-width 0.25s ease;
+    }
+
+    body.pure-white .poster { background-image: none; }
+    body.landscape .poster { max-width: 1400px; padding: 26px 32px; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 24px; }
+    .meta-tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 12px;
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+
+    .ribbon {
+      display: inline-block;
+      padding: 12px 30px;
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 255px 12px 240px 14px / 14px 230px 12px 255px;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .ribbon h1 {
+      font-size: clamp(20px, 2.7vw, 30px);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      margin-bottom: 14px;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav-pill {
+      padding: 3px 11px;
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px 18px 15px 17px / 17px 14px 18px 15px;
+      padding: 20px 22px;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 .card { margin-bottom: 0; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed rgba(20, 20, 20, 0.35);
+    }
+
+    .badge {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 50% 45% 52% 48%;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--font-en);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-title { font-size: 18px; font-weight: 700; }
+    .card-sub {
+      margin-left: auto;
+      font-family: var(--font-en);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      border: 1.5px solid var(--ink);
+      padding: 1px 9px;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .q-prompt {
+      font-size: 14px;
+      color: var(--ink-soft);
+      background: repeating-linear-gradient(-45deg, transparent, transparent 6px, rgba(20,20,20,0.035) 6px, rgba(20,20,20,0.035) 8px);
+      border-left: 3.5px solid var(--ink);
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .sketch-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 15px;
+    }
+
+    .sketch-list li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .sketch-list li::before {
+      content: "✎";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 13px;
+    }
+
+    .hl {
+      font-weight: 700;
+      background: linear-gradient(transparent 62%, rgba(20, 20, 20, 0.14) 62%);
+      padding: 0 3px;
+    }
+
+    .box-hl {
+      display: inline-block;
+      font-weight: 700;
+      border: 1.6px solid var(--ink);
+      border-radius: 6px;
+      padding: 0 6px;
+      background: #fff;
+      line-height: 1.4;
+    }
+
+    .formula-box {
+      margin: 10px 0;
+      padding: 8px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #fff;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13.8px;
+      background: #fff;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      border: 1.6px solid var(--ink);
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .mini-table th {
+      background: #141414;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    details.cite {
+      margin-top: 12px;
+      border-top: 1.5px dashed rgba(20, 20, 20, 0.35);
+      padding-top: 8px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    details.cite summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    details.cite p { margin-top: 6px; padding-left: 12px; }
+
+    /* Cloze Summary Banner */
+    .cloze-card {
+      background: #141414;
+      color: #fff;
+      border: 3px solid #141414;
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: 5px 5px 0 rgba(20, 20, 20, 0.3);
+      margin-bottom: 16px;
+    }
+
+    .cloze-card h3 {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      opacity: 0.85;
+    }
+
+    .cloze-card p { font-size: 16px; line-height: 1.75; }
+
+    .cloze-blank {
+      display: inline;
+      background: #fff;
+      color: #141414;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    svg.sketch-svg { width: 100%; height: auto; display: block; min-width: 720px; }
+
+    .footer {
+      padding-top: 10px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+    }
+
+    @media (max-width: 860px) {
+      .poster { padding: 20px 16px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .card-sub { display: none; }
+    }
+
+    @media print {
+      body { background: #fff !important; padding: 0; }
+      .toolbar { display: none !important; }
+      .poster {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        border: 2px solid #000;
+        padding: 16px 20px;
+      }
+      .card { box-shadow: 2px 2px 0 #000; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <defs>
+      <filter id="ink-rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <pattern id="diag-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#141414" stroke-width="1" stroke-opacity="0.2" />
+      </pattern>
+      <pattern id="cross-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+        <path d="M0 8 L8 0 M-2 2 L2 -2 M6 10 L10 6" stroke="#141414" stroke-width="0.9" stroke-opacity="0.16" />
+        <path d="M0 0 L8 8 M-2 6 L2 10 M6 -2 L10 2" stroke="#141414" stroke-width="0.7" stroke-opacity="0.11" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <nav class="toolbar">
+    <a href="./index.html">← 返回論文簡報</a>
+    <button id="btn-portrait" class="active" onclick="setLayout('portrait')">3:4 海報直版</button>
+    <button id="btn-landscape" onclick="setLayout('landscape')">16:9 簡報橫版</button>
+    <button onclick="toggleAllCites()">展開／收合原文頁碼</button>
+    <button onclick="togglePaper()">純白底／紙紋底</button>
+    <button onclick="window.print()">列印／匯出 PDF</button>
+  </nav>
+
+  <main class="poster">
+    <header class="header">
+      <div class="meta-tag">NOTEBOOKLM Q&amp;A SKETCHNOTE · LI ET AL. (2026)</div>
+      <div>
+        <div class="ribbon">
+          <h1>企業 AI 專業化如何驅動科技併購？實質選擇權視角</h1>
+        </div>
+      </div>
+      <p class="subtitle">Examining the Effect of a Firm’s AI Specialization on the Technology Firms it Acquires: A Real Options Perspective</p>
+      <div class="nav-pills">
+        <span class="nav-pill">① AI 專業化指標與界線</span>
+        <span class="nav-pill">② 實質選擇權與可行使性</span>
+        <span class="nav-pill">③ 三種不確定性調節</span>
+        <span class="nav-pill">④ 樣本侷限與計量識別</span>
+        <span class="nav-pill">⑤ 一句話核心結論</span>
+      </div>
+    </header>
+
+    <!-- HERO FLOWCHART SVG -->
+    <section class="card">
+      <div class="card-header">
+        <div class="badge">★</div>
+        <h2 class="card-title">全景因果邏輯圖：從內部 AI 專精到外部併購兌現</h2>
+        <span class="card-sub">Real Options Mechanism</span>
+      </div>
+      <div class="svg-wrap">
+        <svg class="sketch-svg" viewBox="0 0 960 320">
+          <g filter="url(#ink-rough)" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Step 1: Internal AI Specialization -->
+            <rect x="16" y="22" width="205" height="92" rx="10" fill="url(#diag-hatch)" stroke-width="2.4" />
+            <text x="118" y="47" text-anchor="middle" font-size="14" font-weight="700" stroke="none" fill="#141414">① 內部能量蓄積</text>
+            <text x="118" y="69" text-anchor="middle" font-size="13" font-weight="700" stroke="none" fill="#141414">高 AI 專業化</text>
+            <text x="118" y="88" text-anchor="middle" font-size="12" stroke="none" fill="#333">AI 專利 ÷ 總專利 ∈ [0,1]</text>
+            <text x="118" y="104" text-anchor="middle" font-size="11.5" stroke="none" fill="#333">(USPTO AIPD 發明產出端)</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <path d="M224 68 L266 68 M258 62 L267 68 L258 74" fill="none" stroke-width="2.4" />
+
+            <!-- Step 2: Absorptive Capacity & Portfolio -->
+            <rect x="272" y="22" width="235" height="92" rx="10" fill="#fff" stroke-width="2.4" />
+            <text x="389" y="47" text-anchor="middle" font-size="14" font-weight="700" stroke="none" fill="#141414">② 累積底層先驗知識</text>
+            <text x="389" y="69" text-anchor="middle" font-size="13" font-weight="700" stroke="none" fill="#141414">強化「吸收能力」</text>
+            <text x="389" y="89" text-anchor="middle" font-size="12" stroke="none" fill="#333">形成「潛在策略選擇權組合」</text>
+            <text x="389" y="105" text-anchor="middle" font-size="11.5" stroke="none" fill="#333">(辨識技術真偽、評估整合價值)</text>
+
+            <!-- Split Arrows -->
+            <path d="M510 52 L565 40 M556 35 L566 40 L558 47" fill="none" stroke-width="2.2" />
+            <path d="M510 86 L565 104 M558 96 L566 104 L556 108" fill="none" stroke-width="2" stroke-dasharray="5 4" />
+
+            <!-- High Specialization Path -->
+            <rect x="572" y="14" width="370" height="58" rx="9" fill="#141414" stroke-width="2.2" />
+            <text x="757" y="38" text-anchor="middle" font-size="13.5" font-weight="700" stroke="none" fill="#fff">高 AI 專精企業：選擇權具「可行使性」(H1: β = 0.456, p &lt; 0.05)</text>
+            <text x="757" y="58" text-anchor="middle" font-size="12" stroke="none" fill="#e8e8e8">看懂黑箱門道、整合摩擦低 → 主動發動外部 AI 併購</text>
+
+            <!-- Low Specialization Path -->
+            <rect x="572" y="84" width="370" height="46" rx="9" fill="url(#cross-hatch)" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="757" y="104" text-anchor="middle" font-size="13" font-weight="700" stroke="none" fill="#141414">低 AI 專精企業：期權無法行使 (Unexercisable)</text>
+            <text x="757" y="121" text-anchor="middle" font-size="11.5" stroke="none" fill="#333">不懂技術門道、買進難消化 → 退守傳統非 AI 收購</text>
+
+            <!-- Down arrow from High Specialization to 3 Moderators -->
+            <path d="M118 156 L118 175 M480 144 L480 175 M840 144 L840 175" fill="none" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M118 156 L840 156" fill="none" stroke-width="1.8" />
+            <path d="M757 72 L757 156" fill="none" stroke-width="2.4" />
+            <rect x="330" y="142" width="300" height="26" rx="13" fill="#fff" stroke-width="2" />
+            <text x="480" y="159" text-anchor="middle" font-size="12.5" font-weight="700" stroke="none" fill="#141414">③ 行使門檻：行使成本 &lt; 預期回報（掃除三大不確定性）</text>
+
+            <!-- Moderator 1: H2 -->
+            <rect x="20" y="178" width="286" height="66" rx="8" fill="#fff" stroke-width="2.2" />
+            <text x="163" y="199" text-anchor="middle" font-size="13.5" font-weight="700" stroke="none" fill="#141414">H2（負向調節）：目標研發強度低</text>
+            <text x="163" y="218" text-anchor="middle" font-size="12" stroke="none" fill="#333">技術成熟定型、非初期摸索</text>
+            <text x="163" y="235" text-anchor="middle" font-size="12.5" font-weight="700" stroke="none" fill="#141414">→ 降低「技術不確定性」</text>
+
+            <!-- Moderator 2: H3 -->
+            <rect x="337" y="178" width="286" height="66" rx="8" fill="#fff" stroke-width="2.2" />
+            <text x="480" y="199" text-anchor="middle" font-size="13.5" font-weight="700" stroke="none" fill="#141414">H3（正向調節）：目標自我流動性高</text>
+            <text x="480" y="218" text-anchor="middle" font-size="12" stroke="none" fill="#333">10-K 產品文字年變動率高、善商品化</text>
+            <text x="480" y="235" text-anchor="middle" font-size="12.5" font-weight="700" stroke="none" fill="#141414">→ 降低「模態／商業化不確定性」</text>
+
+            <!-- Moderator 3: H4 -->
+            <rect x="654" y="178" width="286" height="66" rx="8" fill="#fff" stroke-width="2.2" />
+            <text x="797" y="199" text-anchor="middle" font-size="13.5" font-weight="700" stroke="none" fill="#141414">H4（正向調節）：產品市場重疊度高</text>
+            <text x="797" y="218" text-anchor="middle" font-size="12" stroke="none" fill="#333">SIC 行業碼一致、賽道與客戶相通</text>
+            <text x="797" y="235" text-anchor="middle" font-size="12.5" font-weight="700" stroke="none" fill="#141414">→ 降低「互補性不確定性」</text>
+
+            <!-- Converge to Outcome -->
+            <path d="M163 244 L163 262 L797 262 L797 244 M480 244 L480 274 M474 268 L480 276 L486 268" fill="none" stroke-width="2.2" />
+            <rect x="140" y="278" width="680" height="34" rx="10" fill="url(#diag-hatch)" stroke-width="2.4" />
+            <text x="480" y="300" text-anchor="middle" font-size="14" font-weight="700" stroke="none" fill="#141414">④ 精準行使選擇權：最低整合成本發動 AI 併購 → 取得外部互補能力 → 確立持續數位競爭優勢</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Q1 & Q2 -->
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-header">
+          <div class="badge">1</div>
+          <h2 class="card-title">AI 專業化的定義、衡量與概念界線</h2>
+          <span class="card-sub">Construct &amp; Measure</span>
+        </div>
+        <div class="q-prompt">Q1：如何以客觀指標測量 AI 專業化？為何能反映創意努力並與採用、使用及人力資本區隔？</div>
+        <div class="formula-box">AI 專業化 = 收購方當年度 AI 專利數 ÷ 當年度總專利數 ∈ [0, 1]</div>
+        <ul class="sketch-list">
+          <li><span class="hl">白話構思</span>：不是比公司規模大，而是看企業把研發心力多麼「專注押注」在 AI 核心技術的發明突破上（採 USPTO AIPD 資料集）。</li>
+          <li><span class="hl">剔除規模干擾</span>：比率指標比單純計數更能真實呈現研發資源配置偏向 AI 的相對創意努力。</li>
+        </ul>
+        <table class="mini-table">
+          <thead>
+            <tr><th>概念</th><th>所處階段</th><th>與 AI 專業化之差異</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>AI 採用／使用</strong></td><td>應用端</td><td>引進現成套裝工具，無底層發明能力與專利壁壘。</td></tr>
+            <tr><td><strong>AI 人力資本</strong></td><td>投入端</td><td>衡量招聘多少 ML 工程師，不保證轉化為核心專利產出。</td></tr>
+            <tr><td><strong>AI 專業化</strong></td><td><strong>發明產出端</strong></td><td>自主產出排他性 AI 專利，建立吸收能力與選擇權基石。</td></tr>
+          </tbody>
+        </table>
+        <details class="cite">
+          <summary>📖 原文依據／頁碼</summary>
+          <p>第 2、5 頁（定義為相對發明努力：<em>inventive effort in developing AI technologies relative to non-AI technologies</em>）；第 13–14 頁（Methods：AIPD 八大分類、比率公式與概念區隔）。</p>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div class="badge">2</div>
+          <h2 class="card-title">實質選擇權：內部打底與外部兌現</h2>
+          <span class="card-sub">Real Options Theory</span>
+        </div>
+        <div class="q-prompt">Q2：實質選擇權如何串聯內部研發與外部併購？為何內部知識創造選擇權、收購是行使途徑？</div>
+        <ul class="sketch-list">
+          <li><span class="hl">先驗知識創造潛在選擇權</span>：面對 AI 快速演進與黑箱難懂特性（Inscrutability），內部研發累積的底層先驗知識大幅強化<span class="box-hl">吸收能力（Absorptive Capacity）</span>，形同替公司儲備「成長型策略選擇權組合」。</li>
+          <li><span class="hl">併購 = 行使（Exercise）期權</span>：當外部出現成熟互補能力時，發動收購即等同「行使這張期權」，立刻拼合外部技術版圖、省下重造輪子的時間。</li>
+          <li><span class="hl">可行使性（Exercisability）分水嶺</span>：缺乏內部 AI 專精的企業不懂技術門道，外部機會淪為「無法執行的選擇權」，只能轉向保守的非 AI 收購；高專精企業則能壓低整合摩擦，使 AI 併購成為高可行路徑。</li>
+        </ul>
+        <details class="cite">
+          <summary>📖 原文依據／頁碼與實證結果</summary>
+          <p>第 2–3 頁（Introduction）；第 6–8 頁（Theory &amp; H1 推演）；第 21–23 頁（Table II Model 2 實證支持 H1，主效應顯著正向 β = 0.456, p &lt; 0.05）。</p>
+        </details>
+      </article>
+    </div>
+
+    <!-- Q3 & Q4 -->
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-header">
+          <div class="badge">3</div>
+          <h2 class="card-title">目標特徵與三種不確定性調節</h2>
+          <span class="card-sub">H2 · H3 · H4 Moderators</span>
+        </div>
+        <div class="q-prompt">Q3：哪些目標特徵會促使 AI 專精企業出手？如何分別降低三種不確定性？</div>
+        <ul class="sketch-list">
+          <li><span class="box-hl">核心法則</span>：唯有當<strong>「行使成本 &lt; 預期回報」</strong>時企業才會行使選擇權，因此鎖定能排除三大不確定性的標的：</li>
+          <li><span class="hl">較低目標研發強度（H2 負向, p &lt; 0.05）</span>→ 降低<strong>「技術不確定性」</strong>：研發支出過高暗示技術仍在初期摸索、翻車風險高；較低強度代表技術已成熟定型，可迅速嵌入現有體系。</li>
+          <li><span class="hl">較高目標自我流動性（H3 正向, p &lt; 0.05）</span>→ 降低<strong>「模態／商業化不確定性」</strong>：以 10-K 年報產品描述年度變動率衡量；高流動性代表善於把演算法轉為適應市場的新產品，避免鎖在象牙塔。</li>
+          <li><span class="hl">較多產品市場重疊（H4 正向, p &lt; 0.05）</span>→ 降低<strong>「互補性不確定性」</strong>：以 SIC 行業分類碼一致性衡量；同賽道與相通客戶能即刻產生互補綜效，避免跨界磨合成本。</li>
+        </ul>
+        <details class="cite">
+          <summary>📖 原文依據／頁碼</summary>
+          <p>第 2–3、8–12 頁（H2–H4 理論推導）；第 21–23 頁（Table II Model 3–6 交互項全面顯著）；第 23–26 頁（Figure 1–3 邊際效應與簡單斜率圖）。</p>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div class="badge">4</div>
+          <h2 class="card-title">研究範疇侷限與計量識別策略</h2>
+          <span class="card-sub">Scope &amp; Identification</span>
+        </div>
+        <div class="q-prompt">Q4：樣本與專利指標有何限制？作者如何透過計量模型克服選擇偏誤與遺漏變數？</div>
+        <ul class="sketch-list">
+          <li><span class="hl">三大研究界限</span>：
+            (1) 樣本為 2004–2015 美國上市公司併購案（376 件、288 家收購方，雙方 10 年內皆須有專利），排除未上市新創與無專利純演算法公司；
+            (2) 專利忽略商業機密與流程能耐，且 AIPD 屬 ML 分類存在參數簡化風險；
+            (3) 屬 Pre-GenAI 時空背景（分析型／判斷型 ML 與傳統 NLP）。
+          </li>
+          <li><span class="hl">選擇偏誤 → Heckman 兩階段</span>：以「產業研發支出中位數」作排除限制變數（一階 p &lt; 0.001、二階 p &gt; 0.05），納入逆米爾斯比率（IMR）校正後仍穩健。</li>
+          <li><span class="hl">遺漏變數 → RIR 敏感度分析</span>：須有 <span class="box-hl">37.46%</span> 反事實案例被替換才會推翻主效應，具高容忍度。</li>
+          <li><span class="hl">逆向因果與穩健性</span>：自變數全面落後 1 年（Lagged 1 Year）；另以 cloglog、10,000 次取樣 Bayesian Logit（95% CI 不含 0）與 AIPD 閥值 0.4／0.6 交叉檢驗皆獲支持。</li>
+        </ul>
+        <details class="cite">
+          <summary>📖 原文依據／頁碼</summary>
+          <p>第 12–13 頁（376 件樣本篩選）；第 20–21 頁（分析與 RIR）；第 24–28 頁（Supplementary Analyses、表 A1–C1）；第 30–31 頁（Limitations &amp; Future Research）。</p>
+        </details>
+      </article>
+    </div>
+
+    <!-- Q5 CLOZE SUMMARY -->
+    <section class="cloze-card">
+      <h3>⑤ 關鍵句補充（核心論點一句話總結）</h3>
+      <p>
+        根據 Li 等人（2026），內部 AI 專精使 AI 獲得的可能性提高，特別是當目標特徵降低
+        <span class="cloze-blank">整合不確定性與行使成本（包含技術、模態與互補性不確定性）</span>
+        時，
+        <span class="cloze-blank">該策略選擇權的「可行使性（exercisability）」便會大幅提升，促使企業真正發動 AI 併購以取得外部互補能力</span>。
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>NotebookLM Q&amp;A Add-On (Mode B) · Li et al. (2026)</span>
+      <span>黑白手繪向量資訊圖｜與主簡報 index.html 雙向互連</span>
+    </footer>
+  </main>
+
+  <script>
+    function setLayout(mode) {
+      document.body.classList.toggle("landscape", mode === "landscape");
+      document.getElementById("btn-portrait").classList.toggle("active", mode === "portrait");
+      document.getElementById("btn-landscape").classList.toggle("active", mode === "landscape");
+    }
+
+    function togglePaper() {
+      document.body.classList.toggle("pure-white");
+    }
+
+    function toggleAllCites() {
+      const nodes = document.querySelectorAll("details.cite");
+      const anyClosed = Array.from(nodes).some((d) => !d.open);
+      nodes.forEach((d) => { d.open = anyClosed; });
+    }
+  </script>
+</body>
+</html>
