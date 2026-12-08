@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>放養型 AI 新創？｜Chattopadhyay, Honoré, &amp; Won (2025) SMJ 互動學習簡報</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper-bg: #F6F3EB;
+      --paper-card: #FCFBF7;
+      --paper-tint: #EFECE2;
+      --ink-main: #35322D;
+      --ink-muted: #645F57;
+      --ink-light: #928B80;
+      --line-pencil: #CFC8B8;
+      --line-ink: #4A453E;
+      --sage: #6A8270;        --sage-soft: #E4ECE5;
+      --terracotta: #B67463;  --terracotta-soft: #F4E5E0;
+      --slate: #61798A;       --slate-soft: #E2EAF0;
+      --ochre: #BC9C5E;       --ochre-soft: #F4ECD7;
+      --plum: #877283;        --plum-soft: #ECE5EB;
+      --hl-sage: rgba(106, 130, 112, 0.28);
+      --hl-ochre: rgba(188, 156, 94, 0.32);
+      --hl-terracotta: rgba(182, 116, 99, 0.28);
+      --hl-slate: rgba(97, 121, 138, 0.28);
+    }
+
+    html.dark-sketch {
+      --paper-bg: #22211E;    --paper-card: #2B2925;  --paper-tint: #35322C;
+      --ink-main: #EAE4D7;    --ink-muted: #BEB7A9;   --ink-light: #8D867A;
+      --line-pencil: #4E4A42; --line-ink: #A8A090;
+      --sage: #8EA694;        --sage-soft: #2A362D;
+      --terracotta: #D18E7D;  --terracotta-soft: #3E2B26;
+      --slate: #89A3B8;       --slate-soft: #26333D;
+      --ochre: #D6B97E;       --ochre-soft: #3C3423;
+      --plum: #B099AC;        --plum-soft: #372D36;
+      --hl-sage: rgba(142, 166, 148, 0.34);
+      --hl-ochre: rgba(214, 185, 126, 0.34);
+      --hl-terracotta: rgba(209, 142, 125, 0.34);
+      --hl-slate: rgba(137, 163, 184, 0.34);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      line-height: 1.78;
+      background-image:
+        radial-gradient(var(--line-pencil) 0.75px, transparent 0.75px),
+        linear-gradient(to bottom, transparent 31px, rgba(146, 139, 128, 0.12) 32px);
+      background-size: 24px 24px, 100% 32px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-hand {
+      font-family: "Kaiti TC", "DFKai-SB", "BiauKai", "Noto Serif TC", Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    .sketch-card {
+      background: var(--paper-card);
+      border: 1.8px solid var(--line-ink);
+      border-radius: 22px 6px 18px 8px / 7px 20px 6px 22px;
+      box-shadow: 3px 4px 0px rgba(53, 50, 45, 0.11);
+      position: relative;
+    }
+    html.dark-sketch .sketch-card {
+      box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.35);
+    }
+
+    .sketch-card-soft {
+      background: var(--paper-tint);
+      border: 1.5px dashed var(--line-pencil);
+      border-radius: 14px 5px 16px 6px / 6px 15px 5px 14px;
+    }
+
+    .sketch-btn {
+      touch-action: manipulation;
+      background: var(--paper-card);
+      color: var(--ink-main);
+      border: 1.6px solid var(--line-ink);
+      border-radius: 14px 5px 12px 6px / 6px 13px 5px 14px;
+      box-shadow: 2px 2.5px 0px rgba(53, 50, 45, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .sketch-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3.5px 0px rgba(53, 50, 45, 0.18); }
+    .sketch-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px rgba(53, 50, 45, 0.14); }
+
+    .sketch-btn-primary {
+      background: var(--sage);
+      color: #FCFBF7;
+      border-color: var(--line-ink);
+    }
+    html.dark-sketch .sketch-btn-primary { color: #1E1D1A; }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 24px;
+      width: 96px;
+      height: 22px;
+      background: var(--ochre-soft);
+      border: 1px solid rgba(146, 139, 128, 0.35);
+      opacity: 0.88;
+      transform: rotate(-2.2deg);
+      pointer-events: none;
+    }
+
+    .ink-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border: 1.8px solid var(--sage);
+      color: var(--sage);
+      border-radius: 6px 12px 5px 10px / 10px 5px 12px 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      transform: rotate(-2deg);
+      background: var(--sage-soft);
+    }
+
+    .term {
+      background: var(--ochre-soft);
+      color: var(--ink-main);
+      padding: 0 5px;
+      border-radius: 4px;
+      border-bottom: 1.5px dotted var(--ochre);
+      font-weight: 600;
+      cursor: help;
+    }
+
+    .bridge-bar {
+      background: var(--slate-soft);
+      border-left: 4px solid var(--slate);
+      border-radius: 4px 12px 10px 4px;
+      padding: 10px 14px;
+      font-size: 0.93rem;
+      color: var(--ink-main);
+    }
+
+    /* Navigation Tabs */
+    #chapter-nav {
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    #chapter-nav::-webkit-scrollbar { display: none; }
+
+    .act-tab {
+      white-space: nowrap;
+      border: 1.5px solid var(--line-pencil);
+      background: var(--paper-card);
+      color: var(--ink-muted);
+      border-radius: 12px 5px 11px 6px / 6px 12px 5px 11px;
+      padding: 6px 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+    .act-tab.active {
+      background: var(--ink-main);
+      color: var(--paper-bg);
+      border-color: var(--ink-main);
+      box-shadow: 2px 2px 0px rgba(53, 50, 45, 0.2);
+    }
+
+    /* 6-Facet Deep Dive Cards */
+    details.facet-card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--line-pencil);
+      border-radius: 14px 6px 14px 6px / 6px 14px 6px 14px;
+      transition: border-color 0.2s ease;
+    }
+    details.facet-card[open] {
+      border-color: var(--line-ink);
+      box-shadow: 2px 3px 0px rgba(53, 50, 45, 0.08);
+    }
+    details.facet-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      touch-action: manipulation;
+    }
+    details.facet-card summary::-webkit-details-marker { display: none; }
+    details.facet-card summary .chev { transition: transform 0.2s ease; }
+    details.facet-card[open] summary .chev { transform: rotate(180deg); }
+
+    .facet-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Drag & Tap-to-Place */
+    .drag-card, .drop-zone { touch-action: manipulation; }
+    .drag-card {
+      background: var(--paper-card);
+      border: 1.6px solid var(--line-ink);
+      border-radius: 12px 5px 11px 6px / 6px 11px 5px 12px;
+      padding: 10px 12px;
+      cursor: grab;
+      transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+    .drag-card.selected {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 2px var(--terracotta);
+    }
+    .drop-zone {
+      min-height: 118px;
+      border: 2px dashed var(--line-pencil);
+      border-radius: 16px 6px 15px 7px / 7px 15px 6px 16px;
+      background: var(--paper-tint);
+      padding: 10px;
+      transition: all 0.18s ease;
+    }
+    .drop-zone.ready-target {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      box-shadow: 0 0 0 2px rgba(182, 116, 99, 0.25);
+      cursor: pointer;
+    }
+    .drop-zone.drag-over {
+      border-style: solid;
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake-clue { animation: gentleShake 0.32s ease; }
+
+    /* Matching */
+    .match-item {
+      background: var(--paper-card);
+      border: 1.6px solid var(--line-ink);
+      border-radius: 12px 5px 10px 6px / 6px 10px 5px 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+    .match-item.picked {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      box-shadow: 0 0 0 2px var(--terracotta);
+    }
+    .match-item.ready-target {
+      border-style: dashed;
+      border-color: var(--terracotta);
+    }
+    .match-item.matched {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    /* Range Slider Touch Hygiene */
+    input[type="range"] {
+      accent-color: var(--sage);
+      cursor: pointer;
+    }
+    @media (pointer: coarse) {
+      input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    /* Highlight & Annotation System */
+    mark.user-hl {
+      color: inherit;
+      padding: 1px 2px;
+      border-radius: 3px;
+      cursor: pointer;
+      border-bottom: 1.5px solid rgba(53, 50, 45, 0.35);
+      transition: filter 0.15s ease;
+    }
+    mark.user-hl:hover { filter: brightness(0.94); }
+    mark.user-hl[data-color="sage"] { background: var(--hl-sage); }
+    mark.user-hl[data-color="ochre"] { background: var(--hl-ochre); }
+    mark.user-hl[data-color="terracotta"] { background: var(--hl-terracotta); }
+    mark.user-hl[data-color="slate"] { background: var(--hl-slate); }
+    mark.user-hl.has-note::after {
+      content: "✎";
+      font-size: 0.72em;
+      margin-left: 2px;
+      opacity: 0.78;
+      vertical-align: super;
+    }
+    @keyframes hlPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(182, 116, 99, 0.7); }
+      50% { box-shadow: 0 0 0 7px rgba(182, 116, 99, 0); }
+    }
+    mark.user-hl.pulse-locate { animation: hlPulse 0.9s ease 2; }
+
+    /* Concept Map Nodes */
+    .cm-node { cursor: pointer; transition: transform 0.15s ease; }
+    .cm-node rect { transition: all 0.18s ease; }
+    .cm-node.active rect { stroke-width: 3px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18)); }
+    .cm-edge { transition: opacity 0.2s ease, stroke-width 0.2s ease; }
+
+    /* Print */
+    @media print {
+      header, #chapter-nav-wrap, .no-print, #hl-toolbar, #hl-editor-popover, #annot-drawer, #progress-popover { display: none !important; }
+      .act-panel { display: block !important; page-break-after: always; }
+      body { background: #fff !important; color: #000 !important; }
+      .sketch-card { box-shadow: none !important; border: 1px solid #444 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--line-pencil)] bg-[var(--paper-bg)]/95 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--sage-soft)] text-[var(--sage)] border border-[var(--sage)]/40">SMJ 2025</span>
+          <h1 class="font-hand text-base sm:text-lg font-bold truncate">放養型 AI 新創？學術創辦人與通用知識</h1>
+        </div>
+        <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] truncate">Chattopadhyay, Honoré, &amp; Won (2025) · Strategic Management Journal, 46: 1027–1079</p>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-theme" type="button" class="sketch-btn px-2.5 py-1.5 text-xs font-semibold" title="切換暖色紙 / 夜讀紙">🌙 夜讀紙</button>
+        <button id="btn-annot-drawer" type="button" class="sketch-btn px-2.5 py-1.5 text-xs font-semibold">🖍️ 附註 (<span id="annot-count">0</span>)</button>
+        <div class="relative">
+          <button id="btn-progress-pop" type="button" class="sketch-btn px-2.5 py-1.5 text-xs font-semibold">💾 進度</button>
+          <!-- Progress Popover -->
+          <div id="progress-popover" class="hidden absolute right-0 mt-2 w-72 sketch-card p-3.5 z-50 text-xs space-y-2.5">
+            <div class="flex items-center justify-between border-b border-[var(--line-pencil)] pb-2">
+              <span class="font-bold text-sm">學習進度與存檔</span>
+              <span id="save-status-badge" class="text-[11px] font-semibold text-[var(--sage)]">✓ 已自動存檔</span>
+            </div>
+            <div class="flex items-center justify-between text-[var(--ink-muted)]">
+              <span>已完成互動關卡</span>
+              <span id="progress-ratio-text" class="font-bold text-[var(--ink-main)]">0 / 5</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--paper-tint)] overflow-hidden border border-[var(--line-pencil)]">
+              <div id="progress-bar-fill" class="h-full bg-[var(--sage)] transition-all duration-300" style="width:0%"></div>
+            </div>
+            <div class="grid grid-cols-1 gap-1.5 pt-1">
+              <button id="btn-copy-hash" type="button" class="sketch-btn py-1.5 px-2.5 text-left">🔗 複製含進度的連結 (#s=...)</button>
+              <button id="btn-export-json" type="button" class="sketch-btn py-1.5 px-2.5 text-left">⬇️ 匯出進度檔 (.json)</button>
+              <label class="sketch-btn py-1.5 px-2.5 text-left cursor-pointer block">
+                ⬆️ 載入進度檔 (.json)
+                <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+              </label>
+              <button id="btn-reset-all" type="button" class="sketch-btn py-1.5 px-2.5 text-left text-[var(--terracotta)] border-[var(--terracotta)]">↺ 重置全部進度與附註</button>
+            </div>
+            <p id="progress-toast" class="hidden text-[11px] font-semibold text-[var(--sage)] pt-1"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter Navigation -->
+    <div id="chapter-nav-wrap" class="border-t border-[var(--line-pencil)]/70 bg-[var(--paper-tint)]/75">
+      <nav id="chapter-nav" class="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
+        <button class="act-tab active" data-act="1">第一幕：反常識之謎</button>
+        <button class="act-tab" data-act="2">第二幕：通路一翻車</button>
+        <button class="act-tab" data-act="3">第三幕：通用知識真相</button>
+        <button class="act-tab" data-act="4">第四幕：迷宮思維與衰減</button>
+        <button class="act-tab" data-act="5">終幕：全景總結與速查表</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-6 space-y-6">
+
+    <!-- ==================== ACT 1 ==================== -->
+    <section id="act-1" class="act-panel space-y-6">
+      <div class="bridge-bar">
+        <strong>🎬 故事序幕：</strong>走進美國 988 家 AI 新創的真實田野數據（2003–2021）。為什麼照理說「最專精、最缺商業資源」的大學教授，在 AI 裡反而打造出能橫跨最多產業的「放養型新創（Free-Range Startups）」？
+      </div>
+
+      <!-- Beat 2: Narrative + 6-Facet Cards -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">ACT 1 · 先學導讀（可反白文字加註解 🖍️）</span>
+          <span class="text-xs text-[var(--ink-muted)]">頁碼依據：pp. 1027–1037, 1065–1066</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold">一、988 家 AI 新創的驚人反轉：誰才在「放養」？</h2>
+
+        <div class="annotatable space-y-3.5 text-[0.98rem]" data-annot-id="act1-prose">
+          <p>
+            在傳統高科技創業（如生技製藥、雷射或製造業）的教科書裡，有一條幾乎無人質疑的鐵律：大學教授與博士後這類 <span class="term" title="創立公司時正於大學擔任教授、研究員或博士後的創辦人">學術創辦人（Academic Entrepreneurs, AE）</span>，雖然掌握頂尖科學，但他們往往在極度狹窄的學術象牙塔裡深耕（Leahey, 2006, 2007），而且嚴重缺乏營運經驗、通路網絡與產業人脈等 <span class="term" title="將核心技術轉化為終端產品並賣進市場所需的營運、行銷、通路與實體基礎設施">下游互補資產（Complementary Downstream Assets）</span>（Agarwal &amp; Shah, 2014; Vohora et al., 2004）。因此，大家預期學術新創要嘛困在狹窄利基，要嘛只能躲在上游賣專利。
+          </p>
+          <p>
+            但三位策略管理學者 <strong>Shinjinee Chattopadhyay、Florence Honoré 與 Shinjae Won (2025)</strong> 決定用 <strong>問題驅動（question-driven）</strong> 的方式檢驗 AI 生態系。他們從 Crunchbase 撈出 5,449 家 2002 年後成立的美國 AI 新創，逐一比對 LinkedIn 完整履歷與 PitchBook 投資資料，並排除動機迥異的 708 家獨資新創（例如單純為接國防部顧問案或申請補助而設公司），最終建立出 <strong>988 家多創辦人 AI 新創團隊</strong> 的精準樣本——其中 <strong>83 家（8.4%）</strong> 至少包含一名學術創辦人。
+          </p>
+          <p>
+            當他們用 PitchBook 投資人廣泛採用的 <span class="term" title="跨越多個產業的共享利基市場標籤，用來衡量技術潛在可進入的市場範圍">垂直市場數（Verticals）</span> 來衡量 <span class="term" title="新創所開發的技術潛在能進入的市場區隔廣度（潛在市場範疇）">市場適用廣度（Market Applicability）</span> 時（樣本平均 3.11 個，範圍 0–9），OLS 迴歸結果（Table 2）直接打破學界直覺：<strong>擁有學術創辦人的 AI 新創，平均多出 0.38 個垂直市場（β = 0.38, p = .02），整整高出平均值 12%！</strong>
+          </p>
+          <p>
+            舉兩個論文附錄（pp. 1072–1075）的真實對照：一邊是 UC Berkeley 機器人教授 <strong>Ken Goldberg</strong> 與兩位博士後創立的 <strong>Ambi Robotics</strong>，他們開發出通用型機器人抓取作業系統 <code>AmbiOS</code>，雖然先拿下物流巨頭 Pitney Bowes 的包裹分揀合約，但底層技術可橫跨任何需要分揀的產業；另一邊是工程師創立的 <strong>Verdigris</strong>，源於創辦人度假回家收到天價電費單、自行買電表抓出泳池幫浦轉子故障的親身痛點，進而切入商辦能源監控。更關鍵的是，Table C1 證實學術與非學術團隊的前十大垂直市場有 <strong>7 個完全重疊</strong>——學術新創並不是躲進不同冷門利基，而是真真切切地「跨得更廣」！
+          </p>
+        </div>
+
+        <!-- Key Stats Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="sketch-card-soft p-3 text-center">
+            <div class="font-hand text-2xl font-bold text-[var(--sage)]">988 家</div>
+            <div class="text-xs text-[var(--ink-muted)]">美國多創辦人 AI 新創樣本</div>
+          </div>
+          <div class="sketch-card-soft p-3 text-center">
+            <div class="font-hand text-2xl font-bold text-[var(--slate)]">83 家 (8.4%)</div>
+            <div class="text-xs text-[var(--ink-muted)]">含至少 1 位學術創辦人</div>
+          </div>
+          <div class="sketch-card-soft p-3 text-center">
+            <div class="font-hand text-2xl font-bold text-[var(--terracotta)]">+12%</div>
+            <div class="text-xs text-[var(--ink-muted)]">垂直市場廣度 (β=0.38, p=.02)</div>
+          </div>
+          <div class="sketch-card-soft p-3 text-center">
+            <div class="font-hand text-2xl font-bold text-[var(--ochre)]">3.11 個</div>
+            <div class="text-xs text-[var(--ink-muted)]">樣本平均 Verticals 數 (0–9)</div>
+          </div>
+        </div>
+
+        <!-- 6-Facet Collapsible Deep-Dive Cards -->
+        <div class="space-y-3 pt-2">
+          <h3 class="text-sm font-bold text-[var(--ink-muted)]">🔍 六維深度拆解卡（點擊展開 a–f 完整解析）</h3>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--sage-soft)] text-[var(--sage)]">概念 1</span> 市場適用廣度（Market Applicability / Verticals）與 12% 領先效應</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act1-f1">
+              <p><strong>a. 標題與定位：</strong>核心依變數（DV），衡量新創技術的「潛在市場範疇（potential market scope）」（Table 1 &amp; 2）。</p>
+              <p><strong>b. 原話解釋（原文中譯，pp. 1028, 1033, 1036）：</strong>「在整篇論文中，我們以『市場適用廣度』指稱新創依據其所開發技術而潛在能進入的市場區隔數量……在 Model 1 中，擁有學術創辦人的團隊比沒有的團隊多出 0.38 個垂直市場（高於平均值 12%，β = .38, p = .02）。」（p. 1028 fn.1, p. 1036）</p>
+              <p><strong>c. 白話說明：</strong>不是問你「現在有幾家客戶」，而是問投資人資料庫（PitchBook）看著你的技術關鍵字，覺得你這套技術「能賣進幾個不同跨產業利基（如 HealthTech、FinTech、Robotics）」。</p>
+              <p><strong>d. 背後推導與動機：</strong>PitchBook 由研究員為每家公司標記 3–10 個關鍵字再演算法對應至 Verticals，連美國國家科學基金會（NSF）與 Morningstar 指數都採用此指標；作者同時控制團隊人數、公司年齡、非學術博士、連續創業者、X 追蹤人數（媒體曝光度）與東西岸區位，避免名氣偏誤。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>市場廣度是把雙面刃（窄市場省管銷但怕單一需求崩盤、廣市場避險且潛在營收高但通常需要龐大互補資產），而在 AI 裡學術團隊意外展現更寬廣的市場潛力。</p>
+              <p><strong>f. 跨場景應用發想：</strong>評估軟體或生醫新創的「平台化潛力」時，可用類似的跨應用場景標籤數來區分「單點工具（Point Solution）」與「平台型技術（Platform Tech）」。</p>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--slate-soft)] text-[var(--slate)]">方法 2</span> 學術創辦人（AE）定義與為何排除 708 家獨資新創？</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act1-f2">
+              <p><strong>a. 標題與定位：</strong>核心自變數（IV）操作化定義與樣本篩選邊界（Sec. 3.1–3.2.2 &amp; Appendix Sec. 3）。</p>
+              <p><strong>b. 原話解釋（原文中譯，pp. 1029, 1033–1034, 1066）：</strong>「學術創辦人定義為在創業當時正於大學擔任教授、研究員、研究科學家或博士後的人（不含兼任 adjunct）。……我們排除獨資創辦人，因訪談工程學院教授發現，許多獨資學者設公司是為了接國防部顧問案或申請企業研究補助。」（p. 1029 fn.3, p. 1034 fn.11, p. 1066）</p>
+              <p><strong>c. 白話說明：</strong>必須是「創業當下腳還踩在大學實驗室裡」的全職學術人，才算 AE；若拿了博士後早就去業界上班，則歸類為「非學術 PhD（non-AE PhD）」。且只看兩人以上團隊，避開「教授個人接案工作室」。</p>
+              <p><strong>d. 背後推導與動機：</strong>獨資新創中 AE 比例極低（1.7% vs. 團隊的 8.4%）、論文與專利率都少一半、平均 Verticals 僅 2.6（團隊為 3.0）。即便把 708 家獨資併回 1,696 家做穩健性檢定（Table G1, p. 1069），AE 效應依然為正（β = 0.27, p = .07），且若僅限正職教授（6% 樣本），結果完全一致。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>「有沒有博士學位」跟「創業當下是否身處學術體制」要拆開看，而且團隊創業與個人接案公司在資源與動機上截然不同。</p>
+              <p><strong>f. 跨場景應用發想：</strong>企業在做產學合作或 CVC 投資篩選時，應明確區分「教授兼職顧問型工作室（獨資）」與「學術＋商業互補型團隊（多創辦人）」。</p>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--terracotta-soft)] text-[var(--terracotta)]">背景 3</span> AI 生態系的結構性反轉：為何下游互補資產門檻大幅降低？</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act1-f3">
+              <p><strong>a. 標題與定位：</strong>AI 作為數位化賦能技術（Enabling Technology）的產業結構特徵（Sec. 1 &amp; 2.1）。</p>
+              <p><strong>b. 原話解釋（原文中譯，pp. 1028–1029, 1031）：</strong>「相較於雷射或生技等傳統高科技業需要龐大資產才能進入多個下游市場，AI 技術的數位本質帶來不同考量：關鍵資產（如龐大算力與大型資料集）集中在上游。因此，新創不需要擁有高度專屬的實體資產就能進入多個下游市場。」（pp. 1028–1029）</p>
+              <p><strong>c. 白話說明：</strong>以前教授做新藥或硬體，沒藥廠、沒臨床通路根本走不到消費者面前；但在 AI 世界，最燒錢的算力與雲端基礎設施由上游巨頭扛了，新創寫出軟體或 API 就能直接切進醫療、金融、物流等下游市場。</p>
+              <p><strong>d. 背後推導與動機：</strong>結合 Giustiziero et al. (2023) 的數位無規模限制特性與 Jacobides et al. (2021) 的 AI 生態系結構，解釋為何傳統「學術創辦人缺乏下游互補資產」的致命弱點在 AI 中被大幅緩解。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>產業結構的改變，讓原本受限於互補資產的學術創辦人，第一次能把自己的認知優勢直接兌現到下游終端市場。</p>
+              <p><strong>f. 跨場景應用發想：</strong>任何「上游基礎設施雲端化／API 化」的新興產業（如雲端合成生物學、開源機器人底座、Web3 開發工具），都可能重演學術團隊直攻下游的現象。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3: Interactive 1 - Spot the Flaw -->
+      <div class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--sage)]">互動演練 1 · Spot-the-Flaw 挑錯挑戰</span>
+            <h3 class="font-hand text-xl font-bold">抓出投資人會議上的 2 個「反常識迷思」</h3>
+          </div>
+          <span id="act1-stamp" class="ink-stamp hidden">✓ 第一幕通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          某創投合夥人剛聽完 988 家 AI 新創的簡報，脫口說出以下 4 句評語。請點擊找出其中<strong>與論文實證完全相反的 2 個錯誤論斷</strong>（零壓力，點錯會立即給線索，可隨時重試）：
+        </p>
+
+        <div id="flaw-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" class="sketch-btn p-4 text-left text-sm space-y-1 flaw-btn" data-id="f1" data-is-flaw="true">
+            <div class="font-bold text-[var(--ink-main)]">💬 論斷 A</div>
+            <p class="text-[var(--ink-muted)]">「教授們在學校只鑽研超窄的學術領域，所以他們開的 AI 新創能適用的垂直市場一定比業界創辦人少。」</p>
+          </button>
+          <button type="button" class="sketch-btn p-4 text-left text-sm space-y-1 flaw-btn" data-id="f2" data-is-flaw="false">
+            <div class="font-bold text-[var(--ink-main)]">💬 論斷 B</div>
+            <p class="text-[var(--ink-muted)]">「AI 的數位特性讓算力與大數據集中在上游，反而降低了新創進入多個下游市場的專屬資產門檻。」</p>
+          </button>
+          <button type="button" class="sketch-btn p-4 text-left text-sm space-y-1 flaw-btn" data-id="f3" data-is-flaw="true">
+            <div class="font-bold text-[var(--ink-main)]">💬 論斷 C</div>
+            <p class="text-[var(--ink-muted)]">「學術 AI 新創的垂直市場數比較高，純粹是因為他們專挑冷門怪異的市場，跟非學術新創完全不同領域。」</p>
+          </button>
+          <button type="button" class="sketch-btn p-4 text-left text-sm space-y-1 flaw-btn" data-id="f4" data-is-flaw="false">
+            <div class="font-bold text-[var(--ink-main)]">💬 論斷 D</div>
+            <p class="text-[var(--ink-muted)]">「分析時把獨資學者新創排除是合理的，因為許多獨資學者設公司是為了接政府顧問案，而非打造多市場產品。」</p>
+          </button>
+        </div>
+
+        <div id="flaw-feedback" class="hidden rounded-xl p-4 text-sm border"></div>
+
+        <div class="flex justify-end pt-2">
+          <button type="button" class="sketch-btn sketch-btn-primary px-4 py-2 text-sm font-bold next-act-btn" data-next="2">前往第二幕：檢驗通路一為何翻車 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2 ==================== -->
+    <section id="act-2" class="act-panel hidden space-y-6">
+      <div class="bridge-bar">
+        <strong>🔗 承接上幕：</strong>既然學術 AI 新創平均多出 12% 的垂直市場，策略管理文獻最直覺的第一個解釋（通路一）是：「教授缺下游互補資產，所以一定躲在價值鏈上游賣專利或授權技術（Market for Technology），才得以間接服務眾多產業！」——這是真的嗎？
+      </div>
+
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">ACT 2 · 先學導讀（可反白文字加註解 🖍️）</span>
+          <span class="text-xs text-[var(--ink-muted)]">頁碼依據：pp. 1036–1040, 1053, 1072–1075, 1079</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold">二、假說大翻車！86% 學術 AI 新創竟直接殺進下游</h2>
+
+        <div class="annotatable space-y-3.5 text-[0.98rem]" data-annot-id="act2-prose">
+          <p>
+            過去在生技、半導體與雷射產業，學界普遍認為學術創辦人會選擇參與 <span class="term" title="廠商不自行生產終端產品，而是透過專利買賣或技術授權將核心技術賣給下游廠商的市場">技術市場（Market for Technology）</span>（Arora et al., 2001; Conti et al., 2019），也就是待在價值鏈上游，把核心技術授權或賣給各行各業的下游大廠。為了檢驗這條 <strong>通路一（Commercialization Approach）</strong>，作者動用了三套獨立資料庫進行地毯式交叉驗證（Table 3, pp. 1038–1040）：
+          </p>
+          <p>
+            <strong>第一關（專利買賣）：</strong>作者從 USPTO 撈出 264 家樣本新創所擁有的 <strong>1,912 件專利</strong>並追蹤產權轉讓紀錄（排除向金融機構抵押融資的假轉讓）。雖然整體有 29% 的專利被出售，但<strong>學術新創賣出的專利反而顯著更少（平均約少 1 件，β = −0.79, p = .05）</strong>，而且賣專利數量與市場適用廣度毫無關聯（β = −0.02, p = .21）。
+          </p>
+          <p>
+            <strong>第二關（專利授權）：</strong>作者透過專業資料庫 KTMine 追查所有樣本新創授權給上市公司的紀錄——結果竟然是<strong>零（0 件）</strong>！學術 AI 新創根本沒有靠大規模授權專利來擴大市場。
+          </p>
+          <p>
+            <strong>第三關（商業模式與官網肉搜）：</strong>作者用微調後的 ChatGPT（人工檢核準確率達 <strong>94%</strong>，p. 1079）分析所有 PitchBook 商業描述，判定公司是「上游（開發演算法／模型／晶片賣給其他企業）」還是「下游（把 AI 做成終端應用產品）」。結果顯示，全體 AI 新創僅 <strong>6.4%</strong> 位於上游；在學術新創中雖有 <strong>14%</strong> 位於上游（比非學術高 6 個百分點，p = .03），但這代表 <strong>高達 86% 的學術 AI 新創直接定位在下游！</strong> 更致命的是，「位於上游」與市場適用廣度之間完全沒有正向關係（β = −0.18, p = .34），控制上下游位置後，學術創辦人的正效應依然穩如泰山（β = 0.39, p = .02）。
+          </p>
+          <p>
+            作者甚至在 2023 年秋手動檢查了 <strong>71 家仍運作中的學術新創官網</strong>（p. 1040 fn. 21）：多達 <strong>65 家</strong> 直接開發獨立終端產品賣給市場；僅 <strong>6 家</strong> 參與上游技術市場，而其中 5 家（如機器人視覺的 <strong>Numericcal、Neurala、Voxel51</strong>，AR 平台的 <strong>6D.ai</strong>，以及語音辨識 <strong>Deepgram</strong>）竟然是<strong>上下游雙棲</strong>（既開 API 又賣終端應用）！全樣本裡唯一純上游的學術新創，只有 MIT 博士後創立、開發光子運算晶片挑戰 Nvidia 的 <strong>Lightmatter</strong>（募資 4.2 億美元）。通路一正式宣告出局！
+          </p>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <h3 class="text-sm font-bold text-[var(--ink-muted)]">🔍 六維深度拆解卡（點擊展開 a–f 完整解析）</h3>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--terracotta-soft)] text-[var(--terracotta)]">通路一</span> 商業化路徑假說（Commercialization Approach）為何遭到否決？</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act2-f1">
+              <p><strong>a. 標題與定位：</strong>被論文實證推翻的第一個主流理論解釋（Sec. 5.1 &amp; Table 3）。</p>
+              <p><strong>b. 原話解釋（原文中譯，pp. 1029, 1040）：</strong>「儘管過去文獻發現在其他產業中，學術創辦人更傾向位於上游，但在 AI 領域有 86% 的學術新創將業務定位於下游。……這三項證據顯示，專利銷售、專利授權率或價值鏈位置，皆無法解釋學術與非學術新創在市場適用廣度上的差異。」（pp. 1029, 1040）</p>
+              <p><strong>c. 白話說明：</strong>教授在 AI 創業並沒有因為不懂商業就躲在幕後賣專利當供應商；他們幾乎跟業界創辦人一樣，直接衝到前線做產品賣給終端用戶。</p>
+              <p><strong>d. 背後推導與動機：</strong>同時檢驗三種資料源——USPTO 1,912 件專利轉讓（β=−0.79）、KTMine 授權（0 件）、ChatGPT 94% 準確率分類＋71 家官網人工核對——做到滴水不漏地排除「上游技術市場」解釋。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>不要把傳統生技或硬體的「大學技術移轉／上游授權」劇本直接套在 AI 上；AI 生態系已經改寫了學術創業的價值鏈選址規則。</p>
+              <p><strong>f. 跨場景應用發想：</strong>大學技轉辦公室（TTO）若仍只靠「賣專利授權」衡量 AI 衍生新創績效，將會完全錯估 86% 直接殺入下游的團隊價值。</p>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--slate-soft)] text-[var(--slate)]">機制詞</span> 低轉譯距離（Lower Translation Distance）與上下游雙棲現象</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act2-f2">
+              <p><strong>a. 標題與定位：</strong>解釋為何 86% 學術 AI 新創能直接落地於下游的結構潤滑劑（Sec. 5.1.2 &amp; Sec. 7）。</p>
+              <p><strong>b. 原話解釋（原文中譯，pp. 1040, 1053）：</strong>「有趣的是，六家參與技術市場的學術新創中，有五家同時將應用商業化，橫跨上游與下游。……AI 領域較低的進入障礙，可能創造了較短的技術至市場『轉譯距離』，使學者的通用技術得以連結更廣的市場適用性。」（pp. 1040, 1053）</p>
+              <p><strong>c. 白話說明：</strong>從「實驗室演算法」變成「可收費的軟體／API 產品」，在 AI 世界裡的距離比從「實驗室分子」變成「FDA 核准新藥」短太多了，所以像 Deepgram、Voxel51 甚至能同時對開發者開 API、又對企業賣成品。</p>
+              <p><strong>d. 背後推導與動機：</strong>對照 Conti et al. (2019)「只有握有強大互補資產的企業才能進攻下游」的傳統命題，論文用 71 家真實官網證據證明：當數位化壓低轉譯距離，學術團隊得以打破該常規。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>低轉譯距離是「必要條件（讓學者走得進下游）」，但不是「充分條件（解釋為何學者比非學者跨得更廣）」——這逼出第三幕對知識本質的追問。</p>
+              <p><strong>f. 跨場景應用發想：</strong>當某技術的開源框架與雲端部署愈成熟（例如 LLM API、無代碼平台），「技術轉譯距離」就愈短，研究型團隊直接做終端產品的勝率就愈高。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3: Interactive 2 - Dual-Mode Drag & Tap Classification Buckets -->
+      <div class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--sage)]">互動演練 2 · 拖拉＋點選雙模分類桶</span>
+            <h3 class="font-hand text-xl font-bold">AI 價值鏈與通路一證據分揀室</h3>
+          </div>
+          <span id="act2-stamp" class="ink-stamp hidden">✓ 第二幕通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          請將下方 6 張來自論文的真實公司與實證卡片，歸類到正確的木箱。<strong>電腦端</strong>可直接拖拉；<strong>手機／平板</strong>可先「點一下卡片」，再點選亮起紅框的目標箱！
+        </p>
+
+        <!-- Mobile / Tap selection banner -->
+        <div id="bucket-banner" class="hidden rounded-lg px-3.5 py-2 text-xs font-bold bg-[var(--terracotta-soft)] text-[var(--terracotta)] border border-[var(--terracotta)]">
+          👇 已選取卡片，請點選下方亮起的目標木箱完成歸類！
+        </div>
+
+        <!-- Source Card Pool -->
+        <div id="bucket-pool" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+        <!-- 3 Drop Buckets -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2">
+          <div class="drop-zone space-y-2" data-bucket="upstream">
+            <div class="font-bold text-sm text-[var(--slate)] flex items-center justify-between">
+              <span>⚡ 純上游技術供應商</span>
+              <span class="text-[11px] font-normal text-[var(--ink-muted)]">只賣底層硬體/演算法</span>
+            </div>
+            <div class="bucket-items space-y-2"></div>
+          </div>
+
+          <div class="drop-zone space-y-2" data-bucket="downstream">
+            <div class="font-bold text-sm text-[var(--sage)] flex items-center justify-between">
+              <span>🚀 下游／上下游雙棲應用</span>
+              <span class="text-[11px] font-normal text-[var(--ink-muted)]">86% AE 聚集區</span>
+            </div>
+            <div class="bucket-items space-y-2"></div>
+          </div>
+
+          <div class="drop-zone space-y-2" data-bucket="refuted">
+            <div class="font-bold text-sm text-[var(--terracotta)] flex items-center justify-between">
+              <span>❌ 否決通路一的統計鐵證</span>
+              <span class="text-[11px] font-normal text-[var(--ink-muted)]">Table 3 實證結果</span>
+            </div>
+            <div class="bucket-items space-y-2"></div>
+          </div>
+        </div>
+
+        <div id="bucket-feedback" class="hidden rounded-xl p-4 text-sm border"></div>
+
+        <div class="flex justify-between items-center pt-2">
+          <button type="button" class="sketch-btn px-3.5 py-2 text-xs font-semibold next-act-btn" data-next="1">← 回到第一幕</button>
+          <button type="button" class="sketch-btn sketch-btn-primary px-4 py-2 text-sm font-bold next-act-btn" data-next="3">前往第三幕：揭開通用知識的黃金鏈條 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3 ==================== -->
+    <section id="act-3" class="act-panel hidden space-y-6">
+      <div class="bridge-bar">
+        <strong>🔗 承接上幕：</strong>既然 86% 的學術 AI 新創跟非學術團隊一樣都在下游做產品，通路一（上游賣專利）徹底破局。那究竟是什麼力量，讓學術新創能橫跨多出 12% 的垂直市場？作者轉向<strong>通路二：知識創造路徑（Knowledge Creation Approach）</strong>。
+      </div>
+
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">ACT 3 · 先學導讀（可反白文字加註解 🖍️）</span>
+          <span class="text-xs text-[var(--ink-muted)]">頁碼依據：pp. 1040–1049, 1064, 1077–1078</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold">三、真相大白：基礎研究不夠，關鍵在「知識通用度」</h2>
+
+        <div class="annotatable space-y-3.5 text-[0.98rem]" data-annot-id="act3-prose">
+          <p>
+            學者與業界人士最核心的差異，在於學者受科學規範驅動、追求「為知識而知識」的 <span class="term" title="探索現象底層原理與基礎規律、不以特定單一商業應用為目的的實驗或理論研究">基礎研究（Basic Research）</span>（Stokes, 1997; NSF 定義）。作者從 SCOPUS 抓出樣本創辦人發表的 <strong>19,291 篇論文</strong>（保留有摘要且至少 2 次引用的 16,400 篇），三位作者先手工雙盲編碼 2,000 篇（10%），再微調 <strong>ChatGPT 3.5</strong> 自動分類其餘摘要（人機平均一致率達 <strong>78%</strong>，超越 Taber 2018 的 0.70 信度門檻）。
+          </p>
+          <p>
+            數據果然拉開巨大差距（Table A1, p. 1064）：學術新創在創業前平均有 <strong>19.25 篇基礎研究論文（佔比 27%）</strong>；非學術 PhD 團隊平均 <strong>7.51 篇（17%）</strong>；無博士團隊幾乎為零（0.07 篇，1%）。然而，當作者把「論文數量」與「基礎研究比例」丟進迴歸模型（Table 4 Models 1–2）時，第二個意外發生了：<strong>論文發得多（β = 0.00, p = .93）或基礎研究比例高（β = 0.34, p = .17），竟然都沒有直接提升市場適用廣度！</strong>
+          </p>
+          <p>
+            真正的關鍵拼圖藏在下一步—— <span class="term" title="衡量一項知識或發明能被多少不同學科或技術領域引用的跨界程度">知識通用度（Knowledge Generality）</span>！作者用「前向引用（forward citations）橫跨幾個不同領域」同時衡量兩個指標：① <strong>論文平均通用度</strong>（SCOPUS ASJC 學科分類數）、② <strong>專利平均通用度</strong>（USPTO 專利類別數）。結果呈現一條無比清晰的因果中介鏈（Table 4 Models 3–8, pp. 1043–1047）：
+          </p>
+          <p>
+            ① <strong>基礎研究 → 通用知識</strong>：基礎研究比例愈高，論文通用度暴增（<strong>β = 3.24, p = .00</strong>）；學術團隊的論文跨領域引用數是非學術團隊的 <strong>2 倍以上（5.14 vs. 1.60）</strong>，專利跨類別引用數也高出 <strong>73%（1.40 vs. 0.70，β = 0.55, p = .00）</strong>。<br/>
+            ② <strong>通用知識 → 市場廣度（完全中介）</strong>：論文每多被 1 個新領域引用，垂直市場數增加 <strong>1.3%（β = 0.04, p = .04）</strong>；專利每多被 1 個新類別引用，市場數增加 <strong>2%（β = 0.05, p = .07）</strong>。當這兩個通用度指標同時放進完整模型（Model 8），<code>Has an AE</code> 的係數從 0.38 驟降至 <strong>0.26 且不再顯著（p = .21）</strong>！
+          </p>
+          <p>
+            為了確保不是其他因素在作祟，作者在 <strong>Table 6（pp. 1048–1049）</strong> 還加碼排除了兩個替代假說：① <strong>共同作者人脈網絡規模</strong>（學術團隊並未在控制論文數後有更大人脈網，p = .75，人脈數也不影響市場廣度，p = .65）；② <strong>技術複雜度</strong>（依 Ganco 2013 專利子類互依度計算，學術專利並未更複雜，p = .33，複雜度也不影響市場廣度，p = .55）。至此，<strong>「學術背景 → 基礎研究 → 通用知識 → 跨市場適用」</strong>的機制鏈徹底定案！
+          </p>
+        </div>
+
+        <!-- Visual Mediation Chain -->
+        <div class="sketch-card-soft p-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center text-xs sm:text-sm font-bold">
+          <div class="px-3 py-2 rounded-lg bg-[var(--paper-card)] border border-[var(--line-ink)] w-full sm:w-auto">🎓 學術創辦人 (AE)<div class="text-[11px] font-normal text-[var(--ink-muted)]">27% 基礎研究</div></div>
+          <div class="text-[var(--sage)] text-lg">→</div>
+          <div class="px-3 py-2 rounded-lg bg-[var(--ochre-soft)] border border-[var(--ochre)] w-full sm:w-auto">🔬 基礎研究比例<div class="text-[11px] font-normal text-[var(--ink-muted)]">β = +3.24 (p=.00)</div></div>
+          <div class="text-[var(--sage)] text-lg">→</div>
+          <div class="px-3 py-2 rounded-lg bg-[var(--sage-soft)] border border-[var(--sage)] w-full sm:w-auto">🌐 論文＆專利通用度<div class="text-[11px] font-normal text-[var(--ink-muted)]">跨界引用 2× / +73%</div></div>
+          <div class="text-[var(--sage)] text-lg">→</div>
+          <div class="px-3 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-[var(--terracotta)] w-full sm:w-auto">📈 市場適用廣度<div class="text-[11px] font-normal text-[var(--ink-muted)]">AE 直接效應消失 (p=.21)</div></div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <h3 class="text-sm font-bold text-[var(--ink-muted)]">🔍 六維深度拆解卡（點擊展開 a–f 完整解析）</h3>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--ochre-soft)] text-[var(--ochre)]">變數 1</span> 基礎研究 vs. 應用研究（Basic vs. Applied）與 LLM 自動編碼</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act3-f1">
+              <p><strong>a. 標題與定位：</strong>知識創造的起點變數，也是本論文在研究方法上的重要創新（Sec. 5.2.1 &amp; Appendix Sec. 6.1）。</p>
+              <p><strong>b. 原話解釋（原文中譯，pp. 1040, 1042, 1078）：</strong>「基礎研究是主要為了獲取現象與可觀察事實底層基礎之新知識，而不預設特定應用或用途的實驗或理論工作（NSF）。……我們手動編碼了 2,000 篇摘要，再用微調的 ChatGPT 3.5 分類其餘摘要，達成 78% 的一致率。」（pp. 1040, 1042, 1078）</p>
+              <p><strong>c. 白話說明：</strong>在資工領域，推導新演算法的數學原理算「基礎研究」，拿現成演算法跑真實資料做測試算「應用研究」。作者教會 ChatGPT 讀完近兩萬篇摘要，發現 AI 整體偏應用（67% 應用 vs. 33% 基礎），但學者做基礎研究的比例遠高於常人。</p>
+              <p><strong>d. 背後推導與動機：</strong>同時也用 SCOPUS 自然科學代碼（數學、生物、化學、物理）做穩健性檢查（p. 1041 fn.24）與僅用人工編碼子樣本測試（fn.25），結果一致：基礎研究必須透過「通用知識」才能轉化為市場廣度。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>光寫很多論文或光做純理論，並不會自動幫新創打開市場；只有當基礎研究轉化為「能被跨領域借用的通用知識」時，才產生商業擴張力。</p>
+              <p><strong>f. 跨場景應用發想：</strong>企業研發部門（如企業研究院）評估前瞻專案時，不應只看論文數（KPI 盲點），而應追蹤技術是否具跨事業部引用的通用潛力。</p>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--sage-soft)] text-[var(--sage)]">核心機制 2</span> 知識通用度（Knowledge Generality）：論文與專利的雙重中介</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act3-f2">
+              <p><strong>a. 標題與定位：</strong>全篇論文最重要的中介變數（Mediator），貫穿 Table 4 Models 3–8。</p>
+              <p><strong>b. 原話解釋（原文中譯，pp. 1042, 1047）：</strong>「我們藉由計算引用目標論文的 SCOPUS ASJC 學科領域數量來衡量論文通用度，並以引用目標專利的專利類別數建構專利通用度。……當論文通用度納入主迴歸後，擁有學術創辦人不再與市場適用廣度顯著相關。」（pp. 1042, 1047）</p>
+              <p><strong>c. 白話說明：</strong>如果一篇電腦視覺論文不只被資工系引用，還被醫學、農業、自駕車、機器人期刊引用，它的「通用度」就極高。這代表創辦人掌握的是「跨領域通吃」的底層武器。</p>
+              <p><strong>d. 背後推導與動機：</strong>同時納入「創業前累積的論文通用度」與「創業後產出的專利通用度」，證明學者的通用知識不只停留在過去履歷裡，而是真正延續並注入了新創公司的技術發明中。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>學術創辦人真正的護城河不是「學歷光環」或「論文數量」，而是其知識結構的「跨領域通用性」。</p>
+              <p><strong>f. 跨場景應用發想：</strong>創投做 Deep Tech 盡職調查（DD）時，與其只看創辦人的 H-index 或總引用數，更該看其論文與專利的「跨學科引用多樣性」。</p>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--plum-soft)] text-[var(--plum)]">穩健檢定 3</span> 排除兩大干擾假說：共同作者人脈網與技術複雜度（Table 6）</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act3-f3">
+              <p><strong>a. 標題與定位：</strong>回應審稿人質疑、確保通用度機制純淨的嚴格對照檢定（Sec. 5.2.2 &amp; Table 6）。</p>
+              <p><strong>b. 原話解釋（原文中譯，p. 1049）：</strong>「我們未發現含學術創辦人的團隊擁有更多共同作者（Model 1），也未發現共同作者數與市場適用廣度正相關（Model 2）……同樣地，我們未發現學術團隊與專利複雜度（Ganco, 2013）有關，也未發現複雜度與市場廣度有關。」（p. 1049）</p>
+              <p><strong>c. 白話說明：</strong>有人可能會酸：「教授能跨多市場，是不是因為合著論文的人脈多（有人介紹客戶），或者只是技術搞得很複雜？」作者實測證明：兩個都不是！</p>
+              <p><strong>d. 背後推導與動機：</strong>利用 SCOPUS 計算創業前合著者數量（亦測最大/最小值），並用 Ganco (2013) 的專利子類共現矩陣衡量技術互依複雜度（亦測最大/最小值），兩者均無顯著中介效果。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>「通用（General）」不等於「複雜（Complex）」。真正能跨市場的技術，往往是底層原則夠抽象、夠通用，而非堆砌複雜子系統。</p>
+              <p><strong>f. 跨場景應用發想：</strong>軟體架構設計亦然：過度複雜（高耦合）的系統反而難以跨場景複用；高抽象、模組化的通用設計才能迅速複製到多產業。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3: Interactive 3 - SVG Line Matching (Desktop SVG + Mobile Color Badges) -->
+      <div class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--sage)]">互動演練 3 · 雙模連線配對（桌機手繪虛線 × 手機色標）</span>
+            <h3 class="font-hand text-xl font-bold">將 5 個實證變數連到 Table 4 &amp; Table 6 的真實判決</h3>
+          </div>
+          <span id="act3-stamp" class="ink-stamp hidden">✓ 第三幕通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          先點選左側（或上方）的<strong>實證變數</strong>，再點選右側（或下方）對應的<strong>統計結果與因果角色</strong>。電腦版會畫出手繪虛線，手機版會以專屬色標配對！
+        </p>
+
+        <div id="match-banner" class="hidden rounded-lg px-3.5 py-2 text-xs font-bold bg-[var(--terracotta-soft)] text-[var(--terracotta)] border border-[var(--terracotta)]"></div>
+
+        <div id="match-arena" class="relative grid grid-cols-1 md:grid-cols-[1fr_92px_1fr] gap-3 items-stretch">
+          <div id="match-left" class="space-y-2.5"></div>
+          <div class="hidden md:block relative">
+            <svg id="match-svg" class="w-full h-full overflow-visible pointer-events-none"></svg>
+          </div>
+          <div id="match-right" class="space-y-2.5"></div>
+        </div>
+
+        <div id="match-feedback" class="hidden rounded-xl p-4 text-sm border"></div>
+
+        <div class="flex justify-between items-center pt-2">
+          <button type="button" class="sketch-btn px-3.5 py-2 text-xs font-semibold next-act-btn" data-next="2">← 回到第二幕</button>
+          <button type="button" class="sketch-btn sketch-btn-primary px-4 py-2 text-sm font-bold next-act-btn" data-next="4">前往第四幕：解剖大腦思維與 5 年衰減曲線 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 4 ==================== -->
+    <section id="act-4" class="act-panel hidden space-y-6">
+      <div class="bridge-bar">
+        <strong>🔗 承接上幕：</strong>統計模型證實了「通用知識」是學術新創跨界的核心引擎。但這套通用知識在創辦人大腦裡是怎麼運作的？博士去業界上班後，這份思維會被「洗掉」嗎？跨界廣度最後真的能換來更高的估值嗎？
+      </div>
+
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">ACT 4 · 先學導讀（可反白文字加註解 🖍️）</span>
+          <span class="text-xs text-[var(--ink-muted)]">頁碼依據：pp. 1041, 1050–1056, 1066–1068</span>
+        </div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold">四、「解任何迷宮」的思維烙印、業界 5 年衰減與估值雙面刃</h2>
+
+        <div class="annotatable space-y-3.5 text-[0.98rem]" data-annot-id="act4-prose">
+          <p>
+            為什麼學者特別擅長產出通用知識？作者透過對 9 位 AI 產學人士的深度訪談（Table D1, p. 1066），揭開了 <span class="term" title="剝離具體情境細節、聚焦底層結構與數學原理，使解方能適用於整類問題的思維方式">一般化問題建構（General Problem Formulation）</span> 的微觀機制。論文給了一個極為傳神的<strong>「迷宮機器人」比喻（p. 1041）</strong>：如果迷宮已知，工程師可以寫死轉彎與死路規則來「<strong>解眼前這座迷宮</strong>」；但受過 <span class="term" title="心理距離較遠、習慣從抽象本質與共同類別思考『為什麼』的認知層次（Trope &amp; Liberman, 2010）">高建構層次（High Construal Level）</span> 訓練的學者，追求的是「<strong>解任何迷宮</strong>」的演算法通解！
+          </p>
+          <p>
+            受訪的電機系教授 <strong>Faculty 2</strong>（p. 1050）一語道破大學的誘因結構：在學術界，你沒有 30 年造車電池的產業細節，而且跨系同儕也看不懂超窄的工廠問題；你唯有去解最底層、最具基礎性的「大問題」，才能贏得學術聲望。另一位教授 <strong>Faculty 1</strong> 花了超過十年攻克「室內定位」大題目（依序嘗試射頻、藍牙、聲波、動態感測器到 Wi-Fi）；<strong>Faculty 4</strong> 更直白：「許多學者認為車子應該自駕，只因為技術上做得到（because they can be）！」這就是 <strong>科學優先（Science First）</strong> 的技術推力。
+          </p>
+          <p>
+            反觀非學術創辦人，則是典型的 <strong>市場優先（Markets First）</strong> 需求拉力（Sec. 6.2, pp. 1052–1053）：例如 <strong>Closedloop.ai</strong> 創辦人因女兒遭誤診差點換器官的切身之痛，打造醫療不良事件預測；受訪的農業新創花數小時訪談農民，用 <span class="term" title="基於過往實務經驗、講求快速有效解決眼前痛點而不深究底層數學證明的經驗法則">啟發式方法（Heuristics）</span> 拼湊現成工具解決資訊不對稱；一位<strong>休學博士</strong>甚至離開指導教授的邊緣運算新創（因為客戶回他「現在網路流量還沒那麼塞啊！」），轉頭去解決太太工作上的具體痛點。在企業裡，高管與投資人也會緊盯獲利與時程，不斷把工程師的題目「修剪」成立即見效的單點解法。
+          </p>
+          <p>
+            最精彩的實證彩蛋落在 <strong>Section 8.1（Table E1, p. 1067）</strong>：如果這套思維來自<strong>博士訓練烙印（Doctoral Imprinting）</strong>，那拿了 PhD 去業界上班的人（non-AE PhDs）會怎樣？數據顯示他們一開始確實保有廣泛市場視野（Table 2, β = +0.30, p = .00）；但透過樣條迴歸（Spline Regression）分析 299 家非學術博士團隊後發現，<strong>在業界待不到 5 年時烙印還在，一旦超過 5 年，每多待一年業界，市場適用廣度就開始顯著衰減（&gt;5 年 β = −0.03, p = .07；&gt;10 年 β = −0.05, p = .02；&gt;15 年 β = −0.07, p = .00）！</strong> 產業的實務規範會隨時間慢慢「洗掉」博士的抽象通解思維。
+          </p>
+          <p>
+            最後，這種「放養」跨界到底值不值錢？<strong>Section 8.2（Table F1, p. 1068）</strong> 追蹤 661 家有估值紀錄的新創發現：<strong>每多 1 個垂直市場，公司估值顯著高出 14%（β = 0.14, p = .01）</strong>——換算下來，學術創辦人多出的 0.38 個市場相當於 <strong>+5.3% 估值溢價</strong>，且每多 1 個市場也讓被收購等流動性事件機率增加約 <strong>1 個百分點</strong>（β = 0.01, p = .11；樣本含 103 件併購與 2 件 IPO）。但作者在結論也敲響警鐘（p. 1056）：早期創投把「多市場」視為龐大潛在市場（TAM）的利多訊號，但到了 <strong>Series E 等後期募資</strong>，創投反而會催促創辦人收斂聚焦，免得過度通用拖垮執行力與存活率（Park et al., 2024）！
+          </p>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <h3 class="text-sm font-bold text-[var(--ink-muted)]">🔍 六維深度拆解卡（點擊展開 a–f 完整解析）</h3>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--sage-soft)] text-[var(--sage)]">微觀基礎 1</span> 一般化問題建構 × 高建構層次（迷宮機器人比喻）</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act4-f1">
+              <p><strong>a. 標題與定位：</strong>解釋通用知識來源的認知心理學與問題解決微觀基礎（Sec. 5.2, 6, 9.1）。</p>
+              <p><strong>b. 原話解釋（原文中譯，pp. 1041, 1055）：</strong>「一般化問題建構是指剝離具體細節與情境，轉而聚焦於定義問題的底層結構或原理。……若機器人被預設為『解任何迷宮』，這就是一般化版本，解方能套用於任何迷宮。……聚焦於『為什麼』讓高建構層次思考者將問題視為『問題類別』，進而發展適用於整類問題的解方。」（pp. 1041, 1055）</p>
+              <p><strong>c. 白話說明：</strong>業界人看到漏水先拿膠帶補破洞（省時省錢、只修這個洞）；學者先研究流體力學跟管線壓力公式（慢一點，但做出來的東西連別棟樓的管線都能用）。</p>
+              <p><strong>d. 背後推導與動機：</strong>結合 Nickerson &amp; Zenger (2004) 問題解決觀點、Trope &amp; Liberman (2010) 建構層次理論，並以 9 位產學訪談（Faculty 1/2/4 vs. 農業創辦人／休學博士／企業員工）交叉印證。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>這補充了 Shane (2000)「先發現市場機會再創業」的經典觀點——學術創辦人走的是「先造出通用技術，再讓技術去找到多個市場」的互補路徑。</p>
+              <p><strong>f. 跨場景應用發想：</strong>產品經理寫 PRD 時，可刻意練習「把單一客戶的客製需求往上抽象一層」，判斷它究竟是特例（做外掛就好）還是一類問題（該寫進核心引擎）。</p>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--ochre-soft)] text-[var(--ochre)]">補充檢定 2</span> 博士訓練烙印與業界年資的「5 年衰減門檻」（Table E1）</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act4-f2">
+              <p><strong>a. 標題與定位：</strong>驗證「一般化思維可透過博士訓練習得，但會被長期業界經歷稀釋」的非線性證據（Sec. 8.1 &amp; Table E1）。</p>
+              <p><strong>b. 原話解釋（原文中譯，p. 1054）：</strong>「我們發現業界年資在門檻以下並無顯著影響；一旦超過 5 年，業界年資與市場適用廣度的關聯轉為負向（β = −.03, p = .07）；門檻設為 15 年時效應更強且更精準（β = −.07, p = .00）。」（p. 1054）</p>
+              <p><strong>c. 白話說明：</strong>博士班給你的「抽象通解濾鏡」出社會後不會馬上消失，前 5 年還很管用；但如果在商業公司待超過 5 年、10 年、15 年，每天被季度 KPI 和客戶急單訓練，你會愈來愈像典型業界創辦人，市場廣度逐年往下掉。</p>
+              <p><strong>d. 背後推導與動機：</strong>線性模型測不出顯著效果（Model 1, p = .22），故作者採用 Won &amp; Bidwell (2023) 的 Spline 樣條迴歸（設定 3、5、10、15 年四個節點），精準捕捉「先持平、後衰減」的認知同化過程。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>過往學術創業文獻太強調技轉處（TTO）與商業短板，卻嚴重低估了「博士訓練本身的認知框架烙印」對新創策略的深遠影響。</p>
+              <p><strong>f. 跨場景應用發想：</strong>企業想組建「突破性創新小組」，招募剛畢業或業界資歷 5 年內的博士，往往比找已完全適應大公司流程的資深經理更能跳出框架。</p>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="facet-badge bg-[var(--terracotta-soft)] text-[var(--terracotta)]">商業結果 3</span> +14% 估值溢價與 Series E 後的「放養 vs. 聚焦」雙面刃</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-1 text-sm space-y-2 border-t border-[var(--line-pencil)]/60 annotatable" data-annot-id="act4-f3">
+              <p><strong>a. 標題與定位：</strong>市場適用廣度對新創估值、併購退出與生命週期策略的實務意涵（Sec. 8.2, 9.2 &amp; Table F1）。</p>
+              <p><strong>b. 原話解釋（原文中譯，pp. 1054, 1056）：</strong>「每多一個垂直市場，與估值提高 14% 相關（Model 1）……也與獲得併購的機率提高 1 個百分點相關（Model 2）。……然而訪談顯示，當創辦人準備尋求後期募資（Series E 及以後）時，創投會鼓勵他們轉型聚焦，而非保持過度通用。」（pp. 1054, 1056）</p>
+              <p><strong>c. 白話說明：</strong>早期講大故事、跨多市場，投資人願意給更高估值（因為想像空間大）；但公司長大到要拚規模化獲利時，什麼市場都想沾反而會被當成「沒聚焦、燒錢失控」。</p>
+              <p><strong>d. 背後推導與動機：</strong>作者在 661 家估值子樣本與 988 家退出樣本中驗證短期正向回報，但非常誠實地指出資料屬於早期階段且為相關性而非因果推論，並連結 Park et al. (2024) 學術新創長期存活率較低的警告。</p>
+              <p><strong>e. 傳達的核心訊息：</strong>最佳節奏可能是「早期靠學術通用知識打開寬廣選項與高估值，後期再順應市場驗證精準收斂聚焦」。</p>
+              <p><strong>f. 跨場景應用發想：</strong>AI 新創募資簡報策略：Seed/A 輪強調底層技術的跨垂直通用潛力（爭取高估值）；C 輪以後必須拿出單一垂直市場的深耕留存與單位經濟（Unit Economics）。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3A: Interactive 4A - Parameter Simulator -->
+      <div class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--sage)]">互動演練 4A · 參數模擬器</span>
+            <h3 class="font-hand text-xl font-bold">「博士思維烙印 × 知識通用度 × 估值」動態沙盒</h3>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--ochre-soft)] text-[var(--ink-main)] font-semibold">依論文 Table 2 / 4 / E1 / F1 係數模擬</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          拖動下方滑桿，觀察創辦人背景、博士畢業後的業界年資（注意 <strong>5 年與 15 年門檻</strong>）、跨領域引用通用度與募資階段，如何改變 AI 新創的預測市場廣度與估值溢價！
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <!-- Controls -->
+          <div class="space-y-4 sketch-card-soft p-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">1. 創辦團隊類型</label>
+              <div class="grid grid-cols-3 gap-1.5" id="sim-role-group">
+                <button type="button" class="sketch-btn py-1.5 px-2 text-xs font-bold sim-role-btn" data-role="ae">🎓 學術創辦人 (AE)</button>
+                <button type="button" class="sketch-btn py-1.5 px-2 text-xs font-bold sim-role-btn" data-role="phd">🧪 非學術 PhD</button>
+                <button type="button" class="sketch-btn py-1.5 px-2 text-xs font-bold sim-role-btn" data-role="ind">💼 純業界團隊</button>
+              </div>
+            </div>
+
+            <div id="sim-years-wrap">
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>2. PhD 畢業後業界年資（測試 Table E1 衰減）</span>
+                <span id="sim-years-val" class="text-[var(--terracotta)]">0 年</span>
+              </div>
+              <input id="sim-years" type="range" min="0" max="20" step="1" value="0" class="w-full" />
+              <div class="flex justify-between text-[10px] text-[var(--ink-muted)] mt-0.5">
+                <span>0年 (剛出校園)</span>
+                <span>5年 (開始衰減)</span>
+                <span>15年 (強衰減)</span>
+                <span>20年</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>3. 知識通用度（論文＋專利跨領域引用數）</span>
+                <span id="sim-gen-val" class="text-[var(--sage)]">5.1 個領域</span>
+              </div>
+              <input id="sim-gen" type="range" min="0" max="10" step="0.5" value="5" class="w-full" />
+              <div class="flex justify-between text-[10px] text-[var(--ink-muted)] mt-0.5">
+                <span>0 (高度專一)</span>
+                <span>1.6 (非AE均)</span>
+                <span>5.1 (AE均)</span>
+                <span>10 (極度通用)</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5">4. 新創募資階段（測試 Sec. 9.2 雙面刃）</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" class="sketch-btn py-1.5 px-2 text-xs font-bold sim-stage-btn" data-stage="early">🌱 早期 (Seed – Series B)</button>
+                <button type="button" class="sketch-btn py-1.5 px-2 text-xs font-bold sim-stage-btn" data-stage="late">🏢 後期 (Series E+)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Output Dashboard -->
+          <div class="sketch-card p-4 space-y-3.5">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-lg bg-[var(--sage-soft)] border border-[var(--sage)]/40 text-center">
+                <div class="text-[11px] text-[var(--ink-muted)]">預測垂直市場數 (Verticals)</div>
+                <div id="sim-out-vert" class="font-hand text-3xl font-bold text-[var(--sage)]">3.49</div>
+                <div id="sim-out-diff" class="text-[11px] font-semibold text-[var(--ink-main)]">較基準 +12.2%</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--ochre-soft)] border border-[var(--ochre)]/40 text-center">
+                <div class="text-[11px] text-[var(--ink-muted)]">相對估值溢價 (Table F1)</div>
+                <div id="sim-out-val" class="font-hand text-3xl font-bold text-[var(--ochre)]">+5.3%</div>
+                <div id="sim-out-acq" class="text-[11px] font-semibold text-[var(--ink-main)]">併購機率變化 +0.4%</div>
+              </div>
+            </div>
+
+            <!-- Visual Spectrum Bar -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-semibold text-[var(--ink-muted)]">
+                <span>單點工具 (1.5)</span>
+                <span>樣本平均 (3.11)</span>
+                <span>高度放養 (5.0+)</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full bg-[var(--paper-tint)] border border-[var(--line-pencil)] relative overflow-hidden">
+                <div id="sim-bar" class="h-full bg-[var(--sage)] transition-all duration-200" style="width: 58%"></div>
+              </div>
+            </div>
+
+            <div id="sim-diagnosis" class="text-xs leading-relaxed p-3 rounded-lg bg-[var(--paper-tint)] border border-[var(--line-pencil)]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 3B: Interactive 4B - Scenario Dilemma RPG -->
+      <div class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--sage)]">互動演練 4B · 情境兩難決策 RPG</span>
+            <h3 class="font-hand text-xl font-bold">走進論文真實創辦人的 3 個關鍵十字路口</h3>
+          </div>
+          <span id="act4-stamp" class="ink-stamp hidden">✓ 第四幕通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          以下 3 題全改編自論文真實案例與受訪者經歷。選出最符合論文洞見的策略判斷（每題皆附 <strong>h. 深度因果詳解</strong>）：
+        </p>
+
+        <div id="rpg-container" class="space-y-4"></div>
+
+        <div class="flex justify-between items-center pt-2">
+          <button type="button" class="sketch-btn px-3.5 py-2 text-xs font-semibold next-act-btn" data-next="3">← 回到第三幕</button>
+          <button type="button" class="sketch-btn sketch-btn-primary px-4 py-2 text-sm font-bold next-act-btn" data-next="5">前往終幕：全景總結 × 概念地圖 × 速查表 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 5 (FINAL SUMMARY TRIO + RECAP) ==================== -->
+    <section id="act-5" class="act-panel hidden space-y-7">
+      <div class="bridge-bar">
+        <strong>🏁 終幕總結：</strong>你已經走完 988 家美國 AI 新創的實證探險！下方為你準備了四大終極複習工具：① 完整故事總回顧 ② 全域互動概念地圖（點擊展開六維拆解）③ 整理總表 ④ 可客製化 Markdown 速查表（可一併匯出你的個人反白附註）。
+      </div>
+
+      <!-- 1. Story Recap -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <h2 class="font-hand text-2xl font-bold">📖 一、完整故事總回顧（起・承・轉・合）</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm annotatable" data-annot-id="act5-recap">
+          <div class="sketch-card-soft p-4 space-y-1.5 border-l-4 border-l-[var(--slate)]">
+            <div class="font-bold text-[var(--slate)]">【起】反常識的 12% 放養現象</div>
+            <p class="text-[var(--ink-muted)]">在 988 家美國 AI 新創中，83 家含學術創辦人的團隊非但沒有被困在狹窄象牙塔，其 PitchBook 垂直市場廣度反而比非學術團隊高出 <strong>12%（+0.38 個，p = .02）</strong>，且前十大市場重疊 7 個。</p>
+          </div>
+          <div class="sketch-card-soft p-4 space-y-1.5 border-l-4 border-l-[var(--terracotta)]">
+            <div class="font-bold text-[var(--terracotta)]">【承】通路一翻車：86% 直攻下游</div>
+            <p class="text-[var(--ink-muted)]">傳統「學者躲在上游賣專利授權」的假說徹底破滅：0 件公開授權、專利賣得更少（β=−0.79）、高達 <strong>86% 學術 AI 新創直接位於下游</strong>（71 家官網僅 Lightmatter 純上游），因 AI 數位本質壓低了轉譯距離。</p>
+          </div>
+          <div class="sketch-card-soft p-4 space-y-1.5 border-l-4 border-l-[var(--sage)]">
+            <div class="font-bold text-[var(--sage)]">【轉】通路二定案：基礎研究 → 通用知識</div>
+            <p class="text-[var(--ink-muted)]">光發論文或基礎研究比例不直接增加市場數，但基礎研究強烈催生「<strong>知識通用度</strong>」（論文跨界引用 2×、專利 +73%），完全中介了學術創辦人的市場廣度優勢（並排除人脈與複雜度干擾）。</p>
+          </div>
+          <div class="sketch-card-soft p-4 space-y-1.5 border-l-4 border-l-[var(--ochre)]">
+            <div class="font-bold text-[var(--ochre)]">【合】迷宮思維、5 年衰減與估值雙面刃</div>
+            <p class="text-[var(--ink-muted)]">學者以高建構層次「解任何迷宮」（科學優先），業界人用啟發式解「眼前迷宮」（市場優先）。博士烙印在業界待超過 5 年後顯著衰減；每多 1 市場帶來 <strong>+14% 估值</strong>，但後期（Series E+）須留意聚焦風險。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. g. Interactive SVG Concept Map -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--sage)]">g. 全域互動概念地圖（Interactive SVG Concept Map）</span>
+            <h2 class="font-hand text-2xl font-bold">🗺️ 二、點擊任一節點：高亮因果路徑＋展開六維拆解卡</h2>
+          </div>
+          <span class="text-xs text-[var(--ink-muted)]">已收錄 10 個核心概念節點</span>
+        </div>
+
+        <div class="w-full overflow-x-auto pb-2">
+          <svg id="concept-map-svg" viewBox="0 0 920 430" class="w-full min-w-[680px] h-auto rounded-xl bg-[var(--paper-tint)] border border-[var(--line-pencil)]">
+            <defs>
+              <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--line-ink)" />
+              </marker>
+              <marker id="arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sage)" />
+              </marker>
+              <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--terracotta)" />
+              </marker>
+            </defs>
+            <g id="cm-edges-layer"></g>
+            <g id="cm-nodes-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Expanded 6-Facet Card for Clicked Node -->
+        <div id="cm-detail-box" class="sketch-card-soft p-4 sm:p-5 text-sm space-y-2 border-l-4 border-l-[var(--sage)]">
+          <div class="text-[var(--ink-muted)]">👆 點擊上方概念地圖中的任意節點，即可在此展開該概念的完整 <strong>a–f 六維深度拆解卡</strong>。</div>
+        </div>
+      </article>
+
+      <!-- 3. Synthesis Comparison Tables -->
+      <article class="sketch-card p-5 sm:p-7 space-y-5">
+        <h2 class="font-hand text-2xl font-bold">📊 三、核心比較與實證整理總表</h2>
+
+        <!-- Table A -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold text-[var(--sage)]">表 A：三類 AI 新創團隊全方位對照（整合 Table A1/A2, Sec. 6 &amp; Appendix Sec. 4）</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-[var(--paper-tint)] border-y-2 border-[var(--line-ink)] text-left">
+                  <th class="p-2.5">比較維度</th>
+                  <th class="p-2.5 text-[var(--sage)]">🎓 學術創辦人團隊 (AE, n=83)</th>
+                  <th class="p-2.5 text-[var(--ochre)]">🧪 非學術 PhD 團隊 (n=299)</th>
+                  <th class="p-2.5 text-[var(--slate)]">💼 無博士業界團隊 (n=606)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--line-pencil)]">
+                <tr>
+                  <td class="p-2.5 font-bold">出發點與邏輯</td>
+                  <td class="p-2.5"><strong>科學優先（Science First）</strong>：追求底層原理與學術影響力</td>
+                  <td class="p-2.5">混合型：保有博士烙印，但隨業界年資（&gt;5 年）逐步向市場收斂</td>
+                  <td class="p-2.5"><strong>市場優先（Markets First）</strong>：錨定具體客戶痛點與即時需求</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">問題建構方式</td>
+                  <td class="p-2.5">高建構層次：「<strong>解任何迷宮</strong>」（一類問題的數學通解）</td>
+                  <td class="p-2.5">初期偏抽象，隨業界年資轉向實務限制</td>
+                  <td class="p-2.5">低建構層次：「<strong>解眼前迷宮</strong>」（啟發式 Heuristics 拼裝工具）</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">創業前基礎研究</td>
+                  <td class="p-2.5">平均 <strong>19.25 篇</strong>（佔 27%）</td>
+                  <td class="p-2.5">平均 <strong>7.51 篇</strong>（佔 17%）</td>
+                  <td class="p-2.5">平均 <strong>0.07 篇</strong>（佔 1%）</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">論文／專利通用度</td>
+                  <td class="p-2.5">論文 <strong>5.14</strong> 領域 ／ 專利 <strong>1.40</strong> 類別</td>
+                  <td class="p-2.5">論文 <strong>3.44</strong> 領域 ／ 專利 <strong>0.95</strong> 類別</td>
+                  <td class="p-2.5">論文 <strong>0.66</strong> 領域 ／ 專利 <strong>0.57</strong> 類別</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">價值鏈位置</td>
+                  <td class="p-2.5"><strong>86% 下游</strong>（14% 上游，多數仍雙棲）</td>
+                  <td class="p-2.5">90% 下游（10% 上游）</td>
+                  <td class="p-2.5">96% 下游（4% 上游）</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">垂直市場廣度效果</td>
+                  <td class="p-2.5"><strong>+0.38 個（+12%, p=.02）</strong></td>
+                  <td class="p-2.5"><strong>+0.30 個（p=.00）</strong>；業界 &gt;15 年年減 0.07</td>
+                  <td class="p-2.5">基準組（樣本總平均 3.11 個）</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">論文真實案例</td>
+                  <td class="p-2.5">Ambi Robotics、Virtualitics、Lightmatter、Digital Diagnostics、NuMat</td>
+                  <td class="p-2.5">（如離開實驗室進業界後再創業之博士）</td>
+                  <td class="p-2.5">Closedloop.ai、Verdigris、Rezolve.ai</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table B -->
+        <div class="space-y-2 pt-2">
+          <h3 class="text-sm font-bold text-[var(--slate)]">表 B：全論文核心實證迴歸速覽（Table 2, 3, 4, 6, E1, F1, G1）</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-[var(--paper-tint)] border-y-2 border-[var(--line-ink)] text-left">
+                  <th class="p-2">檢定階段 / 表格</th>
+                  <th class="p-2">關鍵自變數 → 依變數</th>
+                  <th class="p-2">估計係數 (p 值)</th>
+                  <th class="p-2">判決與意義</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--line-pencil)]">
+                <tr>
+                  <td class="p-2 font-bold">主效果 (Table 2)</td>
+                  <td class="p-2">Has an AE → 垂直市場數</td>
+                  <td class="p-2 font-mono font-bold text-[var(--sage)]">+0.38 (p=.02)</td>
+                  <td class="p-2">✅ 顯著正相關（+12%）</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">通路一 (Table 3)</td>
+                  <td class="p-2">Has an AE → 專利出售數 / 上游定位 → 市場數</td>
+                  <td class="p-2 font-mono text-[var(--terracotta)]">−0.79 (.05) / −0.18 (.34)</td>
+                  <td class="p-2">❌ 否決：AE 賣更少專利，上游無助廣度</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">通路二a (Table 4 M2-3)</td>
+                  <td class="p-2">基礎研究比例 → 市場數 / → 論文通用度</td>
+                  <td class="p-2 font-mono">+0.34 (.17) / <strong class="text-[var(--sage)]">+3.24 (.00)</strong></td>
+                  <td class="p-2">🔄 基礎研究不直接增市場，但強推通用度</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">通路二b (Table 4 M4,7,8)</td>
+                  <td class="p-2">論文通用度 / 專利通用度 → 市場數（Full Model）</td>
+                  <td class="p-2 font-mono font-bold text-[var(--sage)]">+0.04 (.10) / +0.05 (.08)</td>
+                  <td class="p-2">✅ 完全中介：AE 降至 0.26 (p=.21)</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">干擾排除 (Table 6)</td>
+                  <td class="p-2">共同作者人脈 / 專利複雜度 → 市場數</td>
+                  <td class="p-2 font-mono text-[var(--ink-muted)]">+0.03 (.65) / −0.07 (.55)</td>
+                  <td class="p-2">❌ 皆不顯著，排除人脈與複雜度干擾</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">烙印衰減 (Table E1)</td>
+                  <td class="p-2">非學術 PhD 業界年資 &gt;5年 / &gt;15年 → 市場數</td>
+                  <td class="p-2 font-mono text-[var(--terracotta)]">−0.03 (.07) / −0.07 (.00)</td>
+                  <td class="p-2">📉 5 年後開始衰減，15 年後劇烈稀釋</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">商業成果 (Table F1)</td>
+                  <td class="p-2">垂直市場數 → Log(估值) / 流動性事件</td>
+                  <td class="p-2 font-mono font-bold text-[var(--ochre)]">+0.14 (.01) / +0.01 (.11)</td>
+                  <td class="p-2">💰 每多 1 市場估值 +14%，併購機率 +1%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Customizable Markdown Cheat Sheet Generator -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">EXPORT · 客製化複習筆記</span>
+            <h2 class="font-hand text-2xl font-bold">📝 四、Markdown 速查表生成器</h2>
+          </div>
+          <span id="md-toast" class="hidden text-xs font-bold text-[var(--sage)]">✓ 已複製到剪貼簿！</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">勾選你想匯出的筆記模組，支援一鍵複製、下載 <code>.md</code> 檔或直接列印成 PDF：</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm">
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-[var(--paper-tint)] cursor-pointer">
+            <input type="checkbox" class="md-opt" value="core" checked /> <span>核心研究問題與 988 樣本結論</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-[var(--paper-tint)] cursor-pointer">
+            <input type="checkbox" class="md-opt" value="channels" checked /> <span>通路一翻車 vs. 通路二通用度中介</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-[var(--paper-tint)] cursor-pointer">
+            <input type="checkbox" class="md-opt" value="cognition" checked /> <span>迷宮思維、博士 5 年衰減與估值雙面刃</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-[var(--paper-tint)] cursor-pointer">
+            <input type="checkbox" class="md-opt" value="cases" checked /> <span>論文真實 AI 新創案例對照庫</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-[var(--ochre-soft)] border border-[var(--ochre)]/50 cursor-pointer sm:col-span-2">
+            <input type="checkbox" class="md-opt" value="annotations" checked /> <span><strong>🖍️ 納入我的個人反白重點與附註 (<span id="md-annot-count">0</span> 筆)</strong></span>
+          </label>
+        </div>
+
+        <textarea id="md-preview" rows="11" readonly class="w-full p-3.5 text-xs font-mono rounded-xl bg-[var(--paper-tint)] text-[var(--ink-main)] border border-[var(--line-pencil)] focus:outline-none"></textarea>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-copy-md" type="button" class="sketch-btn sketch-btn-primary px-4 py-2 text-xs sm:text-sm font-bold">📋 複製 Markdown</button>
+          <button id="btn-dl-md" type="button" class="sketch-btn px-4 py-2 text-xs sm:text-sm font-bold">⬇️ 下載 .md 檔</button>
+          <button id="btn-print-pdf" type="button" class="sketch-btn px-4 py-2 text-xs sm:text-sm font-bold">🖨️ 列印 / 另存 PDF</button>
+        </div>
+
+        <div class="flex justify-start pt-2">
+          <button type="button" class="sketch-btn px-3.5 py-2 text-xs font-semibold next-act-btn" data-next="4">← 回到第四幕</button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ==================== HIGHLIGHT TOOLBAR & EDITOR ==================== -->
+  <div id="hl-toolbar" class="hidden fixed z-50 sketch-card p-2.5 w-64 space-y-2 text-xs">
+    <div class="flex items-center justify-between">
+      <span class="font-bold">🖍️ 反白重點並加註</span>
+      <button id="hl-close-tb" type="button" class="text-[var(--ink-muted)] hover:text-[var(--ink-main)] px-1">✕</button>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" class="hl-color-pick w-6 h-6 rounded-full border-2 border-[var(--line-ink)]" data-color="ochre" style="background:var(--ochre)" title="暖黃"></button>
+      <button type="button" class="hl-color-pick w-6 h-6 rounded-full border border-[var(--line-pencil)]" data-color="sage" style="background:var(--sage)" title="鼠尾草綠"></button>
+      <button type="button" class="hl-color-pick w-6 h-6 rounded-full border border-[var(--line-pencil)]" data-color="terracotta" style="background:var(--terracotta)" title="赤陶紅"></button>
+      <button type="button" class="hl-color-pick w-6 h-6 rounded-full border border-[var(--line-pencil)]" data-color="slate" style="background:var(--slate)" title="灰藍"></button>
+    </div>
+    <input id="hl-note-input" type="text" placeholder="寫一句心得或筆記（選填）..." class="w-full px-2.5 py-1.5 rounded border border-[var(--line-pencil)] bg-[var(--paper-bg)] text-[var(--ink-main)] text-xs" />
+    <button id="hl-save-btn" type="button" class="sketch-btn sketch-btn-primary w-full py-1.5 font-bold">儲存反白</button>
+  </div>
+
+  <!-- Existing Highlight Edit Popover -->
+  <div id="hl-editor-popover" class="hidden fixed z-50 sketch-card p-3 w-64 space-y-2 text-xs">
+    <div class="flex items-center justify-between">
+      <span class="font-bold">✎ 編輯反白附註</span>
+      <button id="hl-edit-close" type="button" class="text-[var(--ink-muted)] px-1">✕</button>
+    </div>
+    <p id="hl-edit-quote" class="italic text-[var(--ink-muted)] line-clamp-2 border-l-2 border-[var(--line-pencil)] pl-2"></p>
+    <textarea id="hl-edit-note" rows="2" placeholder="輸入個人筆記..." class="w-full p-2 rounded border border-[var(--line-pencil)] bg-[var(--paper-bg)] text-[var(--ink-main)] text-xs"></textarea>
+    <div class="flex justify-between gap-2">
+      <button id="hl-edit-delete" type="button" class="sketch-btn px-2.5 py-1 text-[var(--terracotta)] border-[var(--terracotta)]">🗑️ 刪除</button>
+      <button id="hl-edit-save" type="button" class="sketch-btn sketch-btn-primary px-3 py-1 font-bold">更新筆記</button>
+    </div>
+  </div>
+
+  <!-- Annotations Slide-Over Drawer -->
+  <div id="annot-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/30">
+    <div class="w-full max-w-md h-full bg-[var(--paper-card)] border-l-2 border-[var(--line-ink)] p-5 flex flex-col gap-3 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[var(--line-pencil)] pb-3">
+        <h3 class="font-hand text-xl font-bold">🖍️ 我的反白重點與附註</h3>
+        <button id="btn-close-drawer" type="button" class="sketch-btn px-2.5 py-1 text-xs">關閉 ✕</button>
+      </div>
+      <p class="text-xs text-[var(--ink-muted)]">在內文或六維拆解卡中反白任意文字即可建立附註，並會自動同步至本機與終幕 Markdown 速查表。</p>
+      <div id="annot-list" class="space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. STATE & MULTI-LAYER PERSISTENCE (Path-Scoped STORAGE_KEY)
+    ========================================================================= */
+    const STORAGE_KEY = "deck_progress::" + location.pathname;
+
+    function createDefaultState() {
+      return {
+        theme: "light",
+        currentAct: 1,
+        act1FlawsFound: [],
+        act2Placed: {},
+        act3Matches: {},
+        act4Sim: { role: "ae", years: 0, gen: 5, stage: "early" },
+        act4RpgSolved: {},
+        act5ActiveNode: "generality",
+        annotations: []
+      };
+    }
+
+    let state = createDefaultState();
+    let localStorageOk = true;
+
+    function encodeStateHash(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeStateHash(str) {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function mergeState(raw) {
+      const def = createDefaultState();
+      if (!raw || typeof raw !== "object") return def;
+      return {
+        theme: raw.theme === "dark" ? "dark" : "light",
+        currentAct: [1, 2, 3, 4, 5].includes(raw.currentAct) ? raw.currentAct : 1,
+        act1FlawsFound: Array.isArray(raw.act1FlawsFound) ? raw.act1FlawsFound : [],
+        act2Placed: raw.act2Placed && typeof raw.act2Placed === "object" ? raw.act2Placed : {},
+        act3Matches: raw.act3Matches && typeof raw.act3Matches === "object" ? raw.act3Matches : {},
+        act4Sim: Object.assign({}, def.act4Sim, raw.act4Sim || {}),
+        act4RpgSolved: raw.act4RpgSolved && typeof raw.act4RpgSolved === "object" ? raw.act4RpgSolved : {},
+        act5ActiveNode: typeof raw.act5ActiveNode === "string" ? raw.act5ActiveNode : "generality",
+        annotations: Array.isArray(raw.annotations) ? raw.annotations : []
+      };
+    }
+
+    function loadState() {
+      // Priority 1: URL Hash #s=...
+      if (location.hash && location.hash.startsWith("#s=")) {
+        try {
+          const decoded = decodeStateHash(location.hash.slice(3));
+          state = mergeState(decoded);
+          saveState();
+          return;
+        } catch (e) { /* ignore malformed hash */ }
+      }
+      // Priority 2: localStorage
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = mergeState(JSON.parse(saved));
+          return;
+        }
+      } catch (e) {
+        localStorageOk = false;
+      }
+      state = createDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorageOk = true;
+      } catch (e) {
+        localStorageOk = false;
+      }
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const badge = document.getElementById("save-status-badge");
+      if (badge) {
+        badge.textContent = localStorageOk ? "✓ 已自動存檔" : "⚠ 本機存檔受限";
+        badge.style.color = localStorageOk ? "var(--sage)" : "var(--terracotta)";
+      }
+      let done = 0;
+      if (state.act1FlawsFound.length >= 2) done++;
+      if (Object.keys(state.act2Placed).length >= 6) done++;
+      if (Object.keys(state.act3Matches).length >= 5) done++;
+      if (Object.keys(state.act4RpgSolved).length >= 3) done++;
+      if (state.currentAct === 5) done++;
+
+      const ratio = document.getElementById("progress-ratio-text");
+      const bar = document.getElementById("progress-bar-fill");
+      if (ratio) ratio.textContent = done + " / 5";
+      if (bar) bar.style.width = Math.round((done / 5) * 100) + "%";
+
+      document.getElementById("annot-count").textContent = state.annotations.length;
+      const mdCount = document.getElementById("md-annot-count");
+      if (mdCount) mdCount.textContent = state.annotations.length;
+    }
+
+    /* =========================================================================
+       2. THEME & NAVIGATION
+    ========================================================================= */
+    function applyTheme() {
+      const isDark = state.theme === "dark";
+      document.documentElement.classList.toggle("dark-sketch", isDark);
+      document.getElementById("btn-theme").textContent = isDark ? "☀️ 暖色紙" : "🌙 夜讀紙";
+      setTimeout(drawMatchLines, 40);
+    }
+
+    function switchAct(actNum, skipScrollTop) {
+      state.currentAct = actNum;
+      document.querySelectorAll(".act-panel").forEach((sec) => {
+        sec.classList.toggle("hidden", sec.id !== "act-" + actNum);
+      });
+      document.querySelectorAll(".act-tab").forEach((btn) => {
+        const isActive = Number(btn.dataset.act) === actNum;
+        btn.classList.toggle("active", isActive);
+        if (isActive) {
+          btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        }
+      });
+      if (!skipScrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+      saveState();
+      if (actNum === 3) setTimeout(drawMatchLines, 60);
+      if (actNum === 5) generateMarkdown();
+    }
+
+    /* =========================================================================
+       3. ACT 1 INTERACTIVE: SPOT-THE-FLAW
+    ========================================================================= */
+    function initAct1() {
+      const fb = document.getElementById("flaw-feedback");
+      function renderFlaws() {
+        document.querySelectorAll(".flaw-btn").forEach((btn) => {
+          const id = btn.dataset.id;
+          const found = state.act1FlawsFound.includes(id);
+          btn.style.background = found ? "var(--sage-soft)" : "";
+          btn.style.borderColor = found ? "var(--sage)" : "";
+        });
+        const done = state.act1FlawsFound.length >= 2;
+        document.getElementById("act1-stamp").classList.toggle("hidden", !done);
+        if (done) {
+          fb.className = "rounded-xl p-4 text-sm border bg-[var(--sage-soft)] border-[var(--sage)]";
+          fb.innerHTML = `
+            <div class="font-bold text-[var(--sage)] mb-1">✓ 完全識破 2 個迷思！h. 深度因果詳解：</div>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>論斷 A 錯在哪：</strong>傳統以為學者只會守著窄領域（Leahey, 2006），但在 988 家 AI 新創中，含學術創辦人的團隊反而多出 <strong>0.38 個垂直市場（+12%, p = .02, Table 2, p. 1036）</strong>。</li>
+              <li><strong>論斷 C 錯在哪：</strong>Table C1（p. 1065）證明學術與非學術團隊的前十大垂直市場有 <strong>7 個完全相同</strong>（AI/ML、TMT、Big Data、SaaS、HealthTech、Mobile、Robotics），並非靠挑選冷門市場撐高數字。</li>
+              <li><strong>為何 B 與 D 正確：</strong>AI 的算力與大數據集中在上游，降低了進入多下游市場的專屬資產門檻（pp. 1028–1029）；而排除 708 家獨資新創（Appendix Sec. 3, p. 1066）是因許多獨資教授只接國防部顧問案，且併回 1,696 家做穩健檢定結果依然成立（Table G1）。</li>
+            </ul>`;
+          fb.classList.remove("hidden");
+        }
+      }
+
+      document.querySelectorAll(".flaw-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const isFlaw = btn.dataset.isFlaw === "true";
+          if (isFlaw) {
+            if (!state.act1FlawsFound.includes(id)) {
+              state.act1FlawsFound.push(id);
+              saveState();
+            }
+            if (state.act1FlawsFound.length < 2) {
+              fb.className = "rounded-xl p-4 text-sm border bg-[var(--ochre-soft)] border-[var(--ochre)]";
+              fb.innerHTML = `<strong>👍 抓到 1 個迷思（${id === "f1" ? "論斷 A" : "論斷 C"}）！</strong> 沒錯，這句話直接違反論文實證（${id === "f1" ? "Table 2 顯示 AE 多出 12% 垂直市場" : "Table C1 顯示兩組前十大市場重疊 7 個"}）。還有 <strong>1 個迷思</strong> 藏在剩下的選項裡，繼續找！`;
+              fb.classList.remove("hidden");
+            }
+            renderFlaws();
+          } else {
+            btn.classList.add("shake-clue");
+            setTimeout(() => btn.classList.remove("shake-clue"), 350);
+            fb.className = "rounded-xl p-4 text-sm border bg-[var(--terracotta-soft)] border-[var(--terracotta)]";
+            fb.innerHTML = `<strong>💡 再想想（零壓力重試）：</strong>這句話其實<strong>符合論文論點</strong>！${id === "f2" ? "AI 生態系確實因數位特性讓算力集中在科技巨頭上游，降低了下游互補資產要求（pp. 1028–1029）。" : "作者訪談發現許多獨資教授成立公司是為了接政府顧問案或研究補助，故主樣本聚焦 2 人以上團隊（p. 1066）。"}請找與 Table 2 或 Table C1 <strong>相反</strong>的論斷！`;
+            fb.classList.remove("hidden");
+          }
+        });
+      });
+
+      renderFlaws();
+    }
+
+    /* =========================================================================
+       4. ACT 2 INTERACTIVE: DUAL-MODE DRAG & TAP CLASSIFICATION BUCKETS
+    ========================================================================= */
+    const BUCKET_CARDS = [
+      {
+        id: "c1",
+        title: "Lightmatter（MIT 博士後創立）",
+        desc: "開發光子運算晶片加速深度學習、挑戰 Nvidia，募資 4.2 億美元",
+        target: "upstream",
+        why: "在 71 家活躍學術新創官網中，Lightmatter 是唯一「純上游」定位的硬體技術供應商（p. 1040 fn.21, p. 1073）。"
+      },
+      {
+        id: "c2",
+        title: "Ambi Robotics（UC Berkeley 教授團隊）",
+        desc: "以 AmbiOS 打造靈巧分揀機器人，直接簽約 Pitney Bowes 落地物流",
+        target: "downstream",
+        why: "代表 86% 直接進入下游提供終端產品的學術 AI 新創（p. 1072）。"
+      },
+      {
+        id: "c3",
+        title: "Deepgram & Voxel51（學術新創）",
+        desc: "既向開發者提供 API／開源視覺工具，也直接販售終端語音與應用軟體",
+        target: "downstream",
+        why: "6 家涉足技術市場的學術新創中有 5 家同時跨足下游應用，展現低轉譯距離下的雙棲模式（p. 1040 fn.21）。"
+      },
+      {
+        id: "c4",
+        title: "Virtualitics（Caltech 天文教授團隊）",
+        desc: "AI 驅動的 3D VR 資料探勘終端平台，已簽約美國國防部",
+        target: "downstream",
+        why: "直接將底層 AI 演算法包裝為可互動的終端產品，銷售給國防與各類企業（p. 1072）。"
+      },
+      {
+        id: "c5",
+        title: "USPTO 轉讓與 KTMine 授權紀錄",
+        desc: "學術新創專利賣得更少（β=−0.79, p=.05），且 0 件授權給上市公司",
+        target: "refuted",
+        why: "Table 3 Model 1–2 與 KTMine 資料直接推翻「學者靠賣專利與授權擴大市場」的通路一假說（p. 1038）。"
+      },
+      {
+        id: "c6",
+        title: "價值鏈位置迴歸（Table 3 Model 4）",
+        desc: "位於上游對市場廣度係數為 −0.18 (p=.34)，AE 效應仍維持 +0.39",
+        target: "refuted",
+        why: "證明「是否位於上游」根本無法解釋學術新創為何橫跨更多垂直市場（pp. 1039–1040）。"
+      }
+    ];
+
+    let selectedBucketCardId = null;
+
+    function initAct2() {
+      const pool = document.getElementById("bucket-pool");
+      const banner = document.getElementById("bucket-banner");
+      const fb = document.getElementById("bucket-feedback");
+
+      function setSelectedCard(cardId) {
+        selectedBucketCardId = cardId;
+        document.querySelectorAll(".drag-card").forEach((el) => {
+          el.classList.toggle("selected", el.dataset.cardId === cardId);
+        });
+        document.querySelectorAll(".drop-zone").forEach((z) => {
+          z.classList.toggle("ready-target", Boolean(cardId));
+        });
+        if (cardId) {
+          const c = BUCKET_CARDS.find((x) => x.id === cardId);
+          banner.textContent = `👇 已選取「${c.title}」——請點選下方亮起紅框的目標木箱！`;
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+
+      function attemptDrop(cardId, bucketName) {
+        const card = BUCKET_CARDS.find((x) => x.id === cardId);
+        if (!card) return;
+        if (card.target === bucketName) {
+          state.act2Placed[cardId] = bucketName;
+          setSelectedCard(null);
+          saveState();
+          renderBuckets();
+          if (Object.keys(state.act2Placed).length >= BUCKET_CARDS.length) {
+            fb.className = "rounded-xl p-4 text-sm border bg-[var(--sage-soft)] border-[var(--sage)]";
+            fb.innerHTML = `
+              <div class="font-bold text-[var(--sage)] mb-1">✓ 全部 6 張卡片精準歸位！h. 深度因果詳解：</div>
+              <p>這組分類完整呈現了 <strong>Table 3 與官網查核（pp. 1038–1040）</strong> 的反轉結果：AI 生態系因數位化壓低了「轉譯距離」，使 <strong>86% 學術新創</strong> 直接殺進下游（甚至連 Deepgram、Voxel51 等也上下游通吃，僅 Lightmatter 純做上游光子晶片）。專利賣得更少（β=−0.79）、0 件公開授權、上游定位不顯著（p=.34）三項證據聯手否決了通路一！</p>`;
+            fb.classList.remove("hidden");
+          } else {
+            fb.className = "rounded-xl p-3 text-xs border bg-[var(--sage-soft)] border-[var(--sage)]";
+            fb.innerHTML = `<strong>✓ 歸類正確：</strong>${card.why}`;
+            fb.classList.remove("hidden");
+          }
+        } else {
+          setSelectedCard(null);
+          const el = document.querySelector(`.drag-card[data-card-id="${cardId}"]`);
+          if (el) {
+            el.classList.add("shake-clue");
+            setTimeout(() => el.classList.remove("shake-clue"), 350);
+          }
+          fb.className = "rounded-xl p-3 text-xs border bg-[var(--terracotta-soft)] border-[var(--terracotta)]";
+          const hint = card.target === "upstream"
+            ? "線索：這家公司是 71 家學術新創裡唯一不賣終端應用、專攻底層硬體晶片的純上游玩家！"
+            : card.target === "downstream"
+            ? "線索：它有直接面向企業或消費者的終端產品（即使部分同時開放 API），屬於 86% 下游／雙棲陣營！"
+            : "線索：這不是一家公司案例，而是論文 Table 3 用來推翻「技術市場假說」的統計證據！";
+          fb.innerHTML = `<strong>💡 放錯箱囉（已輕輕彈回，可重試）：</strong>${hint}`;
+          fb.classList.remove("hidden");
+        }
+      }
+
+      function renderBuckets() {
+        pool.innerHTML = "";
+        document.querySelectorAll(".drop-zone .bucket-items").forEach((b) => { b.innerHTML = ""; });
+
+        BUCKET_CARDS.forEach((c) => {
+          const placedIn = state.act2Placed[c.id];
+          const el = document.createElement("div");
+          el.dataset.cardId = c.id;
+          if (placedIn) {
+            el.className = "p-2.5 rounded-lg bg-[var(--paper-card)] border border-[var(--sage)] text-xs space-y-0.5";
+            el.innerHTML = `<div class="font-bold text-[var(--sage)]">✓ ${c.title}</div><div class="text-[var(--ink-muted)]">${c.desc}</div>`;
+            const targetList = document.querySelector(`.drop-zone[data-bucket="${placedIn}"] .bucket-items`);
+            if (targetList) targetList.appendChild(el);
+          } else {
+            el.className = "drag-card text-xs space-y-1";
+            el.draggable = true;
+            el.innerHTML = `<div class="font-bold">${c.title}</div><div class="text-[var(--ink-muted)]">${c.desc}</div>`;
+            el.addEventListener("click", () => {
+              setSelectedCard(selectedBucketCardId === c.id ? null : c.id);
+            });
+            el.addEventListener("dragstart", (e) => {
+              e.dataTransfer.setData("text/plain", c.id);
+              setSelectedCard(c.id);
+            });
+            el.addEventListener("dragend", () => setSelectedCard(null));
+            pool.appendChild(el);
+          }
+        });
+
+        const allDone = Object.keys(state.act2Placed).length >= BUCKET_CARDS.length;
+        document.getElementById("act2-stamp").classList.toggle("hidden", !allDone);
+        if (allDone && fb.classList.contains("hidden")) {
+          fb.className = "rounded-xl p-4 text-sm border bg-[var(--sage-soft)] border-[var(--sage)]";
+          fb.innerHTML = `<div class="font-bold text-[var(--sage)]">✓ 已完成第二幕分揀！</div><p>86% 學術新創位於下游，僅 Lightmatter 為純上游；專利銷售與上游定位皆無法解釋市場廣度（Table 3）。</p>`;
+          fb.classList.remove("hidden");
+        }
+      }
+
+      document.querySelectorAll(".drop-zone").forEach((zone) => {
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          zone.classList.add("drag-over");
+        });
+        zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          const cid = e.dataTransfer.getData("text/plain") || selectedBucketCardId;
+          if (cid) attemptDrop(cid, zone.dataset.bucket);
+        });
+        zone.addEventListener("click", () => {
+          if (selectedBucketCardId) attemptDrop(selectedBucketCardId, zone.dataset.bucket);
+        });
+      });
+
+      renderBuckets();
+    }
+
+    /* =========================================================================
+       5. ACT 3 INTERACTIVE: SVG LINE MATCHING (DESKTOP LINES + MOBILE BADGES)
+    ========================================================================= */
+    const MATCH_LEFT = [
+      { id: "m1", label: "① 基礎研究比例 (Prop. of Basic Research)", sub: "SCOPUS 摘要 ChatGPT 3.5 分類" },
+      { id: "m2", label: "② 論文平均通用度 (Pub. Generality)", sub: "前向引用橫跨 ASJC 學科數" },
+      { id: "m3", label: "③ 專利平均通用度 (Patent Generality)", sub: "前向引用橫跨 USPTO 專利類別數" },
+      { id: "m4", label: "④ 共同作者人脈網 (Collaborators)", sub: "SCOPUS 創業前合著者數量" },
+      { id: "m5", label: "⑤ 技術複雜度 (Patent Complexity)", sub: "Ganco (2013) 專利子類互依度" }
+    ];
+
+    const MATCH_RIGHT = [
+      { id: "r2", match: "m2", label: "AE 高出 2 倍 (5.14 vs. 1.60)；納入後使 AE 直接效應消失 (p=.14)" },
+      { id: "r4", match: "m4", label: "Table 6 排除干擾：與市場廣度無關 (β=0.03, p=.65)，非人脈驅動" },
+      { id: "r1", match: "m1", label: "不直接增加市場數 (p=.17)，但強力催生論文通用度 (β=+3.24, p=.00)" },
+      { id: "r5", match: "m5", label: "Table 6 排除干擾：AE 專利並未更複雜 (p=.33)，且無助市場廣度" },
+      { id: "r3", match: "m3", label: "AE 高出 73% (β=0.55, p=.00)；每增 1 類引用使市場廣度 +2% (β=0.05)" }
+    ];
+
+    const PAIR_COLORS = {
+      m1: { bg: "var(--ochre-soft)", fg: "var(--ochre)", tag: "配對 A" },
+      m2: { bg: "var(--sage-soft)", fg: "var(--sage)", tag: "配對 B" },
+      m3: { bg: "var(--slate-soft)", fg: "var(--slate)", tag: "配對 C" },
+      m4: { bg: "var(--plum-soft)", fg: "var(--plum)", tag: "配對 D" },
+      m5: { bg: "var(--terracotta-soft)", fg: "var(--terracotta)", tag: "配對 E" }
+    };
+
+    let pickedLeftId = null;
+
+    function drawMatchLines() {
+      const svg = document.getElementById("match-svg");
+      if (!svg || svg.offsetParent === null) return;
+      const svgRect = svg.getBoundingClientRect();
+      svg.innerHTML = "";
+
+      Object.entries(state.act3Matches).forEach(([lId, rId]) => {
+        const lEl = document.querySelector(`.match-left-item[data-id="${lId}"]`);
+        const rEl = document.querySelector(`.match-right-item[data-id="${rId}"]`);
+        if (!lEl || !rEl) return;
+        const lr = lEl.getBoundingClientRect();
+        const rr = rEl.getBoundingClientRect();
+        const x1 = lr.right - svgRect.left;
+        const y1 = lr.top + lr.height / 2 - svgRect.top;
+        const x2 = rr.left - svgRect.left;
+        const y2 = rr.top + rr.height / 2 - svgRect.top;
+        const cx = (x1 + x2) / 2;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", PAIR_COLORS[lId].fg);
+        path.setAttribute("stroke-width", "2.6");
+        path.setAttribute("stroke-dasharray", "6 4");
+        path.setAttribute("stroke-linecap", "round");
+        svg.appendChild(path);
+      });
+    }
+
+    function initAct3() {
+      const leftBox = document.getElementById("match-left");
+      const rightBox = document.getElementById("match-right");
+      const banner = document.getElementById("match-banner");
+      const fb = document.getElementById("match-feedback");
+
+      function renderMatch() {
+        leftBox.innerHTML = "";
+        rightBox.innerHTML = "";
+
+        MATCH_LEFT.forEach((item) => {
+          const isMatched = Boolean(state.act3Matches[item.id]);
+          const isPicked = pickedLeftId === item.id;
+          const div = document.createElement("div");
+          div.className = `match-item match-left-item text-xs ${isMatched ? "matched" : ""} ${isPicked ? "picked" : ""}`;
+          div.dataset.id = item.id;
+          const badgeHtml = isMatched
+            ? `<span class="md:hidden inline-block mb-1 px-1.5 py-0.5 rounded text-[10px] font-bold" style="background:${PAIR_COLORS[item.id].bg};color:${PAIR_COLORS[item.id].fg};border:1px solid ${PAIR_COLORS[item.id].fg}">✓ ${PAIR_COLORS[item.id].tag}</span>`
+            : "";
+          div.innerHTML = `${badgeHtml}<div class="font-bold">${item.label}</div><div class="text-[var(--ink-muted)]">${item.sub}</div>`;
+          div.addEventListener("click", () => {
+            if (isMatched) return;
+            pickedLeftId = pickedLeftId === item.id ? null : item.id;
+            renderMatch();
+          });
+          leftBox.appendChild(div);
+        });
+
+        MATCH_RIGHT.forEach((item) => {
+          const matchedLeft = Object.keys(state.act3Matches).find((k) => state.act3Matches[k] === item.id);
+          const div = document.createElement("div");
+          div.className = `match-item match-right-item text-xs ${matchedLeft ? "matched" : ""} ${pickedLeftId && !matchedLeft ? "ready-target" : ""}`;
+          div.dataset.id = item.id;
+          const badgeHtml = matchedLeft
+            ? `<span class="md:hidden inline-block mb-1 px-1.5 py-0.5 rounded text-[10px] font-bold" style="background:${PAIR_COLORS[matchedLeft].bg};color:${PAIR_COLORS[matchedLeft].fg};border:1px solid ${PAIR_COLORS[matchedLeft].fg}">✓ ${PAIR_COLORS[matchedLeft].tag}</span>`
+            : "";
+          div.innerHTML = `${badgeHtml}<div class="leading-snug">${item.label}</div>`;
+          div.addEventListener("click", () => {
+            if (!pickedLeftId || matchedLeft) return;
+            if (item.match === pickedLeftId) {
+              state.act3Matches[pickedLeftId] = item.id;
+              pickedLeftId = null;
+              saveState();
+              renderMatch();
+              if (Object.keys(state.act3Matches).length >= 5) {
+                fb.className = "rounded-xl p-4 text-sm border bg-[var(--sage-soft)] border-[var(--sage)]";
+                fb.innerHTML = `
+                  <div class="font-bold text-[var(--sage)] mb-1">✓ 5 組實證變數全數連線成功！h. 深度因果詳解：</div>
+                  <p>這套配對完整濃縮了 <strong>Table 4 與 Table 6（pp. 1043–1049）</strong> 的精髓：① <strong>基礎研究比例</strong>是催化劑（把論文通用度推高 β=+3.24），但本身不直接變現為市場數；② 真正解釋學術優勢的是<strong>論文通用度（2×）與專利通用度（+73%）</strong>，在完整模型（Model 8）中讓 AE 直接係數降為 0.26（p=.21）；③ <strong>人脈規模</strong>與<strong>技術複雜度</strong>皆不顯著，證實「通用不等於複雜，也不是靠熟人介紹」。</p>`;
+                fb.classList.remove("hidden");
+              } else {
+                fb.className = "rounded-xl p-3 text-xs border bg-[var(--sage-soft)] border-[var(--sage)]";
+                fb.innerHTML = `<strong>✓ 連線成功！</strong> 目前已完成 ${Object.keys(state.act3Matches).length} / 5 組配對。`;
+                fb.classList.remove("hidden");
+              }
+            } else {
+              div.classList.add("shake-clue");
+              setTimeout(() => div.classList.remove("shake-clue"), 350);
+              fb.className = "rounded-xl p-3 text-xs border bg-[var(--terracotta-soft)] border-[var(--terracotta)]";
+              fb.innerHTML = `<strong>💡 這條線連錯囉（零壓力重試）：</strong>請核對該變數屬於「催生通用度的基礎研究」、「實際中介市場廣度的論文／專利通用度」，還是「Table 6 排除的干擾變數」！`;
+              fb.classList.remove("hidden");
+            }
+          });
+          rightBox.appendChild(div);
+        });
+
+        if (pickedLeftId) {
+          const pickedObj = MATCH_LEFT.find((x) => x.id === pickedLeftId);
+          banner.textContent = `👇 已選取「${pickedObj.label}」——請點選右側（或下方）對應的統計判決！`;
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+
+        const done = Object.keys(state.act3Matches).length >= 5;
+        document.getElementById("act3-stamp").classList.toggle("hidden", !done);
+        if (done && fb.classList.contains("hidden")) {
+          fb.className = "rounded-xl p-4 text-sm border bg-[var(--sage-soft)] border-[var(--sage)]";
+          fb.innerHTML = `<div class="font-bold text-[var(--sage)]">✓ 已完成第三幕 5 組實證連線！</div><p>基礎研究透過論文與專利通用度完全中介了學術創辦人的市場廣度優勢，並排除人脈與複雜度干擾。</p>`;
+          fb.classList.remove("hidden");
+        }
+        setTimeout(drawMatchLines, 30);
+      }
+
+      window.addEventListener("resize", drawMatchLines);
+      renderMatch();
+    }
+
+    /* =========================================================================
+       6. ACT 4 INTERACTIVES: SIMULATOR + SCENARIO DILEMMA RPG
+    ========================================================================= */
+    function initAct4Sim() {
+      const yearsInput = document.getElementById("sim-years");
+      const genInput = document.getElementById("sim-gen");
+      const yearsWrap = document.getElementById("sim-years-wrap");
+
+      function updateSim() {
+        const { role, years, gen, stage } = state.act4Sim;
+        yearsInput.value = years;
+        genInput.value = gen;
+        document.getElementById("sim-years-val").textContent = years + " 年";
+        document.getElementById("sim-gen-val").textContent = Number(gen).toFixed(1) + " 個領域";
+
+        document.querySelectorAll(".sim-role-btn").forEach((b) => {
+          const active = b.dataset.role === role;
+          b.style.background = active ? "var(--ink-main)" : "";
+          b.style.color = active ? "var(--paper-bg)" : "";
+        });
+        document.querySelectorAll(".sim-stage-btn").forEach((b) => {
+          const active = b.dataset.stage === stage;
+          b.style.background = active ? "var(--ink-main)" : "";
+          b.style.color = active ? "var(--paper-bg)" : "";
+        });
+
+        yearsWrap.style.opacity = role === "phd" ? "1" : "0.45";
+        yearsInput.disabled = role !== "phd";
+
+        // Stylized calculation anchored to paper Table 1/2/4/E1/F1
+        let baseVert = 3.05; // non-AE non-PhD baseline
+        if (role === "ae") baseVert += 0.38;
+        else if (role === "phd") {
+          baseVert += 0.30;
+          if (years > 5 && years <= 15) baseVert -= (years - 5) * 0.03;
+          else if (years > 15) baseVert -= (10 * 0.03) + (years - 15) * 0.07;
+        }
+        // Generality lift relative to 1.6 baseline
+        const genLift = (gen - 1.6) * 0.06;
+        const predVert = Math.max(1.5, Math.min(5.5, baseVert + genLift));
+        const diffPct = ((predVert - 3.11) / 3.11) * 100;
+        const valPremium = (predVert - 3.11) * 14; // +14% per vertical (Table F1)
+        const acqDiff = (predVert - 3.11) * 1.0; // +1 pp per vertical
+
+        document.getElementById("sim-out-vert").textContent = predVert.toFixed(2);
+        document.getElementById("sim-out-diff").textContent = `較樣本均值 (3.11) ${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%`;
+        document.getElementById("sim-out-val").textContent = `${valPremium >= 0 ? "+" : ""}${valPremium.toFixed(1)}%`;
+        document.getElementById("sim-out-acq").textContent = `併購機率變化 ${acqDiff >= 0 ? "+" : ""}${acqDiff.toFixed(1)} 個百分點`;
+
+        const barPct = Math.max(8, Math.min(100, ((predVert - 1.5) / 3.5) * 100));
+        document.getElementById("sim-bar").style.width = barPct + "%";
+
+        let diag = "";
+        if (role === "ae") {
+          diag += "<strong>🎓 學術創辦人模式：</strong>憑藉「科學優先」與高建構層次，若能維持高跨領域知識通用度，將在下游展現強勁的跨市場放養優勢。";
+        } else if (role === "phd") {
+          if (years <= 5) diag += `<strong>🧪 非學術 PhD（業界 ${years} 年，門檻內）：</strong>博士班的抽象問題建構烙印仍完整保留（Table E1 顯示 ≤5 年尚未衰減）！`;
+          else if (years <= 15) diag += `<strong>📉 非學術 PhD（業界 ${years} 年，突破 5 年門檻）：</strong>受商業實務與即時 KPI 同化，市場適用廣度開始以每年 −0.03 顯著衰減（p=.07）。`;
+          else diag += `<strong>⚠️ 非學術 PhD（業界 ${years} 年，突破 15 年門檻）：</strong>業界年資深度重塑了問題解決框架，衰退斜率擴大至每年 −0.07（p=.00），幾乎與純業界創辦人無異！`;
+        } else {
+          diag += "<strong>💼 純業界團隊：</strong>擅長從具體痛點出發、以啟發式快速切入單一利基；除非刻意投資跨領域通用技術，否則市場廣度通常低於學術團隊。";
+        }
+
+        if (stage === "late" && predVert >= 3.4) {
+          diag += `<br/><span class="text-[var(--terracotta)] font-bold">⚠️ Series E+ 雙面刃警示（Sec. 9.2, p. 1056）：</span>在早期這是估值加分項，但進入後期募資後，創投可能將過高的市場廣度解讀為「缺乏聚焦」，建議收斂至核心變現垂直市場！`;
+        } else if (stage === "early" && predVert >= 3.4) {
+          diag += `<br/><span class="text-[var(--sage)] font-bold">🌱 早期募資順風（Table F1, p. 1054）：</span>在 AI 萌芽期，寬廣的市場適用性向 VC 傳遞了龐大 TAM 訊號，顯著拉抬估值！`;
+        }
+        document.getElementById("sim-diagnosis").innerHTML = diag;
+      }
+
+      document.querySelectorAll(".sim-role-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.act4Sim.role = b.dataset.role;
+          if (b.dataset.role === "ae") state.act4Sim.gen = 5.0;
+          if (b.dataset.role === "ind") state.act4Sim.gen = 1.5;
+          saveState();
+          updateSim();
+        });
+      });
+      document.querySelectorAll(".sim-stage-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.act4Sim.stage = b.dataset.stage;
+          saveState();
+          updateSim();
+        });
+      });
+      yearsInput.addEventListener("input", (e) => {
+        state.act4Sim.years = Number(e.target.value);
+        saveState();
+        updateSim();
+      });
+      genInput.addEventListener("input", (e) => {
+        state.act4Sim.gen = Number(e.target.value);
+        saveState();
+        updateSim();
+      });
+
+      updateSim();
+    }
+
+    const RPG_SCENARIOS = [
+      {
+        id: "rpg1",
+        title: "情境 1：機器人實驗室的題目定義（改編自 Ambi Robotics & 迷宮比喻, pp. 1041, 1072）",
+        prompt: "你是 UC Berkeley 機器人實驗室的教授與博士後團隊，準備將視覺抓取技術商品化。物流商 Pitney Bowes 願意給你們第一張包裹分揀訂單。你該如何定義公司的底層技術架構？",
+        options: [
+          {
+            key: "a",
+            text: "專為 Pitney Bowes 的特定包裹尺寸寫死規則（解眼前這座迷宮），最快省事交付。",
+            correct: false,
+            why: "這會落入「低建構層次」的單點解方，雖然短期省事，但失去了學術團隊最大的優勢——跨垂直市場的通用知識護城河（p. 1041）。"
+          },
+          {
+            key: "b",
+            text: "打造能從攝影機畫面自主學習抓取「任何物體」的通用作業系統（AmbiOS），再以物流為首發落地市場。",
+            correct: true,
+            why: "完全命中論文核心！先用高建構層次建構「解任何迷宮」的通用技術（AmbiOS），再善用 AI 低轉譯距離直攻下游首發市場，既拿營收又保有跨產業擴張彈性（pp. 1041, 1072）。"
+          },
+          {
+            key: "c",
+            text: "絕不碰下游產品，直接把演算法專利掛牌賣斷，因為教授不適合做下游。",
+            correct: false,
+            why: "這是過時的傳統產業思維！論文 Table 3 證明 86% 學術 AI 新創都在下游，且賣專利與市場廣度毫無正相關（β=−0.02, p=.21, p. 1038）。"
+          }
+        ]
+      },
+      {
+        id: "rpg2",
+        title: "情境 2：休學博士的邊緣運算困境（改編自 Sec. 6.2 真實訪談, p. 1052）",
+        prompt: "你在指導教授的邊緣運算（Edge Computing）新創工作，技術超前業界五年。每次去簡報，企業客戶都搖頭說：「現在網路流量還沒塞到需要這個！」你該如何判讀這個現象？",
+        options: [
+          {
+            key: "a",
+            text: "這正是「科學優先（Science First）」與「市場優先（Markets First）」的典型落差：學術題目追求前瞻通解，常領先於企業願意付費的立即痛點。",
+            correct: true,
+            why: "精準洞見！論文 p. 1052 真實受訪的休學博士正是因為發現客戶只願為「已發生的立即痛點」買單，才體認到學術前瞻研究與市場需求拉力的節奏落差。"
+          },
+          {
+            key: "b",
+            text: "一定是因為教授發的基礎研究論文篇數不夠多，只要再多發 10 篇論文客戶就會買單。",
+            correct: false,
+            why: "Table 4 Models 1–2（p. 1043）已證明，論文數量（β=0.00, p=.93）與基礎研究比例（p=.17）本身並不直接轉化為市場接受度或市場廣度。"
+          }
+        ]
+      },
+      {
+        id: "rpg3",
+        title: "情境 3：Series E 募資前夕的「放養 vs. 聚焦」抉擇（改編自 Sec. 9.2, p. 1056）",
+        prompt: "你的學術 AI 新創靠著高通用度技術，早期成功拿下 6 個垂直市場標籤，估值因此水漲船高。如今準備邁向 Series E 後期募資，投資人卻開始質疑你的產品線太分散。依據論文討論，哪項策略最成熟？",
+        options: [
+          {
+            key: "a",
+            text: "繼續無限擴張到 10 個垂直市場，因為 Table F1 說每多一個市場估值就永遠自動 +14%。",
+            correct: false,
+            why: "危險的線性外推！作者在 Sec. 9.2（p. 1056）特別警告：+14% 估值溢價反映的是早期萌芽階段的 TAM 訊號；後期過度通用會被 VC 視為「缺乏聚焦」，甚至威脅存活率（Park et al., 2024）。"
+          },
+          {
+            key: "b",
+            text: "保留底層通用架構的選項價值，但順應後期成長階段收斂聚焦至 1–2 個獲利最強的垂直市場。",
+            correct: true,
+            why: "完美掌握論文的「雙面刃」洞見（p. 1056）：早期借重學術通用知識打開寬廣選擇權與高估值，後期（Series E+）則須策略性聚焦以兌現規模化獲利。"
+          }
+        ]
+      }
+    ];
+
+    function initAct4Rpg() {
+      const container = document.getElementById("rpg-container");
+
+      function renderRpg() {
+        container.innerHTML = "";
+        RPG_SCENARIOS.forEach((sc) => {
+          const solvedChoice = state.act4RpgSolved[sc.id];
+          const card = document.createElement("div");
+          card.className = "sketch-card-soft p-4 space-y-2.5";
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-sm">${sc.title}</div>
+              ${solvedChoice ? `<span class="text-[11px] font-bold text-[var(--sage)]">✓ 已破關</span>` : ""}
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--ink-muted)]">${sc.prompt}</p>
+            <div class="space-y-2 opt-wrap"></div>
+            <div class="rpg-fb hidden rounded-lg p-3 text-xs border"></div>
+          `;
+          const optWrap = card.querySelector(".opt-wrap");
+          const fb = card.querySelector(".rpg-fb");
+
+          sc.options.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sketch-btn w-full text-left p-3 text-xs sm:text-sm";
+            if (solvedChoice === opt.key) {
+              btn.style.background = "var(--sage-soft)";
+              btn.style.borderColor = "var(--sage)";
+            }
+            btn.innerHTML = `<strong>${opt.key.toUpperCase()}.</strong> ${opt.text}`;
+            btn.addEventListener("click", () => {
+              if (opt.correct) {
+                state.act4RpgSolved[sc.id] = opt.key;
+                saveState();
+                renderRpg();
+              } else {
+                btn.classList.add("shake-clue");
+                setTimeout(() => btn.classList.remove("shake-clue"), 350);
+                fb.className = "rpg-fb rounded-lg p-3 text-xs border bg-[var(--terracotta-soft)] border-[var(--terracotta)]";
+                fb.innerHTML = `<strong>💡 為何不建議選 ${opt.key.toUpperCase()}（零壓力重試）：</strong>${opt.why}`;
+                fb.classList.remove("hidden");
+              }
+            });
+            optWrap.appendChild(btn);
+          });
+
+          if (solvedChoice) {
+            const winOpt = sc.options.find((o) => o.key === solvedChoice);
+            fb.className = "rpg-fb rounded-lg p-3 text-xs border bg-[var(--sage-soft)] border-[var(--sage)]";
+            fb.innerHTML = `<strong>✓ 決策精準！h. 深度因果詳解：</strong>${winOpt.why}`;
+            fb.classList.remove("hidden");
+          }
+
+          container.appendChild(card);
+        });
+
+        const allSolved = Object.keys(state.act4RpgSolved).length >= RPG_SCENARIOS.length;
+        document.getElementById("act4-stamp").classList.toggle("hidden", !allSolved);
+      }
+
+      renderRpg();
+    }
+
+    /* =========================================================================
+       7. ACT 5: INTERACTIVE SVG CONCEPT MAP (10 NODES + A-F 6-FACET EXPANDER)
+    ========================================================================= */
+    const CM_NODES = [
+      {
+        id: "ae", x: 115, y: 155, w: 165, h: 52, color: "sage", label: "🎓 學術創辦人 (AE)", sub: "988 樣本中佔 8.4%",
+        a: "核心自變數：創業當時正於大學任職教授、研究員或博士後的創辦人（排除兼任）。",
+        b: "「我們將擁有至少一位在創業當時於大學擔任教授、研究員或博士後的團隊編碼為 1。」（pp. 1029, 1033–1034）",
+        c: "腳還踩在大學實驗室裡的創辦人，帶著學術體制的科學動機進入市場。",
+        d: "比對 Crunchbase + LinkedIn + PitchBook 並排除 708 家獨資新創，鎖定 83 家學術團隊與 905 家非學術團隊。",
+        e: "在 AI 裡，學術創辦人反常地帶來 +12% 更寬廣的市場適用性。",
+        f: "評估深科技團隊時，應區分『現職學者』與『已離校多年的博士』。"
+      },
+      {
+        id: "basic", x: 330, y: 72, w: 155, h: 50, color: "ochre", label: "🔬 基礎研究 (27%)", sub: "ChatGPT 3.5 分類",
+        a: "知識創造起點：探索底層原理而不預設單一商業應用的科學研究。",
+        b: "「學術新創平均有 19.25 篇基礎論文（27%），遠高於非學術 PhD（17%）與無博士團隊（1%）。」（pp. 1042, 1064）",
+        c: "先問『底層數學原理為什麼成立』，而不是先問『哪個客戶明天要買』。",
+        d: "對 16,400 篇 SCOPUS 論文以微調 ChatGPT 3.5 編碼（78% 一致率），發現它不直接增市場（p=.17），但強力推升通用度（β=+3.24）。",
+        e: "基礎研究是釀造通用知識的原料，但必須跨領域轉譯才有效。",
+        f: "企業前瞻實驗室應把『基礎研究轉化為跨部門通用模組』設為關鍵指標。"
+      },
+      {
+        id: "construal", x: 330, y: 165, w: 168, h: 52, color: "plum", label: "🧠 高建構層次／迷宮思維", sub: "解「任何迷宮」",
+        a: "微觀認知基礎：剝離具體情境、抽象出問題類別的思維模式（Science First）。",
+        b: "「聚焦於『為什麼』讓高建構層次思考者把問題歸類，發展適用於整類問題的解方。」（pp. 1041, 1055）",
+        c: "業界人用經驗法則補眼前的洞；學者想寫出能解『所有迷宮』的通解。",
+        d: "來自 9 位產學訪談（Faculty 1/2/4 vs. 農業創辦人／休學博士）與 Nickerson & Zenger 問題解決視角。",
+        e: "技術可以先於市場需求誕生，再反過來尋找多個應用市場。",
+        f: "軟體與 AI 產品設計應有意識區分『單客客製』與『通用引擎抽象』。"
+      },
+      {
+        id: "ch1", x: 330, y: 315, w: 168, h: 52, color: "terracotta", label: "❌ 通路一：上游賣專利", sub: "0 授權 · β=−0.79",
+        a: "被實證否決的假說：認為學者因缺下游資產而躲在上游賣專利或授權。",
+        b: "「沒有任何樣本新創授權專利給上市公司，且學術新創反而賣出更少專利（β=−0.79, p=.05）。」（p. 1038）",
+        c: "傳統生技業的『賣專利技轉劇本』在 AI 世界完全不成立。",
+        d: "結合 USPTO 1,912 件專利轉讓、KTMine 授權資料庫與 Table 3 Models 1–4 全面否決。",
+        e: "不要把舊產業的價值鏈假設直接套在數位賦能技術上。",
+        f: "大學技轉處應調整對 AI 衍生新創的 KPI，別只盯著專利授權金。"
+      },
+      {
+        id: "generality", x: 555, y: 118, w: 170, h: 54, color: "sage", label: "🌐 知識通用度（核心中介）", sub: "論文 2× · 專利 +73%",
+        a: "全篇關鍵引擎：論文跨 ASJC 學科引用數、專利跨 USPTO 類別引用數。",
+        b: "「納入論文與專利通用度後，學術創辦人與市場廣度的直接關聯消失（β=0.26, p=.21）。」（Table 4 M8, pp. 1043–1047）",
+        c: "你的發明被愈多不同行當引用，代表它是跨界通吃的萬用武器。",
+        d: "Table 4 Models 3–8 驗證完全中介，且 Table 6 排除合著者人脈網與技術複雜度干擾。",
+        e: "『通用』才是護城河，而非學歷光環、論文篇數或系統複雜度。",
+        f: "Deep Tech 創投盡職調查應計算創辦人論文與專利的『跨領域引用多樣性』。"
+      },
+      {
+        id: "downstream", x: 555, y: 232, w: 170, h: 52, color: "slate", label: "🚀 低轉譯距離 → 86% 下游", sub: "AI 數位生態系紅利",
+        a: "生態系條件：AI 算力集中在上游，大幅壓低進入下游市場的互補資產門檻。",
+        b: "「86% 的學術 AI 新創定位於下游……較低的進入障礙創造了較短的技術至市場轉譯距離。」（pp. 1029, 1053）",
+        c: "不用自建工廠或藥廠，寫好軟體與 API 就能直接把實驗室成果賣進終端市場。",
+        d: "ChatGPT 分類 PitchBook 描述（94% 準確）＋71 家官網人工核對（65 家純下游、5 家雙棲、僅 Lightmatter 純上游）。",
+        e: "低轉譯距離讓學術團隊得以打破 Conti et al. (2019) 的互補資產魔咒。",
+        f: "任何雲端化／API 化的新興技術，都會加速研究型團隊直攻終端應用。"
+      },
+      {
+        id: "imprint", x: 115, y: 315, w: 165, h: 52, color: "ochre", label: "⏳ 博士烙印與 5 年衰減", sub: "Table E1 Spline 檢定",
+        a: "補充發現：非學術 PhD 初期也保有廣度（+0.30），但業界年資超過 5 年後開始稀釋。",
+        b: "「在業界待超過 5 年後，每多一年與市場廣度呈負相關（−0.03）；超過 15 年時更達 −0.07（p=.00）。」（pp. 1054, 1067）",
+        c: "博士班送你的抽象濾鏡，出社會前 5 年都還在；待久了會慢慢被商業慣性洗掉。",
+        d: "對 299 家非學術 PhD 團隊進行 3/5/10/15 年 Spline 樣條迴歸（Table E1）。",
+        e: "博士訓練本身就是一種強大但具時效性的認知框架烙印。",
+        f: "企業組建前瞻創新團隊時，招募畢業 5 年內的博士能最大化保留通解視角。"
+      },
+      {
+        id: "scope", x: 790, y: 175, w: 172, h: 54, color: "sage", label: "📈 市場適用廣度 (+12%)", sub: "PitchBook Verticals",
+        a: "核心依變數：新創技術潛在可切入的跨產業垂直市場數量（均值 3.11）。",
+        b: "「擁有學術創辦人的團隊平均多出 0.38 個垂直市場，比均值高出 12%（β=.38, p=.02）。」（p. 1036）",
+        c: "一魚多吃的能力：同一套底層 AI 技術能切進醫療、物流、國防等多個垂直領域。",
+        d: "Table 2 主迴歸控制團隊規模、年齡、媒體曝光（X 追蹤數）與區位，並以 Table G1 驗證含獨資仍穩健。",
+        e: "學術 AI 新創在早期展現出顯著的『放養型』跨市場潛力。",
+        f: "可用跨場景標籤數作為新創平台化潛力的早期量化指標。"
+      },
+      {
+        id: "val", x: 790, y: 315, w: 172, h: 54, color: "terracotta", label: "💰 +14% 估值與雙面刃", sub: "Series E+ 須聚焦",
+        a: "商業後果與邊界：每多 1 個垂直市場帶來 +14% 估值，但後期可能面臨聚焦壓力。",
+        b: "「每多一個垂直市場與估值提高 14% 相關……但準備 Series E 後期募資時，VC 往往鼓勵創辦人轉型聚焦。」（pp. 1054, 1056）",
+        c: "早期跨市場是『大餅加分題』，後期不收斂就會變成『失焦扣分題』。",
+        d: "Table F1（661 家估值、988 家併購退出）＋創辦人後期募資訪談＋Park et al. (2024) 存活率討論。",
+        e: "最佳節奏：早期放養拿選項與高估值，後期聚焦拚獲利與存活。",
+        f: "新創應隨募資輪次動態切換敘事：Seed/A 講通用平台，C/E 輪講單一垂直深耕。"
+      },
+      {
+        id: "confound", x: 555, y: 350, w: 170, h: 48, color: "plum", label: "🛡️ 排除人脈與複雜度", sub: "Table 6 穩健檢定",
+        a: "替代假說排除：檢驗是否因學者人脈廣或技術更複雜才跨多市場。",
+        b: "「共同作者數（p=.65）與專利複雜度（p=.55）皆與市場適用廣度無顯著關聯。」（Table 6, p. 1049）",
+        c: "不是靠認識的人多，也不是因為技術搞得超複雜，純粹是底層原理夠通用。",
+        d: "以 SCOPUS 合著者數與 Ganco (2013) 專利子類互依度進行四組 OLS 檢定。",
+        e: "通用（Generality）與複雜（Complexity）是兩碼事。",
+        f: "架構設計應追求高抽象通用性，而非無謂的高耦合複雜度。"
+      }
+    ];
+
+    const CM_EDGES = [
+      { from: "ae", to: "basic", label: "27% 基礎", type: "sage" },
+      { from: "ae", to: "construal", label: "科學優先", type: "ink" },
+      { from: "ae", to: "ch1", label: "否決 ✕", type: "terra", dashed: true },
+      { from: "basic", to: "generality", label: "β=+3.24", type: "sage" },
+      { from: "construal", to: "generality", label: "通解", type: "sage" },
+      { from: "generality", to: "scope", label: "完全中介", type: "sage" },
+      { from: "downstream", to: "scope", label: "潤滑劑", type: "ink" },
+      { from: "ae", to: "downstream", label: "86% 下游", type: "ink" },
+      { from: "imprint", to: "construal", label: ">5年衰減", type: "terra", dashed: true },
+      { from: "scope", to: "val", label: "+14% 估值", type: "sage" },
+      { from: "confound", to: "scope", label: "無關 ✕", type: "terra", dashed: true }
+    ];
+
+    function initConceptMap() {
+      const edgesLayer = document.getElementById("cm-edges-layer");
+      const nodesLayer = document.getElementById("cm-nodes-layer");
+      const detailBox = document.getElementById("cm-detail-box");
+
+      const colorMap = {
+        sage: { fill: "var(--sage-soft)", stroke: "var(--sage)" },
+        ochre: { fill: "var(--ochre-soft)", stroke: "var(--ochre)" },
+        terracotta: { fill: "var(--terracotta-soft)", stroke: "var(--terracotta)" },
+        slate: { fill: "var(--slate-soft)", stroke: "var(--slate)" },
+        plum: { fill: "var(--plum-soft)", stroke: "var(--plum)" }
+      };
+
+      function renderMap() {
+        const activeId = state.act5ActiveNode;
+        edgesLayer.innerHTML = "";
+        nodesLayer.innerHTML = "";
+
+        CM_EDGES.forEach((e) => {
+          const n1 = CM_NODES.find((n) => n.id === e.from);
+          const n2 = CM_NODES.find((n) => n.id === e.to);
+          const connected = e.from === activeId || e.to === activeId;
+          const strokeColor = e.type === "sage" ? "var(--sage)" : e.type === "terra" ? "var(--terracotta)" : "var(--line-ink)";
+          const marker = e.type === "sage" ? "url(#arr-sage)" : e.type === "terra" ? "url(#arr-terra)" : "url(#arr-ink)";
+
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("class", "cm-edge");
+          g.setAttribute("opacity", connected ? "1" : "0.28");
+
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", n1.x);
+          line.setAttribute("y1", n1.y);
+          line.setAttribute("x2", n2.x);
+          line.setAttribute("y2", n2.y);
+          line.setAttribute("stroke", strokeColor);
+          line.setAttribute("stroke-width", connected ? "2.6" : "1.6");
+          if (e.dashed) line.setAttribute("stroke-dasharray", "5 4");
+          line.setAttribute("marker-end", marker);
+          g.appendChild(line);
+
+          const mx = (n1.x + n2.x) / 2;
+          const my = (n1.y + n2.y) / 2 - 5;
+          const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          txt.setAttribute("x", mx);
+          txt.setAttribute("y", my);
+          txt.setAttribute("text-anchor", "middle");
+          txt.setAttribute("font-size", "10.5");
+          txt.setAttribute("font-weight", "700");
+          txt.setAttribute("fill", strokeColor);
+          txt.textContent = e.label;
+          g.appendChild(txt);
+
+          edgesLayer.appendChild(g);
+        });
+
+        CM_NODES.forEach((n) => {
+          const isActive = n.id === activeId;
+          const pal = colorMap[n.color];
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("class", "cm-node" + (isActive ? " active" : ""));
+
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x", n.x - n.w / 2);
+          rect.setAttribute("y", n.y - n.h / 2);
+          rect.setAttribute("width", n.w);
+          rect.setAttribute("height", n.h);
+          rect.setAttribute("rx", "11");
+          rect.setAttribute("fill", pal.fill);
+          rect.setAttribute("stroke", isActive ? "var(--ink-main)" : pal.stroke);
+          rect.setAttribute("stroke-width", isActive ? "2.8" : "1.8");
+          g.appendChild(rect);
+
+          const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t1.setAttribute("x", n.x);
+          t1.setAttribute("y", n.y - 4);
+          t1.setAttribute("text-anchor", "middle");
+          t1.setAttribute("font-size", "12");
+          t1.setAttribute("font-weight", "700");
+          t1.setAttribute("fill", "var(--ink-main)");
+          t1.textContent = n.label;
+          g.appendChild(t1);
+
+          const t2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t2.setAttribute("x", n.x);
+          t2.setAttribute("y", n.y + 13);
+          t2.setAttribute("text-anchor", "middle");
+          t2.setAttribute("font-size", "10");
+          t2.setAttribute("fill", "var(--ink-muted)");
+          t2.textContent = n.sub;
+          g.appendChild(t2);
+
+          g.addEventListener("click", () => {
+            state.act5ActiveNode = n.id;
+            saveState();
+            renderMap();
+          });
+          nodesLayer.appendChild(g);
+        });
+
+        const node = CM_NODES.find((x) => x.id === activeId) || CM_NODES[0];
+        detailBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-pencil)] pb-2">
+            <span class="font-hand text-lg font-bold">${node.label}</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--paper-card)] border border-[var(--line-pencil)]">${node.sub}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm pt-1">
+            <div><strong>a. 概念定位：</strong>${node.a}</div>
+            <div><strong>b. 原話解釋（原文中譯）：</strong>${node.b}</div>
+            <div><strong>c. 白話說明：</strong>${node.c}</div>
+            <div><strong>d. 背後推導與動機：</strong>${node.d}</div>
+            <div><strong>e. 傳達的核心訊息：</strong>${node.e}</div>
+            <div><strong>f. 跨場景應用發想：</strong>${node.f}</div>
+          </div>`;
+      }
+
+      renderMap();
+    }
+
+    /* =========================================================================
+       8. MARKDOWN CHEAT SHEET GENERATOR
+    ========================================================================= */
+    function generateMarkdown() {
+      const checked = Array.from(document.querySelectorAll(".md-opt:checked")).map((c) => c.value);
+      const parts = [
+        "# 放養型 AI 新創？Chattopadhyay, Honoré, & Won (2025) SMJ 速查筆記",
+        "> 論文：*Free range startups? Market scope, academic founders, and the role of general knowledge in AI* (Strategic Management Journal, 2025, 46: 1027–1079)",
+        ""
+      ];
+
+      if (checked.includes("core")) {
+        parts.push(
+          "## 1. 核心研究問題與 988 家樣本發現",
+          "- **樣本**：988 家美國多創辦人 AI 新創（Crunchbase + LinkedIn + PitchBook，2003–2021；排除 708 家獨資新創，併回 1,696 家仍穩健）。其中 **83 家（8.4%）** 含至少 1 位學術創辦人（AE）。",
+          "- **核心反常識結果（Table 2）**：含 AE 的 AI 新創平均多出 **0.38 個 PitchBook 垂直市場（+12%, p = .02；全樣本均值 3.11）**，且前十大市場與非學術團隊重疊 7 個（Table C1）。",
+          "- **AI 生態系背景**：算力與大數據等昂貴資產集中在科技巨頭上游，大幅降低下游互補資產要求與「轉譯距離（Translation Distance）」。",
+          ""
+        );
+      }
+
+      if (checked.includes("channels")) {
+        parts.push(
+          "## 2. 雙通路實證對決（Table 3, 4, 6）",
+          "- **❌ 通路一（商業化／技術市場假說）遭否決**：",
+          "  - 1,912 件 USPTO 專利中，AE 賣得更少（β = −0.79, p = .05）；KTMine 公開授權數為 **0**。",
+          "  - 微調 ChatGPT 分類（94% 準確）＋71 家官網人工核對：**86% 學術 AI 新創直接定位下游**（僅 Lightmatter 為純上游），且上游位置無助市場廣度（β = −0.18, p = .34）。",
+          "- **✅ 通路二（知識創造：基礎研究 → 通用知識）獲完全證實**：",
+          "  - 16,400 篇 SCOPUS 論文以 ChatGPT 3.5 分類（78% 一致率）：AE 基礎研究佔比 27%（19.25 篇），遠高於非 AE PhD（17%）與無博士（1%）。",
+          "  - 基礎研究比例不直接增市場（p = .17），但強力推升**論文通用度（β = +3.24, p = .00）**。",
+          "  - AE 論文跨領域引用高 **2 倍（5.14 vs. 1.60）**、專利跨類別引用高 **73%（β = 0.55, p = .00）**；納入兩者後 AE 直接效應消失（β = 0.26, p = .21）。",
+          "- **🛡️ 排除替代假說（Table 6）**：共同作者人脈網（p = .65）與專利複雜度（p = .55）皆無顯著影響。",
+          ""
+        );
+      }
+
+      if (checked.includes("cognition")) {
+        parts.push(
+          "## 3. 迷宮思維、博士 5 年衰減與估值雙面刃",
+          "- **高建構層次（High Construal）**：學者走「科學優先（Science First）」，追求解『任何迷宮』的通解；業界人走「市場優先（Markets First）」，用啟發式（Heuristics）解『眼前迷宮』。",
+          "- **博士烙印衰減（Table E1, n=299）**：非學術 PhD 初期也具市場廣度優勢（+0.30, p = .00），但**業界年資超過 5 年後顯著衰減**（>5 年 −0.03；>15 年 −0.07, p = .00）。",
+          "- **商業成果與雙面刃（Table F1 & Sec. 9.2）**：每多 1 個垂直市場帶來 **+14% 估值**（AE 效應 ≈ +5.3%）與 +1% 被收購機率；但到了 **Series E+ 後期募資**，VC 往往催促收斂聚焦以免過度分散。",
+          ""
+        );
+      }
+
+      if (checked.includes("cases")) {
+        parts.push(
+          "## 4. 論文真實 AI 新創案例庫（Appendix Sec. 4）",
+          "- **學術派（下游／雙棲）**：Ambi Robotics（UC Berkeley 教授，AmbiOS 通用抓取系統）、Virtualitics（Caltech 教授，3D VR 資料探勘）、Deepgram / Voxel51 / 6D.ai（上下游雙棲）、Digital Diagnostics（眼科 AI 跨皮膚科）、NuMat（MOF 平台跨半導體／能源／國防）。",
+          "- **學術派（唯一純上游）**：Lightmatter（MIT 博士後，光子運算晶片，募資 $420M）。",
+          "- **非學術派（痛點驅動）**：Closedloop.ai（女兒誤診痛點 → 醫療風險預測）、Verdigris（泳池幫浦電費痛點 → 商辦節能）、Rezolve.ai（整合 ChatGPT 與 Teams 做 IT/HR 客服）。",
+          ""
+        );
+      }
+
+      if (checked.includes("annotations")) {
+        parts.push("## 5. 我的個人反白重點與附註");
+        if (state.annotations.length === 0) {
+          parts.push("_（目前尚未建立任何反白附註，可在內文反白文字新增）_");
+        } else {
+          state.annotations.forEach((a, idx) => {
+            parts.push(`${idx + 1}. **[第 ${a.act} 幕]** 「${a.quote}」${a.note ? " — 筆記：" + a.note : ""}`);
+          });
+        }
+        parts.push("");
+      }
+
+      document.getElementById("md-preview").value = parts.join("\n");
+    }
+
+    /* =========================================================================
+       9. HIGHLIGHT & ANNOTATION SYSTEM
+    ========================================================================= */
+    let pendingRange = null;
+    let pendingColor = "ochre";
+    let editingAnnotId = null;
+
+    function applyAnnotationToDOM(annot) {
+      const container = document.querySelector(`.annotatable[data-annot-id="${annot.containerId}"]`);
+      if (!container) return false;
+      if (container.querySelector(`mark.user-hl[data-hl-id="${annot.id}"]`)) return true;
+
+      // Locate exact text occurrence inside text nodes
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      let node;
+      let acc = 0;
+      const targetStart = annot.startOffset;
+      const targetEnd = targetStart + annot.quote.length;
+
+      let startNode = null, startOff = 0, endNode = null, endOff = 0;
+      while ((node = walker.nextNode())) {
+        const len = node.nodeValue.length;
+        if (!startNode && acc + len > targetStart) {
+          startNode = node;
+          startOff = targetStart - acc;
+        }
+        if (startNode && acc + len >= targetEnd) {
+          endNode = node;
+          endOff = targetEnd - acc;
+          break;
+        }
+        acc += len;
+      }
+
+      if (!startNode || !endNode) return false;
+      try {
+        const range = document.createRange();
+        range.setStart(startNode, Math.max(0, startOff));
+        range.setEnd(endNode, Math.min(endNode.nodeValue.length, endOff));
+        if (range.toString() !== annot.quote) return false;
+
+        const mark = document.createElement("mark");
+        mark.className = "user-hl" + (annot.note ? " has-note" : "");
+        mark.dataset.hlId = annot.id;
+        mark.dataset.color = annot.color;
+        if (annot.note) mark.title = "筆記：" + annot.note;
+        const frag = range.extractContents();
+        mark.appendChild(frag);
+        range.insertNode(mark);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function unwrapHighlight(hlId) {
+      document.querySelectorAll(`mark.user-hl[data-hl-id="${hlId}"]`).forEach((mark) => {
+        const parent = mark.parentNode;
+        while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+        parent.removeChild(mark);
+        parent.normalize();
+      });
+    }
+
+    function restoreAllAnnotations() {
+      state.annotations.forEach((a) => applyAnnotationToDOM(a));
+      renderAnnotDrawer();
+    }
+
+    function renderAnnotDrawer() {
+      const list = document.getElementById("annot-list");
+      list.innerHTML = "";
+      if (state.annotations.length === 0) {
+        list.innerHTML = `<div class="sketch-card-soft p-4 text-xs text-[var(--ink-muted)] text-center">尚無反白附註。請在任一幕的導讀或六維拆解卡中拖曳選取文字！</div>`;
+        return;
+      }
+      state.annotations.forEach((a) => {
+        const item = document.createElement("div");
+        item.className = "sketch-card-soft p-3 text-xs space-y-1.5";
+        item.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 font-bold">
+              <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--${a.color})"></span>
+              第 ${a.act} 幕
+            </span>
+            <div class="flex gap-1.5">
+              <button type="button" class="sketch-btn px-2 py-0.5 text-[11px] jump-hl-btn">📍 定位</button>
+              <button type="button" class="sketch-btn px-2 py-0.5 text-[11px] text-[var(--terracotta)] del-hl-btn">刪除</button>
+            </div>
+          </div>
+          <p class="italic text-[var(--ink-main)] border-l-2 border-[var(--${a.color})] pl-2">「${a.quote}」</p>
+          ${a.note ? `<p class="text-[var(--ink-muted)]">✎ ${a.note}</p>` : ""}
+        `;
+        item.querySelector(".jump-hl-btn").addEventListener("click", () => {
+          document.getElementById("annot-drawer").classList.add("hidden");
+          switchAct(a.act, true);
+          setTimeout(() => {
+            const mark = document.querySelector(`mark.user-hl[data-hl-id="${a.id}"]`);
+            if (mark) {
+              const det = mark.closest("details");
+              if (det) det.open = true;
+              mark.scrollIntoView({ behavior: "smooth", block: "center" });
+              mark.classList.remove("pulse-locate");
+              void mark.offsetWidth;
+              mark.classList.add("pulse-locate");
+            }
+          }, 80);
+        });
+        item.querySelector(".del-hl-btn").addEventListener("click", () => {
+          unwrapHighlight(a.id);
+          state.annotations = state.annotations.filter((x) => x.id !== a.id);
+          saveState();
+          renderAnnotDrawer();
+          if (state.currentAct === 5) generateMarkdown();
+        });
+        list.appendChild(item);
+      });
+    }
+
+    function initAnnotationSystem() {
+      const tb = document.getElementById("hl-toolbar");
+      const noteInput = document.getElementById("hl-note-input");
+      const editorPop = document.getElementById("hl-editor-popover");
+
+      function getTextOffsetInContainer(container, node, offset) {
+        const range = document.createRange();
+        range.selectNodeContents(container);
+        range.setEnd(node, offset);
+        return range.toString().length;
+      }
+
+      document.addEventListener("mouseup", () => {
+        setTimeout(() => {
+          const sel = window.getSelection();
+          if (!sel || sel.isCollapsed) return;
+          const text = sel.toString().trim();
+          if (text.length < 2) return;
+          const range = sel.getRangeAt(0);
+          const container = range.commonAncestorContainer.nodeType === 1
+            ? range.commonAncestorContainer.closest(".annotatable")
+            : range.commonAncestorContainer.parentElement.closest(".annotatable");
+          if (!container) return;
+
+          pendingRange = {
+            containerId: container.dataset.annotId,
+            act: Number(container.closest(".act-panel").id.replace("act-", "")),
+            quote: sel.toString(),
+            startOffset: getTextOffsetInContainer(container, range.startContainer, range.startOffset)
+          };
+
+          const rect = range.getBoundingClientRect();
+          tb.style.left = Math.max(12, Math.min(window.innerWidth - 270, rect.left)) + "px";
+          tb.style.top = Math.max(60, Math.min(window.innerHeight - 170, rect.bottom + 8)) + "px";
+          noteInput.value = "";
+          tb.classList.remove("hidden");
+        }, 10);
+      });
+
+      document.querySelectorAll(".hl-color-pick").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pendingColor = btn.dataset.color;
+          document.querySelectorAll(".hl-color-pick").forEach((b) => {
+            b.style.borderWidth = b === btn ? "2.5px" : "1px";
+            b.style.borderColor = b === btn ? "var(--line-ink)" : "var(--line-pencil)";
+          });
+        });
+      });
+
+      document.getElementById("hl-close-tb").addEventListener("click", () => {
+        tb.classList.add("hidden");
+        pendingRange = null;
+      });
+
+      document.getElementById("hl-save-btn").addEventListener("click", () => {
+        if (!pendingRange) return;
+        const annot = {
+          id: "hl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          containerId: pendingRange.containerId,
+          act: pendingRange.act,
+          quote: pendingRange.quote,
+          startOffset: pendingRange.startOffset,
+          color: pendingColor,
+          note: noteInput.value.trim()
+        };
+        if (applyAnnotationToDOM(annot)) {
+          state.annotations.push(annot);
+          saveState();
+          renderAnnotDrawer();
+          if (state.currentAct === 5) generateMarkdown();
+        }
+        window.getSelection().removeAllRanges();
+        tb.classList.add("hidden");
+        pendingRange = null;
+      });
+
+      // Click existing <mark> to edit/delete
+      document.addEventListener("click", (e) => {
+        const mark = e.target.closest("mark.user-hl");
+        if (!mark) return;
+        e.stopPropagation();
+        const hlId = mark.dataset.hlId;
+        const annot = state.annotations.find((a) => a.id === hlId);
+        if (!annot) return;
+        editingAnnotId = hlId;
+        document.getElementById("hl-edit-quote").textContent = "「" + annot.quote + "」";
+        document.getElementById("hl-edit-note").value = annot.note || "";
+        const rect = mark.getBoundingClientRect();
+        editorPop.style.left = Math.max(12, Math.min(window.innerWidth - 270, rect.left)) + "px";
+        editorPop.style.top = Math.max(60, Math.min(window.innerHeight - 190, rect.bottom + 8)) + "px";
+        editorPop.classList.remove("hidden");
+      });
+
+      document.getElementById("hl-edit-close").addEventListener("click", () => editorPop.classList.add("hidden"));
+      document.getElementById("hl-edit-save").addEventListener("click", () => {
+        const annot = state.annotations.find((a) => a.id === editingAnnotId);
+        if (annot) {
+          annot.note = document.getElementById("hl-edit-note").value.trim();
+          const mark = document.querySelector(`mark.user-hl[data-hl-id="${annot.id}"]`);
+          if (mark) {
+            mark.classList.toggle("has-note", Boolean(annot.note));
+            mark.title = annot.note ? "筆記：" + annot.note : "";
+          }
+          saveState();
+          renderAnnotDrawer();
+          if (state.currentAct === 5) generateMarkdown();
+        }
+        editorPop.classList.add("hidden");
+      });
+      document.getElementById("hl-edit-delete").addEventListener("click", () => {
+        if (editingAnnotId) {
+          unwrapHighlight(editingAnnotId);
+          state.annotations = state.annotations.filter((a) => a.id !== editingAnnotId);
+          saveState();
+          renderAnnotDrawer();
+          if (state.currentAct === 5) generateMarkdown();
+        }
+        editorPop.classList.add("hidden");
+      });
+    }
+
+    /* =========================================================================
+       10. HEADER CONTROLS & BOOTSTRAP
+    ========================================================================= */
+    function initHeaderControls() {
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveState();
+      });
+
+      document.querySelectorAll(".act-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchAct(Number(btn.dataset.act)));
+      });
+      document.querySelectorAll(".next-act-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchAct(Number(btn.dataset.next)));
+      });
+
+      // Annot Drawer
+      const drawer = document.getElementById("annot-drawer");
+      document.getElementById("btn-annot-drawer").addEventListener("click", () => {
+        renderAnnotDrawer();
+        drawer.classList.remove("hidden");
+      });
+      document.getElementById("btn-close-drawer").addEventListener("click", () => drawer.classList.add("hidden"));
+      drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.classList.add("hidden"); });
+
+      // Progress Popover
+      const pop = document.getElementById("progress-popover");
+      const toast = document.getElementById("progress-toast");
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 2500);
+      }
+
+      document.getElementById("btn-progress-pop").addEventListener("click", (e) => {
+        e.stopPropagation();
+        pop.classList.toggle("hidden");
+        updateProgressUI();
+      });
+      document.addEventListener("click", (e) => {
+        if (!pop.contains(e.target) && e.target.id !== "btn-progress-pop") pop.classList.add("hidden");
+      });
+
+      document.getElementById("btn-copy-hash").addEventListener("click", () => {
+        const hash = "#s=" + encodeStateHash(state);
+        history.replaceState(null, "", hash);
+        const url = location.href;
+        if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+        showToast("✓ 已更新網址並複製含進度的連結！");
+      });
+
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "chattopadhyay_2025_progress.json";
+        a.click();
+        showToast("✓ 已下載進度 JSON 檔！");
+      });
+
+      document.getElementById("input-import-json").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = mergeState(parsed);
+            saveState();
+            location.reload();
+          } catch (err) {
+            alert("JSON 檔案格式錯誤，無法載入。");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btn-reset-all").addEventListener("click", () => {
+        if (!confirm("確定要重置全部互動進度與個人反白附註嗎？此動作無法復原。")) return;
+        state = createDefaultState();
+        history.replaceState(null, "", location.pathname + location.search);
+        saveState();
+        location.reload();
+      });
+
+      // Markdown Export Controls
+      document.querySelectorAll(".md-opt").forEach((cb) => cb.addEventListener("change", generateMarkdown));
+      document.getElementById("btn-copy-md").addEventListener("click", () => {
+        const txt = document.getElementById("md-preview").value;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        const t = document.getElementById("md-toast");
+        t.classList.remove("hidden");
+        setTimeout(() => t.classList.add("hidden"), 2200);
+      });
+      document.getElementById("btn-dl-md").addEventListener("click", () => {
+        const txt = document.getElementById("md-preview").value;
+        const blob = new Blob([txt], { type: "text/markdown;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "chattopadhyay_2025_notes.md";
+        a.click();
+      });
+      document.getElementById("btn-print-pdf").addEventListener("click", () => window.print());
+    }
+
+    // Boot
+    loadState();
+    applyTheme();
+    initHeaderControls();
+    initAct1();
+    initAct2();
+    initAct3();
+    initAct4Sim();
+    initAct4Rpg();
+    initConceptMap();
+    initAnnotationSystem();
+    restoreAllAnnotations();
+    switchAct(state.currentAct, true);
+    generateMarkdown();
+  </script>
+<!-- Auto-injected Portal Home Link -->
+<style data-portal-home-style="true">
+  .portal-home-fab {
+    position: fixed; left: 18px; bottom: 18px; z-index: 9998;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; background: #fcfbf7; color: #35322d;
+    border: 2px solid #4a453e; border-radius: 999px;
+    font-family: "LXGW WenKai TC", "Noto Sans TC", sans-serif;
+    font-size: 13.5px; font-weight: 700; text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(53,50,45,0.22); transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .portal-home-fab:hover { background: #35322d; color: #fcfbf7; transform: translate(-1px, -1px); }
+  @media print { .portal-home-fab { display: none !important; } }
+</style>
+<a class="portal-home-fab" data-portal-home-injected="true" href="../../" title="返回總目錄">🏠 返回總目錄</a>
+</body>
+</html>
