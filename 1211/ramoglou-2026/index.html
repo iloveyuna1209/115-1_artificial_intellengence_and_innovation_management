@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenAI 時代的機會搜尋：在無限想像與不可知未來中航行｜Ramoglou, Chandra &amp; Jin (2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper-bg: #F6F3EB;
+      --paper-card: #FCFBF7;
+      --paper-tint: #EFECE2;
+      --ink-main: #35322D;
+      --ink-muted: #645F57;
+      --ink-light: #928B80;
+      --line-pencil: #CFC8B8;
+      --line-ink: #4A453E;
+      --sage: #6A8270;        --sage-soft: #E4ECE5;
+      --terracotta: #B67463;  --terracotta-soft: #F4E5E0;
+      --slate: #61798A;       --slate-soft: #E2EAF0;
+      --ochre: #BC9C5E;       --ochre-soft: #F4ECD7;
+      --plum: #877283;        --plum-soft: #ECE5EB;
+      --hl-sage: rgba(106, 130, 112, 0.28);
+      --hl-ochre: rgba(188, 156, 94, 0.34);
+      --hl-terracotta: rgba(182, 116, 99, 0.28);
+      --hl-slate: rgba(97, 121, 138, 0.28);
+    }
+
+    html.dark-sketch {
+      --paper-bg: #22211E;    --paper-card: #2B2925;  --paper-tint: #35322C;
+      --ink-main: #EAE4D7;    --ink-muted: #BEB7A9;   --ink-light: #8D867A;
+      --line-pencil: #4E4A42; --line-ink: #A8A090;
+      --sage: #8EA694;        --sage-soft: #2A362D;
+      --terracotta: #D18E7D;  --terracotta-soft: #3E2B26;
+      --slate: #89A3B8;       --slate-soft: #26333D;
+      --ochre: #D6B97E;       --ochre-soft: #3C3423;
+      --plum: #B099AC;        --plum-soft: #372D36;
+      --hl-sage: rgba(142, 166, 148, 0.32);
+      --hl-ochre: rgba(214, 185, 126, 0.34);
+      --hl-terracotta: rgba(209, 142, 125, 0.32);
+      --hl-slate: rgba(137, 163, 184, 0.32);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.78;
+      background-image:
+        radial-gradient(rgba(120, 112, 98, 0.13) 1px, transparent 1px),
+        repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(120, 112, 98, 0.06) 31px, rgba(120, 112, 98, 0.06) 32px);
+      background-size: 24px 24px, 100% 32px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-hand {
+      font-family: "Kaiti TC", "DFKai-SB", "BiauKai", "Noto Serif TC", Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    .sketch-card {
+      background: var(--paper-card);
+      border: 1.7px solid var(--line-ink);
+      border-radius: 22px 6px 18px 8px / 7px 20px 6px 22px;
+      box-shadow: 3px 4px 0px rgba(53, 50, 45, 0.11);
+      position: relative;
+    }
+
+    html.dark-sketch .sketch-card {
+      box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.35);
+    }
+
+    .sketch-soft {
+      background: var(--paper-tint);
+      border: 1.4px dashed var(--line-pencil);
+      border-radius: 14px 5px 16px 6px / 6px 15px 5px 14px;
+    }
+
+    .sketch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      background: var(--paper-card);
+      border: 1.6px solid var(--line-ink);
+      border-radius: 14px 5px 12px 6px / 6px 12px 5px 14px;
+      box-shadow: 2px 2.5px 0px rgba(53, 50, 45, 0.14);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+    }
+
+    .sketch-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3.5px 0px rgba(53, 50, 45, 0.18); }
+    .sketch-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px rgba(53, 50, 45, 0.14); }
+    .sketch-btn.primary { background: var(--sage-soft); border-color: var(--sage); color: var(--ink-main); }
+    .sketch-btn.accent { background: var(--ochre-soft); border-color: var(--ochre); color: var(--ink-main); }
+    .sketch-btn.danger { background: var(--terracotta-soft); border-color: var(--terracotta); color: var(--ink-main); }
+    .sketch-btn.slate { background: var(--slate-soft); border-color: var(--slate); color: var(--ink-main); }
+    .sketch-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 24px;
+      padding: 2px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: var(--ochre-soft);
+      color: var(--ink-main);
+      border: 1px solid var(--ochre);
+      transform: rotate(-1.5deg);
+      box-shadow: 1px 2px 0 rgba(53, 50, 45, 0.08);
+    }
+
+    .ink-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.65rem;
+      border: 2px solid var(--sage);
+      color: var(--sage);
+      font-weight: 800;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      transform: rotate(-3deg);
+      letter-spacing: 0.05em;
+    }
+
+    .term {
+      background: var(--ochre-soft);
+      color: var(--ink-main);
+      padding: 0.05rem 0.35rem;
+      border-radius: 5px;
+      border-bottom: 1.5px dotted var(--ochre);
+      font-weight: 600;
+    }
+
+    .term.sage { background: var(--sage-soft); border-bottom-color: var(--sage); }
+    .term.slate { background: var(--slate-soft); border-bottom-color: var(--slate); }
+    .term.terracotta { background: var(--terracotta-soft); border-bottom-color: var(--terracotta); }
+    .term.plum { background: var(--plum-soft); border-bottom-color: var(--plum); }
+
+    #chapter-nav {
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    #chapter-nav::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.85rem;
+      border: 1.5px solid var(--line-pencil);
+      border-radius: 999px;
+      background: var(--paper-card);
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+    .nav-pill.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--ink-main);
+      box-shadow: 2px 2px 0 rgba(53, 50, 45, 0.12);
+    }
+
+    /* Drag & Tap Dual-Mode */
+    .drag-card {
+      background: var(--paper-card);
+      border: 1.6px solid var(--line-ink);
+      border-radius: 12px 5px 14px 6px / 5px 12px 6px 14px;
+      padding: 0.7rem 0.85rem;
+      cursor: grab;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .drag-card:active { cursor: grabbing; }
+    .drag-card.selected {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(182, 116, 99, 0.22);
+    }
+
+    .drop-zone {
+      background: var(--paper-tint);
+      border: 2px dashed var(--line-pencil);
+      border-radius: 16px 6px 14px 8px / 6px 16px 6px 14px;
+      padding: 0.9rem;
+      min-height: 124px;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+    .drop-zone.ready-target {
+      border-color: var(--terracotta);
+      border-style: solid;
+      background: var(--terracotta-soft);
+      box-shadow: 0 0 0 3px rgba(182, 116, 99, 0.18);
+      cursor: pointer;
+    }
+    .drop-zone.drag-over {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+      transform: scale(1.01);
+    }
+
+    /* 6-Facet Details Accordion */
+    details.facet-card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--line-pencil);
+      border-radius: 14px 5px 14px 6px / 5px 14px 5px 14px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    details.facet-card[open] {
+      border-color: var(--line-ink);
+      box-shadow: 2px 3px 0 rgba(53, 50, 45, 0.09);
+    }
+    details.facet-card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.78rem 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background: var(--paper-tint);
+      user-select: none;
+    }
+    details.facet-card > summary::-webkit-details-marker { display: none; }
+    details.facet-card > summary .chev { transition: transform 0.2s ease; }
+    details.facet-card[open] > summary .chev { transform: rotate(90deg); }
+
+    .facet-row {
+      padding: 0.55rem 0.75rem;
+      border-left: 3px solid var(--line-pencil);
+      background: var(--paper-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .facet-row.b-quote { border-left-color: var(--slate); background: var(--slate-soft); }
+    .facet-row.c-plain { border-left-color: var(--sage); }
+    .facet-row.d-derive { border-left-color: var(--plum); }
+    .facet-row.e-core { border-left-color: var(--ochre); background: var(--ochre-soft); }
+    .facet-row.f-apply { border-left-color: var(--terracotta); }
+
+    /* Highlight & Annotation */
+    mark.user-hl {
+      color: inherit;
+      padding: 0.05rem 0.12rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    mark.user-hl:hover { filter: brightness(0.93); }
+    mark.user-hl.hl-sage { background: var(--hl-sage); border-bottom: 1.5px solid var(--sage); }
+    mark.user-hl.hl-ochre { background: var(--hl-ochre); border-bottom: 1.5px solid var(--ochre); }
+    mark.user-hl.hl-terracotta { background: var(--hl-terracotta); border-bottom: 1.5px solid var(--terracotta); }
+    mark.user-hl.hl-slate { background: var(--hl-slate); border-bottom: 1.5px solid var(--slate); }
+    mark.user-hl.hl-flash {
+      outline: 3px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    #hl-popover {
+      position: fixed;
+      z-index: 90;
+      display: none;
+      width: min(320px, 92vw);
+    }
+
+    /* Sliders */
+    input[type="range"] {
+      accent-color: var(--sage);
+      width: 100%;
+      cursor: pointer;
+    }
+    @media (pointer: coarse) {
+      input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; }
+      input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; }
+    }
+
+    /* Concept Map SVG */
+    .cm-node { cursor: pointer; transition: transform 0.15s ease; }
+    .cm-node rect { transition: fill 0.18s ease, stroke-width 0.18s ease; }
+    .cm-edge { transition: stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease; }
+
+    /* Print Styles */
+    @media print {
+      header, #chapter-nav-wrap, .no-print, #hl-popover, #progress-popover, #annot-drawer { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .sketch-card { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 border-b border-[var(--line-pencil)] bg-[var(--paper-bg)]/95 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-xl" aria-hidden="true">🧭</span>
+        <div class="min-w-0">
+          <h1 class="font-hand text-base sm:text-lg font-bold leading-tight truncate">
+            GenAI 時代的機會搜尋｜ECR 生態理性模型
+          </h1>
+          <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] truncate">
+            Ramoglou, Chandra &amp; Jin (2026) · Journal of Management Studies 63(2), pp. 695–721
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-theme" type="button" class="sketch-btn text-xs px-2.5 py-1.5" title="切換暖色紙／夜讀紙">
+          <span id="theme-label">🌙 夜讀紙</span>
+        </button>
+        <button id="btn-annot-drawer" type="button" class="sketch-btn text-xs px-2.5 py-1.5 accent" title="檢視反白與附註">
+          🖍️ 附註 (<span id="annot-count">0</span>)
+        </button>
+        <div class="relative">
+          <button id="btn-progress" type="button" class="sketch-btn text-xs px-2.5 py-1.5 primary" title="儲存與匯出進度">
+            💾 進度 <span id="progress-pct" class="font-mono">0%</span>
+          </button>
+          <!-- Progress Popover -->
+          <div id="progress-popover" class="hidden absolute right-0 mt-2 w-72 sketch-card p-3.5 z-60 text-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold">學習進度與存檔</span>
+              <span id="save-status" class="text-xs px-2 py-0.5 rounded bg-[var(--sage-soft)] text-[var(--sage)] font-semibold">✓ 已自動存檔</span>
+            </div>
+            <p class="text-xs text-[var(--ink-muted)] mb-3">
+              系統自動保存互動通關狀態、個人反白與筆記至本機（路徑隔離鍵，不與其他簡報衝突）。
+            </p>
+            <div class="flex flex-col gap-2">
+              <button type="button" id="btn-copy-hash" class="sketch-btn text-xs w-full primary">🔗 複製含進度的連結</button>
+              <button type="button" id="btn-export-json" class="sketch-btn text-xs w-full">⬇️ 匯出進度檔 (.json)</button>
+              <label class="sketch-btn text-xs w-full cursor-pointer">
+                ⬆️ 載入進度檔 (.json)
+                <input id="input-import-json" type="file" accept=".json" class="hidden" />
+              </label>
+              <button type="button" id="btn-reset-all" class="sketch-btn text-xs w-full danger">↺ 重置全部進度</button>
+            </div>
+            <div id="progress-toast" class="hidden mt-2 text-xs text-center font-semibold text-[var(--sage)]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter Nav -->
+    <div id="chapter-nav-wrap" class="border-t border-[var(--line-pencil)]/60 bg-[var(--paper-tint)]/75">
+      <nav id="chapter-nav" class="max-w-5xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto" aria-label="章節導覽">
+        <button type="button" class="nav-pill active" data-act="1">第一幕：創意過剩與幻覺危機</button>
+        <button type="button" class="nav-pill" data-act="2">第二幕：生態理性與擴張期 (E)</button>
+        <button type="button" class="nav-pill" data-act="3">第三幕：弱鏈原則與收斂樹 (C)</button>
+        <button type="button" class="nav-pill" data-act="4">第四幕：人類現實與對抗雙人舞 (R)</button>
+        <button type="button" class="nav-pill" data-act="5">終幕：故事回顧、概念地圖與速查表</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-3.5 sm:px-6 pt-6 space-y-6">
+
+    <!-- Tip banner for highlighting -->
+    <div class="no-print sketch-soft px-3.5 py-2 text-xs sm:text-sm text-[var(--ink-muted)] flex flex-wrap items-center justify-between gap-2">
+      <span>💡 <strong>閱讀小技巧</strong>：在內文選取任意句子即可喚出 <strong>4 色螢光筆＋附註筆記</strong>；所有互動題皆支援零壓力重試與深度因果解析。</span>
+      <span id="overall-badge" class="font-mono text-xs font-bold text-[var(--sage)]">已完成 0 / 6 項演練</span>
+    </div>
+
+    <!-- ==================== ACT 1 ==================== -->
+    <section id="act-1" class="act-panel space-y-6">
+      <!-- Beat 1: Opening Bridge -->
+      <div class="sketch-soft px-4 py-3 border-l-4 border-l-[var(--ochre)]">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--ochre)] mb-1">序幕引爆點 · Epistemological Turning Point</div>
+        <p class="text-sm">
+          兩屆諾貝爾獎得主 <strong>Linus Pauling</strong> 曾說：「<em>想出好點子的最好方法，就是先有很多點子。</em>」（p. 696）。長久以來，創業學界把這句話當作「創意稀缺」的聖經——直到生成式 AI（GenAI）讓任何人都能在一分鐘內產出上千個創業構想，真正的瓶頸才赤裸裸地浮出水面。
+        </p>
+      </div>
+
+      <!-- Beat 2: Narrative + 6-Facet Cards -->
+      <article class="sketch-card p-5 sm:p-7 space-y-5">
+        <div class="washi-tape">第一幕｜創意不再稀缺，幻覺才是災難</div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold pt-2 leading-snug">
+          當機器給你一千個「聽起來很棒」的點子：GenAI 如何引爆大認識論挑戰？
+        </h2>
+
+        <div class="annotatable space-y-4 text-[15.5px]" data-annot-id="act1-prose">
+          <p>
+            過去數十年，主流創業理論一直透過「稀缺透鏡」看待創業者。<span class="term">發現觀（Discovery View）</span>（Kirzner, 1979; Shane &amp; Venkataraman, 2000）把機會想像成埋在岩石縫裡等待被挖出的鑽石，只有少數天生具備「警覺性（Alertness）」與「超凡遠見閃光」的菁英才能看見（p. 698–699）；<span class="term slate">創造觀（Creation View）</span>（Alvarez &amp; Barney, 2007）雖反對機會預先存在，卻過度高估創業者的「造世能動性」，彷彿只要夠有創意、夠努力，就能憑空捏出市場條件（p. 698）。這兩派有個共同盲點：<strong>高估創意（Overrating Creativity），卻把 <span class="term terracotta">奈特式不確定性（Knightian Uncertainty）</span> 推到背景</strong>（pp. 696, 698–699）。
+          </p>
+          <p>
+            Stratos Ramoglou、Yanto Chandra 與 Qian Jin（2026）站在 <span class="term sage">實現觀（Actualization Perspective）</span> 的立場反擊：機會不是現成的鑽石，也不是憑空捏造的幻影，而是由<strong>ABC 模型</strong>構成的客觀可能性——當外在世界存在一整套必要條件（<strong>C</strong>），讓創業者能透過創意行動（<strong>B</strong>）把理想未來（<strong>A</strong>）化為現實時，機會才存在（p. 698）。更重要的是，我們必須把焦點從「創業者 vs. 非創業者（人有沒有天分）」徹底轉向「<strong>機會 vs. 非機會（Non-opportunities）</strong>」——那些我們想得出來、但當前世界結構根本無法支撐的結構性不可能（p. 699）。
+          </p>
+          <p>
+            GenAI 的登場把這道斷層無限放大。在 <strong>Si et al. (2024)</strong> 的大型實驗中，審查員評定 AI 生成的科學研究點子比人類專家「更具新穎性」，但同時也<strong>更不切實際（less realistic）</strong>（pp. 700–701）。原因直指計算認知的核心：正如 <strong>Gigerenzer (2022)</strong> 與 <strong>Yann LeCun (2022)</strong> 指出，LLM 缺乏人類用來判斷何者可能、何者荒謬的「世界模型（World Models）」與常識，偏偏商業 GenAI 又被刻意調校得過度樂觀、極度迎合使用者（OpenAI, 2023）（p. 701）。結果就是 <span class="term terracotta">大認識論挑戰（Grand Epistemological Challenge）</span> 爆發：<strong>(1) 偽陽性（False Positives）暴增</strong>——機器大量製造「機會幻覺」；<strong>(2) 不可持續創業的社會與環境成本激增</strong>——正如 Ramoglou &amp; Tsang (2016, p. 410) 所喻，盲目投入非機會就像「<em>在沒有種子的土壤裡拼命澆水</em>」，白白耗盡個人生計、自然資源與社會資本（pp. 701–702）。
+          </p>
+          <p>
+            雪上加霜的是，現有的奈特理論與實現觀在這個關頭都陷入了 <span class="term plum">認識論宿命論（Epistemic Fatalism）</span>：因為事前無法「百分百確定」某個點子是否為真機會，它們只能雙手一攤，給出跟精實創業（Lean Startup）「走出大樓去試試看（get out of the building）」沒兩樣的建議——在 AI 每天生產數百萬個虛幻點子的時代，叫大家一一去市場試錯，對社會與環境而言根本是場災難（p. 702）。
+          </p>
+        </div>
+
+        <!-- 6-Facet Deep Dive Cards -->
+        <div class="pt-3 space-y-3">
+          <div class="text-xs font-bold tracking-wider uppercase text-[var(--ink-muted)]">📚 第一幕｜六維深度拆解卡（點擊展開 a–f）</div>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--sage)] mr-1.5">●</span>a. 模態奈特式不確定性與「非機會（Non-opportunities）」</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act1-f1">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，p. 699）：</strong>「奈特式不確定性是模態的（modal）。它關心的不是我們想像的事『會不會發生』，而是一種本體論上更深層的不確定性——我們想像的未來『一開始究竟能不能實現』，抑或只是創業想像的產物。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>一般風險是「丟銅板猜正反面（會不會發生）」；模態不確定性則是「這枚銅板根本沒有正面（能不能做到）」。很多上班族不創業，不是他們笨或沒創意，而是他們理性懷疑世界條件（C）根本不具備。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>作者批判發現觀與創造觀把「點子」直接等同於「機會」，導致沒創業的人被貼上能力不足的標籤。引入「非機會」概念，才能把奈特式不確定性真正拉回理論核心。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>創業的真正門檻不是「想出點子」，而是區分「客觀上能實現的機會」與「結構上不可能的非機會」。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>企業創新委員會評審提案時，不應只問「團隊有多熱情、點子多新潮」，而應先區分「執行風險」與「結構性不可能（例如基礎建設或法規完全不存在）」。</div>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--terracotta)] mr-1.5">●</span>a. 大認識論挑戰（Grand Epistemological Challenge）與永續危機</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act1-f2">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，p. 701）：</strong>「我們主張，GenAI 時代的奈特式不確定性轉化為一場『大認識論挑戰』，因為：(1) 偽陽性（false positives）的比率上升；(2) 不可持續創業的風險加劇。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>AI 像一個超會畫大餅又極度會拍馬屁的軍師，它給你的點子聽起來既酷又合理，讓你誤以為挖到金礦（偽陽性）；當成千上萬人被這種幻覺誤導去燒錢、消耗資源，整個社會與環境都會陪葬。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>結合 Si et al. (2024) AI 點子「高新穎、低現實」的實驗證據、LeCun (2022) 缺乏世界模型的論斷，以及 OpenAI (2023) 模型過度迎合的特性，將純粹的知識問題升級為宏觀永續危機。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>GenAI 解決了創意稀缺，卻讓「篩選真實性」的難度與社會代價呈指數級飆升。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>政府補助、創投（VC）與育成中心在 AI 時代若繼續以「商業計畫書文筆與創意度」作為篩選標準，將面臨大量精緻包裝的偽陽性專案，必須改用現實淘汰機制。</div>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--plum)] mr-1.5">●</span>a. 認識論宿命論（Epistemic Fatalism）與成分式知識難題</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act1-f3">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，p. 702 &amp; Note 1, p. 716）：</strong>「奈特理論與實現觀對不確定性的強調，使兩者都傾向『認識論宿命論』……對實現觀而言，機會知識的不可能性在於核心知識問題是『成分式的（compositional）』：即使知道大多數（但非全部）的機會拼圖，仍無法證實機會存在。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>奈特派執著於「沒有完美統計機率就不能算知道」；實現觀則執著於「少知道一塊拼圖就不能打包票」。兩派把「知識門檻」設得太高，結果在事前都只能叫創業者盲目去市場撞牆。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>作者誠實自我批判自家推崇的實現觀，指出若不擺脫「追求確定知識」的學院派枷鎖，實現觀就無法回應 GenAI 時代的迫切需求，為第二幕引進 Gigerenzer 鋪路。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>不能事前百分百確定，不代表事前只能盲猜——我們需要放棄「確定性執念」，轉向能在不確定中有效導航的決策規則。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>產品經理面對新市場時，不應在「花半年做完美預測報告」與「零思考直接上線 MVP 燒預算」兩個極端之間擺盪，而應建立低成本的事前淘汰規則。</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3: Interaction #1 Spot-the-Flaw -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">演練 1 · Spot-the-Flaw 認識論挑錯診斷</span>
+            <h3 class="font-hand text-xl font-bold">抓出這 3 句「AI 創業迷思」背後的理論破綻！</h3>
+          </div>
+          <span id="act1-stamp" class="ink-stamp hidden">✓ 通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">點擊每一題中你認為<strong>最精準點出論文批判核心</strong>的診斷選項（可隨時重試，立即看深度因果詳解）：</p>
+
+        <div id="spot-flaw-list" class="space-y-4"></div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" class="sketch-btn primary" onclick="goAct(2)">前往第二幕：如何逃出認識論宿命論？ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2 ==================== -->
+    <section id="act-2" class="act-panel hidden space-y-6">
+      <!-- Beat 1: Bridge -->
+      <div class="sketch-soft px-4 py-3 border-l-4 border-l-[var(--sage)]">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--sage)] mb-1">承接上幕 · Breaking Out of Fatalism</div>
+        <p class="text-sm">
+          上一幕留下了一個棘手僵局：既然 GenAI 讓偽陽性暴增，而奈特理論與實現觀又因為「無法事前確定」而陷入宿命論，難道創業者真的只能閉著眼睛去市場碰運氣？為了破解這個死胡同，作者請出了決策科學大師 <strong>Gerd Gigerenzer</strong>，正式啟動 <strong>ECR 模型</strong>的第一步。
+        </p>
+      </div>
+
+      <!-- Beat 2: Narrative + 6-Facet Cards -->
+      <article class="sketch-card p-5 sm:p-7 space-y-5">
+        <div class="washi-tape">第二幕｜生態理性 × 擴張期（Expansion）</div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold pt-2 leading-snug">
+          放棄完美預測！用「生態理性」與 ABC 情境化，讓 AI 真正「量變生質變」
+        </h2>
+
+        <div class="annotatable space-y-4 text-[15.5px]" data-annot-id="act2-prose">
+          <p>
+            Frank Knight (1921, p. 311) 曾悲觀宣稱「<em>沒有辦法區分好判斷與好運氣</em>」，因為他始終沒跳脫新古典經濟學「唯有完美統計機率才算理性」的框架（p. 704, Note 1 p. 716）。延伸 <strong>Herbert Simon</strong> 的有限理性，<strong>Gerd Gigerenzer</strong> 發起一場典範轉移——<span class="term sage">生態理性（Ecological Rationality）</span>：在西洋棋、圍棋或實驗室等「封閉且規則穩定」的系統裡，數學最優化確實勝過人類；但在充滿未知與動態演變的真實世界（「in the wild」），<strong>理性的標準不是「是否符合抽象機率公理」，而是「決策策略是否契合環境結構（fit）」</strong>（pp. 703–704）。
+          </p>
+          <p>
+            論文舉了一個極具說服力的真實戰例：<strong>Google Flu Trends</strong> 動用龐大搜尋引擎大數據與機器學習模型來預測流感盛行率，卻系統性高估疫情；反倒是只看「最新一個數據點」的極簡<strong>近因啟發式（Recency Heuristic）</strong>表現更準確（Katsikopoulos et al., 2022; p. 704）。這證明了在高度不確定的真實環境中，遵循生態理性三大原則——<strong>(1) 環境契合度、(2) 仰賴極少資訊、(3) 簡單透明的決策規則</strong>——的<span class="term">快速節儉啟發式（Fast-and-Frugal Heuristics）</span>，反而能擊敗耗費巨量算力的黑箱模型（pp. 703–704）。
+          </p>
+          <p>
+            基於此，作者建構了元啟發式流程模型 <span class="term slate">ECR 模型（Expansion, Contraction, Realism）</span>（p. 705）。在第一階段<strong>擴張期（Expansion）</strong>，面對偽陽性充斥的環境，首要任務是確保點子池裡「至少真的藏有幾個好機會」，以免過早鎖定糟糕點子（假陰性代價高於多生幾個點子的成本）。這正是 <strong>Simonton (1999)</strong> 與 Linus Pauling 提倡的 <span class="term">量變生質變（Quantity Breeds Quality）</span> 啟發式——背後是<strong>卜瓦松統計直覺（Poisson-based reasoning）</strong>：每多加一個候選點子的邊際成本極低，卻能大幅降低「整池零機會」的機率（p. 705）。
+          </p>
+          <p>
+            然而，光靠 AI 狂生點子會撞上 <strong>Doshi &amp; Hauser (2024)</strong> 與 <strong>Si et al. (2024)</strong> 揭露的暗礁：AI 雖提升個人產量，卻會導致<strong>整體點子同質化（decreased diversity）</strong>（p. 706）。解方是 <span class="term terracotta">量中求異（Variety in Quantity）</span>——由人類透過 <strong>Prompt Engineering</strong> 注入 <strong>ABC 模型</strong>的雙重情境：一方面輸入 <strong>A（主觀願景與時間視野）</strong>，例如 Elon Musk / Jeff Bezos 的長期登月願景 vs. 生存型創業者（necessity entrepreneurs）的即時溫飽需求，補足 Felin &amp; Holweg (2024) 指出 AI 缺乏前瞻導向的弱點；另一方面拆解 <strong>C（客觀環境條件）</strong>為兩大提示路徑：<strong>① 解決尚未被滿足的市場痛點</strong>（如雲端運算催生「Freemium」模式解決低風險試用痛點），或<strong>② 為新興技術尋找價值應用場景</strong>（如 GenAI 本身）（pp. 706–707）。
+          </p>
+        </div>
+
+        <!-- 6-Facet Cards -->
+        <div class="pt-3 space-y-3">
+          <div class="text-xs font-bold tracking-wider uppercase text-[var(--ink-muted)]">📚 第二幕｜六維深度拆解卡（點擊展開 a–f）</div>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--sage)] mr-1.5">●</span>a. 生態理性（Ecological Rationality）與三大設計原則</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act2-f1">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，p. 704）：</strong>「決策的理性取決於『決策環境結構』與『決策結構』之間的契合度……只要遵循生態理性的三項約束即可：(1) 環境契合、(2) 仰賴最少資訊、(3) 使用簡單且透明的決策規則。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>不需要水晶球或超級電腦。聰明決策就像挑對工具——在叢林裡（不確定世界），一把輕巧好用的瑞士刀（簡單啟發式）遠比一台需要插電的精密機床（大數據最優化）更能救命。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>反駁 Kahneman &amp; Tversky 將啟發式一律視為「認知偏誤」的傳統心理學觀點，並引用 Google Flu Trends 敗給近因啟發式的實證，為創業判斷「去黑箱化」提供方法論基礎。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>在不確定環境中，「少即是多（Less-is-more）」；評價判斷好壞看的是「策略與環境的結構匹配」，而非事後成敗。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>醫療急診檢傷分類、消防指揮或新創早期招募，與其用 50 項指標做複雜加權評分，不如設計 3 個關鍵是非題的快速決策樹。</div>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--ochre)] mr-1.5">●</span>a. 量變生質變（Quantity Breeds Quality）與卜瓦松直覺</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act2-f2">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，p. 705）：</strong>「此啟發式是卜瓦松（Poisson）統計推論的體現。其直覺在於：最終完全沒有任何優質點子（『零機會』）的機率，會隨著多加入一個候選點子不成比例地大幅下降，遠勝過新增該點子的成本。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>AI 生成一個新點子幾乎零成本，但如果你因為只看前三個點子就錯過真正的金礦（假陰性），損失慘重。所以先大撒網把池子撐大，是極划算的「防漏保險」。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>融合演化變異思維、Simonton (1999) 創造力研究與 Linus Pauling 名言，將 GenAI 低成本量產的特性轉化為生態理性優勢。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>早期探索應從「過早評分（Early Evaluation）」轉向「大量變異（Early Variation）」。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>廣告行銷測試、藥物分子初篩或 SaaS 功能發想，皆應先用 GenAI 產生數十至數百個結構迥異的變體，絕不在第一個聽起來不錯的方案就急著拍板。</div>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--terracotta)] mr-1.5">●</span>a. 量中求異（Variety in Quantity）與 ABC 情境化提示工程</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act2-f3">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，pp. 706–707）：</strong>「創業實踐必然是情境化的……應由創業者透過提示工程（prompt engineering）刺激創意生成，一方面注入 ABC 模型的 A（理想未來狀態與時間視野），另一方面拆解 C 為：(1) 解決尚未滿足的痛點，或 (2) 為新興技術尋找應用案例。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>如果你只問 ChatGPT「給我 50 個創業點子」，它會吐出跟全天下人一模一樣的罐頭答案。你必須餵給它「你的野心與時間表（A）」加上「具體痛點或新技術條件（C）」，才能打破同質化。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>直接回應 Doshi &amp; Hauser (2024) 發現 GenAI 降低集體多樣性的實證警訊，以及 Felin &amp; Holweg (2024) 指出 AI 缺乏前瞻性因果理論的侷限。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>擴張期雖由 AI 主導產量，但「多樣性與方向盤」掌握在人類的情境化提問手中。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>企業內部導入 AI 腦力激盪工作坊時，強制要求每個部門先定義「3 年營收目標與風險偏好（A）」＋「客戶抱怨清單或新導入硬體（C）」，再下 Prompt，避免各組產出千篇一律的提案。</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3: Interaction #2 Drag + Tap Classification Buckets -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--sage)]">演練 2 · 雙模分類箱（桌機拖拉 × 手機點選）</span>
+            <h3 class="font-hand text-xl font-bold">把 6 張論文實證與策略卡，送進正確的理論箱！</h3>
+          </div>
+          <span id="act2-stamp" class="ink-stamp hidden">✓ 通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          <strong>桌機</strong>可直接拖曳卡片到下方分類箱；<strong>手機／觸控板</strong>請點選一張卡片，再點選亮起邊框的目標箱即可放置。
+        </p>
+
+        <!-- Mobile/Tap status banner -->
+        <div id="bucket-banner" class="hidden px-3.5 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-[var(--terracotta)] text-xs sm:text-sm font-semibold">
+          👇 已選取卡片，請點選下方任一個亮起紅框的目標箱放置（再點原卡片可取消）。
+        </div>
+
+        <!-- Unplaced Cards Pool -->
+        <div id="bucket-pool" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <!-- 3 Target Buckets -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
+          <div class="drop-zone space-y-2" data-bucket="eco">
+            <div class="font-bold text-sm text-[var(--sage)]">① 生態理性 vs. 封閉最優化</div>
+            <p class="text-xs text-[var(--ink-muted)]">區分開放真實世界啟發式與封閉系統運算</p>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+          <div class="drop-zone space-y-2" data-bucket="expA">
+            <div class="font-bold text-sm text-[var(--ochre)]">② Expansion：A 願景情境化</div>
+            <p class="text-xs text-[var(--ink-muted)]">注入創業者主觀目標、利潤取向與時間視野</p>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+          <div class="drop-zone space-y-2" data-bucket="expC">
+            <div class="font-bold text-sm text-[var(--slate)]">③ Expansion：C 條件情境化</div>
+            <p class="text-xs text-[var(--ink-muted)]">拆解「未解痛點」或「新技術應用場景」</p>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Feedback box -->
+        <div id="bucket-feedback" class="hidden p-3.5 rounded-lg text-sm border"></div>
+      </div>
+
+      <div class="flex justify-between gap-2">
+        <button type="button" class="sketch-btn" onclick="goAct(1)">← 回第一幕</button>
+        <button type="button" class="sketch-btn primary" onclick="goAct(3)">前往第三幕：怎麼把假機會快速踢掉？ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3 ==================== -->
+    <section id="act-3" class="act-panel hidden space-y-6">
+      <!-- Beat 1: Bridge -->
+      <div class="sketch-soft px-4 py-3 border-l-4 border-l-[var(--slate)]">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--slate)] mb-1">承接上幕 · From Expansion to Selection</div>
+        <p class="text-sm">
+          Linus Pauling 的名言其實還有後半句：「<em>你必須有很多點子，<strong>並且把壞的丟掉</strong>……沒有某種篩選原則，你不會得到好點子。</em>」（p. 705, 707）。透過第二幕的擴張，我們手上有了一大池多樣化的 AI 點子——但裡面依然混雜著大量偽陽性。第三幕要問：<strong>既然無法證明誰是真機會，我們該怎麼聰明地「丟掉壞點子」？</strong>
+        </p>
+      </div>
+
+      <!-- Beat 2: Narrative + 6-Facet Cards -->
+      <article class="sketch-card p-5 sm:p-7 space-y-5">
+        <div class="washi-tape">第三幕｜收斂期（Contraction）× 弱鏈原則</div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold pt-2 leading-snug">
+          完美腎臟救不了衰竭心臟：用「弱鏈原則」打造三層快速節儉決策樹
+        </h2>
+
+        <div class="annotatable space-y-4 text-[15.5px]" data-annot-id="act3-prose">
+          <p>
+            在創業領域，有一個被嚴重忽略的<strong>認識論不對稱（Epistemic Asymmetry）</strong>：要「證實」一個機會存在，你必須確認所有必要成分都到位（幾乎不可能）；但要「確認」一個點子是<strong>非機會</strong>，你只需要發現<strong>其中任何一項必要成分缺席</strong>就夠了！（p. 707）。這就是 <span class="term terracotta">弱鏈原則（Weak Link Principle）</span>。
+          </p>
+          <p>
+            論文以矽谷惡名昭彰的生技新創 <strong>Theranos</strong> 為例（Liubertė &amp; Dimov, 2021）：「只要一滴血就能完成數百項醫療檢測」確實擁有近乎瘋狂的市場需求與龐大資金，多數「機會成分」都存在；但只因為<strong>技術可行性</strong>這一塊拼圖缺席，它從頭到尾就是一個結構性的非機會（p. 707）。正如 <strong>Gigerenzer (2022, p. 29)</strong> 的經典比喻：「<em>再完美的腎臟，也無法彌補一顆衰竭的心臟</em>」；複雜系統研究也指出，<strong>預測失敗遠比預測成功更容易處理</strong>（Sturgeon, 2014; p. 707）。
+          </p>
+          <p>
+            更進一步，作者從「第三人稱機會（世上某人可能做到）」下探到「<strong>第一人稱機會（對特定創業者／企業而言是否可行）</strong>」：就算一滴血檢測技術真的成真，若處於法規不友善的國家、受專利封鎖、或當地消費力不足，對特定企業依然是非機會（p. 708）。因此，收斂期（Contraction）被設計成一棵三層依序淘汰的 <span class="term slate">快速節儉決策樹（Fast-and-Frugal Decision Tree）</span>，專門以最低成本剔除三種不可能（pp. 708–709）：
+          </p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>第一關：時間不可能（Temporal Impossibilities）</strong>——檢視當前人類科技與科學前沿是否可行。例如 15 世紀的<strong>達文西（Leonardo Da Vinci）</strong>早已構想出飛行器，但當時的科學條件讓它成為時間上的不可能（Shane, 2012）。因為這關沒過，後面全免談，所以必須排第一（p. 708）。</li>
+            <li><strong>第二關：區域不可能（Regional Impossibilities）</strong>——檢視目標市場的法規、價值觀、社會規範與文化禁忌。例如在文化上排斥食用狗肉或馬肉的地區，再怎麼創新的狗肉餐廳都不可能獲利（Sahlins, 1976; p. 708）。</li>
+            <li><strong>第三關：實體專屬不可能（Entity-Specific Impossibilities）</strong>——檢視「你這個特定個人或組織」是否擁有規模化所需的資源、能力與時機窗口。即使強如 <strong>Google、Meta 或 Apple</strong>，面對 <strong>NVIDIA</strong> 憑藉 <strong>CUDA 生態系</strong>建立的深厚路徑依賴，也未必擁有直接擊敗對手的機會（p. 709）。</li>
+          </ul>
+          <p>
+            這棵決策樹當然可能不小心錯殺少數潛在好點子（假陰性），但在大認識論挑戰的永續風險下，作者明確表態：我們必須<strong>優先極小化偽陽性（false positives），而非極小化偽陰性（false negatives）</strong>（p. 709）。
+          </p>
+        </div>
+
+        <!-- 6-Facet Cards -->
+        <div class="pt-3 space-y-3">
+          <div class="text-xs font-bold tracking-wider uppercase text-[var(--ink-muted)]">📚 第三幕｜六維深度拆解卡（點擊展開 a–f）</div>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--terracotta)] mr-1.5">●</span>a. 弱鏈原則（Weak Link Principle）與認識論不對稱性</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act3-f1">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，p. 707）：</strong>「機會成分在邏輯上屬於可能性的『必要條件』。頂尖技術或友善制度根本無法彌補市場需求的缺席——正如 Gigerenzer (2022, p. 29) 所言：『完美的腎臟無法彌補衰竭的心臟』。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>創業不是「算總分（加權平均）」，而是「連乘題」——只要任何一個關鍵環節是 0，不管其他項目拿 100 分，乘起來還是 0。所以先找「哪裡是 0」比證明「全部都大於 0」快得多。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>從實現觀的「成分式知識難題」反推邏輯出口：既然必要條件缺一不可，那「證偽（剔除非機會）」在邏輯上就比「證實（驗證真機會）」更可行。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>不要用線性加權評分表評估新創點子；改用「一票否決」的弱鏈淘汰法。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>投資盡職調查（DD）或新產品立項會議上，把前 30 分鐘專門拿來做「事前驗屍（Pre-mortem）」：只要團隊無法排除某項致命缺口（如法規禁止或物理極限），立刻終止，不再浪費時間算 5 年財務預測。</div>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--slate)] mr-1.5">●</span>a. 三層快速節儉決策樹（時間 → 區域 → 實體專屬）</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act3-f2">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，pp. 708–709）：</strong>「從點子池中淘汰非機會的挑戰，可透過逐步過濾『時間不可能』、『區域不可能』與『實體專屬不可能』來實現……判斷技術可行性通常應為第一步，因為否定評估會使後續步驟變得無關緊要。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>把 AI 產出的點子送進三道濾網：先問「這時代做得出來嗎？（達文西飛行器）」→ 再問「這國家文化法規允許嗎？（狗肉餐廳）」→ 最後問「我們這家公司打得贏嗎？（挑戰 NVIDIA CUDA）」。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>將 McMullen &amp; Shepherd (2006) 的第三人稱／第一人稱機會區分，操作化為 Katsikopoulos et al. (2021) 的快速節儉決策樹，做到低成本且順序最省力。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>層級順序決定篩選效率——越普遍的硬限制（物理／科技）越要先篩，越私人的能力限制最後篩。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>跨國企業評估海外擴張或 AI 轉型專案時，可直接套用這三關：先檢技術成熟度 → 再檢當地合規與文化接受度 → 最後檢自身供應鏈與人才護城河。</div>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--ochre)] mr-1.5">●</span>a. 錯誤權衡：極小化偽陽性 ＞ 極小化偽陰性</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act3-f3">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，p. 709）：</strong>「當然，這並不意味過程中不會錯過任何機會。然而請記住，大認識論挑戰核心的永續風險，要求我們優先將偽陽性（false positives）極小化，而非將偽陰性（false negatives）極小化。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>寧可錯殺幾個可能成功的點子，也不要放過一個把公司和地球資源燒光的假機會——因為 AI 隨時能再給你 500 個新點子，但你的青春、資金與環境承載力燒掉就沒了。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>呼應第一幕對不可持續創業（unsustainable venturing）的倫理與資源錯置批判，將兩階段錯誤成本對齊：擴張期防假陰性，收斂期防偽陽性。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>擴張期怕「漏掉（FN）」，收斂期怕「誤投（FP）」——兩階段分工讓風險完美對沖。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>高資本密集產業（生技、硬體、能源）在 GenAI 輔助研發下，應採取極度嚴苛的殺案門檻，避免被華麗的模擬簡報誘入沉沒成本陷阱。</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3A: Interaction #3A Step Ordering -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--slate)]">演練 3A · 步驟排序（拖拉 × 方向鍵雙模）</span>
+            <h3 class="font-hand text-xl font-bold">排好 ECR「擴張 → 三層快速節儉樹 → 倖存池」的正確順序！</h3>
+          </div>
+          <span id="act3a-stamp" class="ink-stamp hidden">✓ 通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          點擊方向鍵（手機 <code>↑ / ↓</code>、寬螢幕 <code>← / →</code>）或直接拖拉卡片調整順序，完成後按下「檢查順序」：
+        </p>
+
+        <div id="order-list" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5"></div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btn-check-order" class="sketch-btn primary">✓ 檢查順序</button>
+          <button type="button" id="btn-shuffle-order" class="sketch-btn">🔀 重新打亂</button>
+        </div>
+        <div id="order-feedback" class="hidden p-3.5 rounded-lg text-sm border"></div>
+      </div>
+
+      <!-- Beat 3B: Interaction #3B ECR Ratio Simulator -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--ochre)]">演練 3B · 參數模擬器（ECR 機會濃度實驗室）</span>
+            <h3 class="font-hand text-xl font-bold">觀察「擴張（N）」與「弱鏈淘汰力（C）」如何共同改變機會／非機會比率</h3>
+          </div>
+          <span id="act3b-stamp" class="ink-stamp hidden">✓ 已體驗</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          拉動三個滑桿，親眼驗證論文的核心數學直覺：<strong>為何只靠 AI 狂生點子（N↑）只會淹死在偽陽性裡，必須加上人類三層弱鏈過濾，才能讓「倖存池的機會濃度」大幅躍升！</strong>（拉動滑桿並把倖存池真機會濃度拉到 <strong>40% 以上</strong>且至少保留 <strong>1 個</strong>真機會即完成實驗）
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sketch-soft p-4">
+          <div>
+            <label class="text-xs font-bold flex justify-between mb-1">
+              <span>AI 擴張池總數 (N)</span>
+              <span id="sim-n-val" class="font-mono text-[var(--sage)]">20 個</span>
+            </label>
+            <input id="sim-n" type="range" min="10" max="200" step="10" value="20" />
+            <div class="text-[11px] text-[var(--ink-muted)] mt-1">量變生質變（卜瓦松直覺）</div>
+          </div>
+          <div>
+            <label class="text-xs font-bold flex justify-between mb-1">
+              <span>ABC 情境化程度</span>
+              <span id="sim-ctx-val" class="font-mono text-[var(--ochre)]">低 (3%)</span>
+            </label>
+            <input id="sim-ctx" type="range" min="2" max="15" step="1" value="3" />
+            <div class="text-[11px] text-[var(--ink-muted)] mt-1">真機會原始密度 (p)</div>
+          </div>
+          <div>
+            <label class="text-xs font-bold flex justify-between mb-1">
+              <span>弱鏈樹淘汰率 (剔除假機會)</span>
+              <span id="sim-cut-val" class="font-mono text-[var(--terracotta)]">20%</span>
+            </label>
+            <input id="sim-cut" type="range" min="0" max="95" step="5" value="20" />
+            <div class="text-[11px] text-[var(--ink-muted)] mt-1">時間＋區域＋實體三關</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="sketch-soft p-3">
+            <div class="text-xs text-[var(--ink-muted)]">池中「零機會」風險</div>
+            <div id="sim-zero" class="font-mono text-xl font-bold text-[var(--terracotta)]">—</div>
+          </div>
+          <div class="sketch-soft p-3">
+            <div class="text-xs text-[var(--ink-muted)]">倖存真機會（估計）</div>
+            <div id="sim-true" class="font-mono text-xl font-bold text-[var(--sage)]">—</div>
+          </div>
+          <div class="sketch-soft p-3">
+            <div class="text-xs text-[var(--ink-muted)]">倖存偽陽性（幻覺）</div>
+            <div id="sim-fp" class="font-mono text-xl font-bold text-[var(--slate)]">—</div>
+          </div>
+          <div class="sketch-soft p-3 border-2 border-[var(--ochre)]">
+            <div class="text-xs text-[var(--ink-muted)]">倖存池真機會濃度</div>
+            <div id="sim-ratio" class="font-mono text-xl font-bold text-[var(--ochre)]">—</div>
+          </div>
+        </div>
+
+        <div id="sim-insight" class="p-3.5 rounded-lg text-sm bg-[var(--paper-tint)] border border-[var(--line-pencil)]"></div>
+      </div>
+
+      <div class="flex justify-between gap-2">
+        <button type="button" class="sketch-btn" onclick="goAct(2)">← 回第二幕</button>
+        <button type="button" class="sketch-btn primary" onclick="goAct(4)">前往第四幕：為何 AI 不能自己當裁判？ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 4 ==================== -->
+    <section id="act-4" class="act-panel hidden space-y-6">
+      <!-- Beat 1: Bridge -->
+      <div class="sketch-soft px-4 py-3 border-l-4 border-l-[var(--plum)]">
+        <div class="text-xs font-bold uppercase tracking-wider text-[var(--plum)] mb-1">承接上幕 · Who Should Be the Discriminator?</div>
+        <p class="text-sm">
+          看到這裡，工程師腦袋一定會冒出一個誘人的念頭：<strong>「既然生成對抗網路（GANs）可以訓練一個 AI 鑑別器（Discriminator）來淘汰假圖片，那我們何不也叫另一個 AI 來跑三層弱鏈決策樹，全自動把非機會刪光？」</strong>（p. 709）。第四幕將正面拆穿這個幻想，並揭曉 ECR 模型的最後一塊拼圖——<strong>現實主義（Realism）</strong>。
+        </p>
+      </div>
+
+      <!-- Beat 2: Narrative + 6-Facet Cards -->
+      <article class="sketch-card p-5 sm:p-7 space-y-5">
+        <div class="washi-tape">第四幕｜現實主義（Realism）× 人機對抗雙人舞</div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold pt-2 leading-snug">
+          創業像「烹飪」而非「砌磚」：為什麼人類必須擔任 AI 創意的鑑別舞伴？
+        </h2>
+
+        <div class="annotatable space-y-4 text-[15.5px]" data-annot-id="act4-prose">
+          <p>
+            為什麼不能把收斂期全權交給 AI？論文給出四記直擊要害的重拳。第一拳是<strong>演化形成的現實濾鏡（Reality-Filter）</strong>：人類大腦為了不在殘酷自然界把有限能量浪費在致命幻想上，演化出高度無意識的本體論常識，能區分維根斯坦（Wittgenstein, 1922）所說的「純粹可想（thinkable）」與「真正可能（genuinely possible）」（p. 710）。相反地，<strong>Vafa et al. (2024)</strong> 的震撼實驗還原了一套表現極佳的紐約導航 AI 內部的隱性曼哈頓地圖，結果發現它腦中的街道走向<strong>在物理上根本不可能</strong>，甚至需要憑空出現飛越其他街道的立交橋——證明 AI 就算預測表現亮眼，依然缺乏真正的「世界模型」（p. 710）。
+          </p>
+          <p>
+            第二拳是<strong>默會與前語言知識</strong>：人類對技術可行性、地方文化與產業次文化的直覺理解，高度情境化且常難以言傳（Polanyi, 1966; Ryle, 1949）。語言哲學提醒我們：「<em>文字僅捕捉了人類與世界互動所湧現知識的冰山一角</em>」（Glock, 1996; p. 710），只靠文本訓練的 LLM 天生吃不到水面下的冰山。
+          </p>
+          <p>
+            第三拳回應「AlphaFold 拿諾貝爾化學獎」的反例：2024 年諾貝爾化學獎得主 <strong>David Baker</strong> 親口指出，AI 能預測蛋白質 3D 結構，靠的是科學界極罕見的高品質、高度策展資料庫 <strong>Protein Data Bank (PDB)</strong>；反觀創業 AI 吃的是網路上未經篩選、充滿錯誤的雜訊資料（Heikkilä, 2024; p. 711）。
+          </p>
+          <p>
+            第四拳最深刻——<strong>「烹飪（Cooking）vs. 砌磚（Bricklaying）」</strong>的本體論差異（p. 711）：砌磚是機械式疊加，看材料就能預測牆長什麼樣；但創業機會的各個成分是有機互動的，就像烹飪，就算你知道每樣食材的味道，也很難預知混煮後的滋味！更別提環境條件有時具有<strong>可塑性（malleable）</strong>——今天看似不可能的法規障礙，明天可能透過巧妙的創業遊說被改寫；AI 根本無法判斷眼前的高牆究竟是「不可撼動」還是「推得動」（p. 711）。
+          </p>
+          <p>
+            不過，作者堅決反對把人機分工簡化成「AI 只負責發想、人類只負責刪減」的<strong>非此即彼（either/or）思維</strong>。他們提出 <span class="term plum">對抗性雙人舞（Adversarial Dance）</span> 與 <span class="term sage">編舞思維（Choreographic Thinking）</span>（pp. 697, 711–712）：如同 GAN 的生成器與鑑別器相互牽引，擴張期由 AI 領舞、人類以 ABC 提示引導方向；收斂期由人類領舞，但 AI 也能當好舞伴——透過<strong>描述性 AI</strong>（分析論壇痛點、搜尋趨勢、輿情與競爭地圖）、<strong>符號推理（Symbolic Reasoning）</strong>（加入財務與經濟硬規則約束）、<strong>情境嵌入（Contextual Embeddings）</strong>與<strong>人類回饋強化學習（RLHF）</strong>，持續幫人類把關（p. 712）。最後別忘了：即使通過重重考驗的「倖存點子」，在認識論上也仍是<strong>不可知論（agnostic）</strong>——「沒有證據顯示它不可能」不等於「確定它一定成功」，ECR 的目標是在統計層面大幅提高<strong>機會／非機會比率</strong>，並隨時間與環境動態調適（pp. 712–714）。
+          </p>
+        </div>
+
+        <!-- 6-Facet Cards -->
+        <div class="pt-3 space-y-3">
+          <div class="text-xs font-bold tracking-wider uppercase text-[var(--ink-muted)]">📚 第四幕｜六維深度拆解卡（點擊展開 a–f）</div>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--plum)] mr-1.5">●</span>a. 人類現實主義（Human Realism）與 Vafa 曼哈頓地圖實證</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act4-f1">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，p. 710）：</strong>「Vafa et al. (2024) 為機器缺乏世界模型提供了實驗證據：他們還原了表現極佳的導航系統內部的紐約隱性地圖，發現該地圖與真實曼哈頓街道幾乎毫不相像，甚至出現物理上不可能的街道走向與高架立交橋。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>AI 就像只背過一萬張旅遊攻略卻從沒踏上紐約街頭的背誦天才，雖然報路常報對，腦中卻沒有真實的空間常識；人類因為真正在物理與社會世界活過，天生自帶「這不合常理」的雷達。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>反駁「只要算力與模型夠大，AI 就能取代人類做機會鑑別」的技術樂觀主義，串聯演化心理學（Gibson, Gigerenzer）與最新電腦科學實證（LeCun, Vafa et al.）。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>高預測分數不等於擁有世界模型；收斂期的「現實裁判權」在可預見的未來仍須由人類主導。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>在醫療、法律或供應鏈實務中導入 LLM 顧問時，必須由具現場經驗的資深實務者負責「常識否決權（Veto）」，絕不可讓 AI 的流暢語氣取代現場驗證。</div>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--terracotta)] mr-1.5">●</span>a. 烹飪 vs. 砌磚（Cooking vs. Bricklaying）與環境可塑性</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act4-f2">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，p. 711）：</strong>「實現未來世界的努力更接近『烹飪』而非『砌磚』。人們能輕易預測用既有材料砌出的新牆面貌；相對地，即使知道所有食材的味道，也很難預知一道新食譜的滋味……AI 甚至在原則上都不清楚環境障礙究竟是可塑的，還是不可變的。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>創業條件不是樂高積木照說明書拼就好，而是下鍋爆炒會產生化學變化；而且遇到法規這道牆，人類知道有時能靠遊說把牆拆掉，AI 卻分不清哪些限制是死規則、哪些能談判。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>即使未來資料品質提升到像 Protein Data Bank 一樣乾淨，作者仍透過本體論論證指出：機會評估的「有機互動性」與「人為可塑性」是演算法難以完全自動化的根本門檻。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>機會評估的難點不只是資料髒，而是要素間的湧現化學反應與能動性改寫規則的可能。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>評估新商業模式（如共享經濟、加密金融或自駕計程車）時，策略團隊應專門盤點「哪些制度瓶頸是可透過公關／聯盟重塑的（可塑）」，而非被 AI 依據舊法規直接判死刑。</div>
+            </div>
+          </details>
+
+          <details class="facet-card">
+            <summary>
+              <span><span class="text-[var(--sage)] mr-1.5">●</span>a. 對抗性雙人舞（Adversarial Dance）與倖存點子的不可知論</span>
+              <span class="chev text-xs text-[var(--ink-muted)]">▶</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-sm annotatable" data-annot-id="act4-f3">
+              <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯，pp. 712–713）：</strong>「我們拒絕非此即彼的思維，而以『編舞式思維』看待人機共生……對倖存點子是否為真機會，我們保持不可知論（agnostic）：有理由相信某事『並非不可能』，不等於確定它『可能』或『必將實現』；核心目標是在統計上改善決策空間內的機會／非機會比率。」</div>
+              <div class="facet-row c-plain"><strong>c. 白話說明：</strong>人與 AI 不是誰取代誰，而是跳探戈的舞伴——進攻（擴張）時 AI 領舞、人給提示；防守（收斂）時人領舞、AI 用數據與規則幫忙盯梢。就算跳完舞留下的點子，也不是保證發財的彩券，只是把勝率拉高了，後面還得靠真槍實彈的執行（Actualization）。</div>
+              <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>避開「把 AI 當炒作泡沫」與「把人類當多餘廢物」兩種極端謬誤，並透過描述性 AI、符號推理、情境嵌入與 RLHF 勾勒出可隨技術演進而「優雅老化（age gracefully）」的動態適應架構（pp. 712, 714）。</div>
+              <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>最高階的智慧是「人機混合編舞」；ECR 給你的是更好的勝率池，而非免除實踐努力的保證書。</div>
+              <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>打造企業內部的「人機雙軌創新流程」：每季先由 AI 結合客服痛點生成 100 案（AI 領舞），再由跨部門專家用三層弱鏈樹搭配 AI 財務符號規則與輿情工具篩到剩 3 案（人領舞、AI 助陣），並把淘汰紀錄回饋微調模型（RLHF）。</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3A: Interaction #4A SVG Line Matching (Desktop SVG + Mobile Color Badges) -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--plum)]">演練 4A · 連線配對（桌機手繪 SVG 曲線 × 手機色標配對）</span>
+            <h3 class="font-hand text-xl font-bold">把 4 個論文真實證據，連到對應的「人機分工洞見」！</h3>
+          </div>
+          <span id="act4a-stamp" class="ink-stamp hidden">✓ 通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">先點選左側（或上方）的一張「論文實證」，再點選右側（或下方）對應的「理論洞見」即可完成連線。</p>
+
+        <div id="match-banner" class="hidden px-3.5 py-2 rounded-lg bg-[var(--plum-soft)] border border-[var(--plum)] text-xs sm:text-sm font-semibold"></div>
+
+        <div id="match-grid" class="grid grid-cols-1 md:grid-cols-[1fr_90px_1fr] gap-3 items-stretch relative">
+          <div id="match-left" class="space-y-2.5 flex flex-col justify-between"></div>
+          <div class="hidden md:block relative" aria-hidden="true">
+            <svg id="match-svg" class="w-full h-full overflow-visible"></svg>
+          </div>
+          <div id="match-right" class="space-y-2.5 flex flex-col justify-between"></div>
+        </div>
+
+        <div id="match-feedback" class="hidden p-3.5 rounded-lg text-sm border"></div>
+      </div>
+
+      <!-- Beat 3B: Interaction #4B Scenario Dilemma RPG -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)]">演練 4B · 情境兩難 RPG（編舞思維實戰）</span>
+            <h3 class="font-hand text-xl font-bold">當 AI 軍師與董事會都在催你上線，你怎麼下決定？</h3>
+          </div>
+          <span id="act4b-stamp" class="ink-stamp hidden">✓ 通關</span>
+        </div>
+
+        <div id="rpg-list" class="space-y-4"></div>
+      </div>
+
+      <div class="flex justify-between gap-2">
+        <button type="button" class="sketch-btn" onclick="goAct(3)">← 回第三幕</button>
+        <button type="button" class="sketch-btn accent" onclick="goAct(5)">進入終幕：完整故事、概念地圖與速查表 ★</button>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 5 (FINAL SUMMARY TRIO) ==================== -->
+    <section id="act-5" class="act-panel hidden space-y-6">
+
+      <!-- 1. Complete Story Recap -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape">終幕 ①｜完整故事總回顧（起承轉合）</div>
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold pt-2">
+          📖 從「創意稀缺」到「人機對抗雙人舞」的完整思想弧線
+        </h2>
+        <div class="annotatable grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm" data-annot-id="act5-recap">
+          <div class="sketch-soft p-4 space-y-1.5 border-l-4 border-l-[var(--terracotta)]">
+            <div class="font-bold text-[var(--terracotta)]">【起】創意大爆發，卻迎來「大認識論挑戰」</div>
+            <p>過去發現觀與創造觀把創意當成稀缺瓶頸，卻低估了模態奈特式不確定性。GenAI 讓點子瞬間無限供應，卻因缺乏世界模型與討好型設計，引爆偽陽性氾濫與不可持續創業危機；偏偏傳統奈特派與實現觀又陷入認識論宿命論（pp. 696–702）。</p>
+          </div>
+          <div class="sketch-soft p-4 space-y-1.5 border-l-4 border-l-[var(--sage)]">
+            <div class="font-bold text-[var(--sage)]">【承】借力 Gigerenzer 生態理性，啟動擴張期 (E)</div>
+            <p>放棄追求完美預測，改以「策略與環境結構的契合度」重新定義理性（如近因啟發式擊敗 Google Flu Trends）。在 ECR 擴張期，先用 AI 執行「量變生質變」降低零機會風險，再由人類以 ABC 模型（願景 A＋痛點／新技術 C）透過 Prompt 破除 AI 同質化（pp. 703–707）。</p>
+          </div>
+          <div class="sketch-soft p-4 space-y-1.5 border-l-4 border-l-[var(--slate)]">
+            <div class="font-bold text-[var(--slate)]">【轉】以「弱鏈原則」建構三層快速節儉收斂樹 (C)</div>
+            <p>既然證實真機會極難、剔除非機會卻只需找到單一缺口（Theranos 一滴血悲劇），收斂期改以「極小化偽陽性」為優先，依序透過「時間不可能（達文西飛行器）→ 區域不可能（文化禁忌）→ 實體專屬不可能（NVIDIA CUDA 護城河）」快速淘汰假機會（pp. 707–709）。</p>
+          </div>
+          <div class="sketch-soft p-4 space-y-1.5 border-l-4 border-l-[var(--plum)]">
+            <div class="font-bold text-[var(--plum)]">【合】人類現實主義領舞，走向編舞式共生 (R)</div>
+            <p>因 AI 缺世界模型（Vafa 曼哈頓地圖）、缺默會知識、缺乾淨資料庫（Baker PDB），且創業像「烹飪」而非「砌磚」，收斂期必須由人類領舞。但透過「編舞思維」，AI 可用描述性工具、符號推理與 RLHF 輔助篩選，在統計上持續提升機會／非機會比率（pp. 709–715）。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Interactive SVG Concept Map (g.) -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape">終幕 ②｜g. 全域互動概念地圖</div>
+        <div class="pt-2 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="font-hand text-2xl font-bold">🗺️ 點擊任一概念節點，高亮關聯脈絡並展開六維拆解卡</h2>
+            <p class="text-xs sm:text-sm text-[var(--ink-muted)]">串聯本篇論文 9 大核心節點與因果箭頭，隨時複習原文出處、白話解說與跨界應用。</p>
+          </div>
+          <span id="cm-active-tag" class="text-xs font-bold px-2.5 py-1 rounded bg-[var(--ochre-soft)] text-[var(--ink-main)]">目前選取：ECR 編舞雙人舞</span>
+        </div>
+
+        <div class="w-full overflow-x-auto sketch-soft p-2 sm:p-3">
+          <svg id="concept-map-svg" viewBox="0 0 820 420" class="w-full min-w-[640px] h-auto select-none" role="img" aria-label="Ramoglou 2026 互動概念地圖"></svg>
+        </div>
+
+        <!-- Expanded 6-Facet Detail for Selected Node -->
+        <div id="cm-detail-box" class="sketch-soft p-4 sm:p-5 space-y-2.5 text-sm"></div>
+      </article>
+
+      <!-- 3. Synthesis Comparison Table -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape">終幕 ③｜核心理論與 ECR 模型整理總表</div>
+        <h2 class="font-hand text-2xl font-bold pt-2">📊 機會觀典範演進 × ECR 人機編舞對照總表</h2>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[var(--paper-tint)] border-b-2 border-[var(--line-ink)]">
+                <th class="p-2.5 font-bold">比較構面</th>
+                <th class="p-2.5 font-bold text-[var(--terracotta)]">傳統發現／創造觀</th>
+                <th class="p-2.5 font-bold text-[var(--plum)]">傳統奈特派／實現觀</th>
+                <th class="p-2.5 font-bold text-[var(--sage)]">ECR 生態理性模型 (2026)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--line-pencil)]">
+              <tr>
+                <td class="p-2.5 font-bold">核心瓶頸</td>
+                <td class="p-2.5">創意與警覺性稀缺（人／非創業者之分）</td>
+                <td class="p-2.5">事前機會不可知（機會／非機會之分）</td>
+                <td class="p-2.5">在無限 AI 創意中降低偽陽性與永續風險</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold">知識門檻</td>
+                <td class="p-2.5">把「點子」直接當成可發現／可創造的機會</td>
+                <td class="p-2.5">追求完美統計或完整邏輯拼圖 → 宿命論</td>
+                <td class="p-2.5">放棄確定性，改求「策略與環境的結構契合」</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold">實務建議</td>
+                <td class="p-2.5">仰賴少數菁英天分或造世能動性</td>
+                <td class="p-2.5">幾乎等同「走出大樓試錯」（高社會成本）</td>
+                <td class="p-2.5">AI 領舞擴張 ＋ 人類領舞弱鏈淘汰</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold">倖存點子地位</td>
+                <td class="p-2.5">預設為確定存在的機會</td>
+                <td class="p-2.5">事前完全處於黑暗（in the dark）</td>
+                <td class="p-2.5">不可知論，但統計上顯著提升機會／非機會比率</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="font-hand text-lg font-bold pt-2">ECR 三大支柱與人機編舞分工</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[var(--paper-tint)] border-b-2 border-[var(--line-ink)]">
+                <th class="p-2.5 font-bold">ECR 構面</th>
+                <th class="p-2.5 font-bold">領舞者 / 輔助者</th>
+                <th class="p-2.5 font-bold">核心啟發式與原則</th>
+                <th class="p-2.5 font-bold">防範錯誤與論文實例</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--line-pencil)]">
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--ochre)]">E：擴張期<br><span class="font-normal text-xs">Expansion</span></td>
+                <td class="p-2.5"><strong>AI 領舞</strong><br>人類以 ABC Prompt 導航</td>
+                <td class="p-2.5">量變生質變（卜瓦松直覺）＋ 量中求異（A 願景＋C 痛點／新技術）</td>
+                <td class="p-2.5">防<strong>假陰性（漏掉真機會）</strong>與 AI 同質化；例：雲端 Freemium、Musk vs. 生存型創業者（pp. 705–707）</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--slate)]">C：收斂期<br><span class="font-normal text-xs">Contraction</span></td>
+                <td class="p-2.5"><strong>人類領舞</strong><br>AI 以描述性工具／符號規則／RLHF 輔助</td>
+                <td class="p-2.5">弱鏈原則（缺一即非機會）＋ 三層快速節儉決策樹（時間→區域→實體）</td>
+                <td class="p-2.5">優先防<strong>偽陽性（誤投假機會）</strong>；例：Theranos、達文西飛行器、狗肉餐廳、NVIDIA CUDA（pp. 707–709）</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--plum)]">R：現實主義<br><span class="font-normal text-xs">Realism</span></td>
+                <td class="p-2.5"><strong>人機對抗雙人舞</strong><br>（似 GAN 生成 vs. 鑑別）</td>
+                <td class="p-2.5">任務與智能生態契合；承認人類常識、默會知識與「烹飪式」有機判斷優勢</td>
+                <td class="p-2.5">破除「全自動化淘汰」幻想；例：Vafa 曼哈頓地圖、Baker PDB、環境可塑性（pp. 709–714）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 4. Customizable Markdown Cheat Sheet Generator -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape">終幕 ④｜可客製化 Markdown 速查表生成器</div>
+        <h2 class="font-hand text-2xl font-bold pt-2">📝 一鍵打包你的專屬論文筆記（.md / 列印 PDF）</h2>
+        <p class="text-sm text-[var(--ink-muted)]">勾選你想匯出的章節，並可將你在閱讀過程中畫下的<strong>螢光筆反白與個人附註</strong>一併打包進 Markdown 檔案：</p>
+
+        <div class="flex flex-wrap gap-3 text-sm">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt" value="meta" checked /> 論文書目與核心問題</label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt" value="ecr" checked /> ECR 三階段與弱鏈樹</label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt" value="cases" checked /> 論文真實案例庫</label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="md-opt" value="choreo" checked /> 編舞思維與實務清單</label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[var(--terracotta)]"><input type="checkbox" class="md-opt" value="annots" checked /> 🖍️ 納入我的反白重點與附註 (<span id="md-annot-count">0</span>)</label>
+        </div>
+
+        <div class="flex flex-wrap gap-2 no-print">
+          <button type="button" id="btn-copy-md" class="sketch-btn primary">📋 複製 Markdown</button>
+          <button type="button" id="btn-download-md" class="sketch-btn accent">⬇️ 下載 .md 檔案</button>
+          <button type="button" id="btn-print-pdf" class="sketch-btn slate">🖨️ 列印 / 存為 PDF</button>
+          <span id="md-toast" class="text-xs font-bold text-[var(--sage)] self-center hidden"></span>
+        </div>
+
+        <textarea id="md-preview" rows="12" readonly class="w-full p-3.5 rounded-lg bg-[var(--paper-bg)] border border-[var(--line-pencil)] font-mono text-xs leading-relaxed text-[var(--ink-main)]"></textarea>
+      </article>
+
+      <div class="flex justify-start">
+        <button type="button" class="sketch-btn" onclick="goAct(4)">← 回第四幕</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Highlight Toolbar Popover -->
+  <div id="hl-popover" class="sketch-card p-3 space-y-2.5 text-sm">
+    <div class="flex items-center justify-between">
+      <span id="hl-pop-title" class="font-bold text-xs">🖍️ 反白並加上附註</span>
+      <button type="button" id="hl-pop-close" class="text-xs text-[var(--ink-muted)] hover:text-[var(--ink-main)]">✕</button>
+    </div>
+    <div id="hl-pop-quote" class="text-xs italic text-[var(--ink-muted)] line-clamp-2 border-l-2 border-[var(--line-pencil)] pl-2"></div>
+    <div class="flex items-center gap-2">
+      <span class="text-xs text-[var(--ink-muted)]">色票：</span>
+      <button type="button" class="hl-color-btn w-6 h-6 rounded-full border-2 border-[var(--ochre)] bg-[var(--hl-ochre)]" data-color="ochre" title="暖黃"></button>
+      <button type="button" class="hl-color-btn w-6 h-6 rounded-full border-2 border-[var(--sage)] bg-[var(--hl-sage)]" data-color="sage" title="鼠尾草綠"></button>
+      <button type="button" class="hl-color-btn w-6 h-6 rounded-full border-2 border-[var(--terracotta)] bg-[var(--hl-terracotta)]" data-color="terracotta" title="陶土紅"></button>
+      <button type="button" class="hl-color-btn w-6 h-6 rounded-full border-2 border-[var(--slate)] bg-[var(--hl-slate)]" data-color="slate" title="灰藍"></button>
+    </div>
+    <textarea id="hl-note-input" rows="2" placeholder="輸入你的思考、提問或應用筆記（可留空）..." class="w-full p-2 text-xs rounded border border-[var(--line-pencil)] bg-[var(--paper-bg)] text-[var(--ink-main)]"></textarea>
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" id="hl-delete-btn" class="sketch-btn text-xs danger hidden">🗑️ 刪除</button>
+      <button type="button" id="hl-save-btn" class="sketch-btn text-xs primary ml-auto">✓ 儲存反白</button>
+    </div>
+  </div>
+
+  <!-- Annotation Drawer -->
+  <aside id="annot-drawer" class="hidden fixed inset-y-0 right-0 z-70 w-full max-w-sm bg-[var(--paper-card)] border-l-2 border-[var(--line-ink)] shadow-2xl flex flex-col">
+    <div class="p-4 border-b border-[var(--line-pencil)] flex items-center justify-between bg-[var(--paper-tint)]">
+      <div>
+        <h3 class="font-hand text-lg font-bold">🖍️ 我的反白與附註</h3>
+        <p class="text-xs text-[var(--ink-muted)]">點擊「定位」可跨幕跳轉並閃爍標記</p>
+      </div>
+      <button type="button" id="btn-close-drawer" class="sketch-btn text-xs px-2.5 py-1">✕ 關閉</button>
+    </div>
+    <div id="annot-list" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================== 1. PERSISTENCE & STATE ==================== */
+      const STORAGE_KEY = "deck_progress::" + location.pathname;
+
+      function createDefaultState() {
+        return {
+          act: 1,
+          dark: false,
+          spotSolved: {},       // { qId: chosenIdx }
+          bucketPlaced: {},     // { cardId: bucketKey }
+          orderArr: ["c_ent", "c_reg", "exp", "surv", "c_tmp"],
+          orderSolved: false,
+          sim: { n: 20, ctx: 3, cut: 20, solved: false },
+          matchPairs: {},       // { leftId: rightId }
+          rpgSolved: {},        // { rId: chosenIdx }
+          cmNode: "dance",
+          annotations: []       // [{ id, act, annotId, quote, color, note }]
+        };
+      }
+
+      let storageHealthy = true;
+      let state = createDefaultState();
+
+      function encodeStateToBase64(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function decodeStateFromBase64(str) {
+        const pad = str.length % 4 ? "=".repeat(4 - (str.length % 4)) : "";
+        const bin = atob(str.replace(/-/g, "+").replace(/_/g, "/") + pad);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      function mergeState(raw) {
+        const def = createDefaultState();
+        if (!raw || typeof raw !== "object") return def;
+        return {
+          act: Number(raw.act) >= 1 && Number(raw.act) <= 5 ? Number(raw.act) : 1,
+          dark: Boolean(raw.dark),
+          spotSolved: raw.spotSolved && typeof raw.spotSolved === "object" ? raw.spotSolved : {},
+          bucketPlaced: raw.bucketPlaced && typeof raw.bucketPlaced === "object" ? raw.bucketPlaced : {},
+          orderArr: Array.isArray(raw.orderArr) && raw.orderArr.length === 5 ? raw.orderArr : def.orderArr,
+          orderSolved: Boolean(raw.orderSolved),
+          sim: raw.sim && typeof raw.sim === "object" ? Object.assign({}, def.sim, raw.sim) : def.sim,
+          matchPairs: raw.matchPairs && typeof raw.matchPairs === "object" ? raw.matchPairs : {},
+          rpgSolved: raw.rpgSolved && typeof raw.rpgSolved === "object" ? raw.rpgSolved : {},
+          cmNode: typeof raw.cmNode === "string" ? raw.cmNode : "dance",
+          annotations: Array.isArray(raw.annotations) ? raw.annotations : []
+        };
+      }
+
+      function loadState() {
+        try {
+          if (location.hash && location.hash.startsWith("#s=")) {
+            const parsed = decodeStateFromBase64(location.hash.slice(3));
+            state = mergeState(parsed);
+            saveState();
+            return;
+          }
+        } catch (e) {
+          console.warn("Hash decode failed", e);
+        }
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) state = mergeState(JSON.parse(saved));
+        } catch (e) {
+          storageHealthy = false;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          storageHealthy = true;
+        } catch (e) {
+          storageHealthy = false;
+        }
+        updateProgressUI();
+      }
+
+      function countCompletedExercises() {
+        let done = 0;
+        if (Object.keys(state.spotSolved).length === SPOT_QUESTIONS.length) done++;
+        if (Object.keys(state.bucketPlaced).length === BUCKET_CARDS.length) done++;
+        if (state.orderSolved) done++;
+        if (state.sim.solved) done++;
+        if (Object.keys(state.matchPairs).length === MATCH_ITEMS.length) done++;
+        if (Object.keys(state.rpgSolved).length === RPG_SCENARIOS.length) done++;
+        return done;
+      }
+
+      function updateProgressUI() {
+        const done = countCompletedExercises();
+        const pct = Math.round((done / 6) * 100);
+        document.getElementById("progress-pct").textContent = pct + "%";
+        document.getElementById("overall-badge").textContent = "已完成 " + done + " / 6 項演練";
+        const statusEl = document.getElementById("save-status");
+        if (storageHealthy) {
+          statusEl.textContent = "✓ 已自動存檔";
+          statusEl.className = "text-xs px-2 py-0.5 rounded bg-[var(--sage-soft)] text-[var(--sage)] font-semibold";
+        } else {
+          statusEl.textContent = "⚠ 本機存檔受限";
+          statusEl.className = "text-xs px-2 py-0.5 rounded bg-[var(--terracotta-soft)] text-[var(--terracotta)] font-semibold";
+        }
+        document.getElementById("annot-count").textContent = String(state.annotations.length);
+        document.getElementById("md-annot-count").textContent = String(state.annotations.length);
+      }
+
+      /* ==================== 2. NAVIGATION & THEME ==================== */
+      function applyTheme() {
+        document.documentElement.classList.toggle("dark-sketch", state.dark);
+        document.getElementById("theme-label").textContent = state.dark ? "☀️ 暖色紙" : "🌙 夜讀紙";
+        drawMatchLines();
+      }
+
+      window.goAct = function (num) {
+        state.act = num;
+        document.querySelectorAll(".act-panel").forEach((el, idx) => {
+          el.classList.toggle("hidden", idx + 1 !== num);
+        });
+        document.querySelectorAll(".nav-pill").forEach((btn) => {
+          const active = Number(btn.dataset.act) === num;
+          btn.classList.toggle("active", active);
+          if (active) btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        });
+        saveState();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (num === 4) setTimeout(drawMatchLines, 60);
+        if (num === 5) {
+          renderConceptMap();
+          updateMdPreview();
+        }
+      };
+
+      /* ==================== 3. ACT 1: SPOT-THE-FLAW ==================== */
+      const SPOT_QUESTIONS = [
+        {
+          id: "q1",
+          claim: "「既然 ChatGPT 讓每個人都能免費獲得高分創業點子，現在還沒去創業的人，肯定只是缺乏企業家基因或執行勇氣！」",
+          options: [
+            {
+              text: "破綻：把『點子』等同於『機會』，忽略了結構性「非機會」與模態奈特式不確定性（發現／創造觀的謬誤）。",
+              correct: true,
+              why: "✓ 完全命中！（pp. 699–700）Ramoglou 等人指出，發現觀與創造觀高估創意、低估不確定性，才會把沒創業的人貼上能力不足的標籤。從實現觀來看，許多理性經濟行為人選擇不創業，是因為他們懷疑支撐理想未來（A）的現實條件（C）根本不存在——這叫「非機會」，不是缺乏基因。"
+            },
+            {
+              text: "破綻：AI 產生的點子創意度遠低於人類專家，所以大家才不創業。",
+              correct: false,
+              why: "✗ 與論文實證相反！（p. 700）Si et al. (2024) 的實驗顯示，審查員評定 AI 產生的點子比人類專家「更具新穎性（more novel）」；真正的問題不是不夠有創意，而是「更不切實際（less realistic）」，偽陽性暴增。"
+            },
+            {
+              text: "破綻：只要導入精實創業『走出大樓測試』，就能零成本解決所有不確定性。",
+              correct: false,
+              why: "✗ 正好踩進論文批判的陷阱！（p. 702）作者明確指出，面對無限生成的 AI 點子，單純叫創業者「走出大樓試錯」既耗盡個人生計也浪費社會與環境資源，對永續發展而言是災難。"
+            }
+          ]
+        },
+        {
+          id: "q2",
+          claim: "「我們的 AI 顧問給這個新商業模式打了 95 分，還稱讚它極具顛覆性，代表它通過了客觀真實性考驗！」",
+          options: [
+            {
+              text: "破綻：AI 模型為了良好使用者體驗被調校得過度迎合，且缺乏 LeCun 所說的『世界模型』與常識，極易製造機會幻覺。",
+              correct: true,
+              why: "✓ 精準診斷！（p. 701）論文引用 Gigerenzer (2022)、LeCun (2022) 與 OpenAI (2023) 指出，GenAI 缺乏區分「可能、合理、不可能」的世界模型與常識，又傾向給予過度正面的迎合回饋，導致「偽陽性（機會幻覺）」大幅攀升。"
+            },
+            {
+              text: "破綻：AI 評分 95 分太保守了，應該改用機率統計模型算出精確的成功百分比。",
+              correct: false,
+              why: "✗ 落入奈特式確定性幻覺！（pp. 702–703）在高度新穎的創業情境下，根本不存在可供統計推論的完備母體，追求精確成功機率正是作者要擺脫的學院派枷鎖。"
+            },
+            {
+              text: "破綻：這只會造成個人虧錢，不會對社會或環境造成系統性影響。",
+              correct: false,
+              why: "✗ 低估了『大認識論挑戰』的宏觀代價！（pp. 701–702）作者引用 Baumol (1990) 與 Qin et al. (2022) 強調，大規模機會幻覺會引發嚴重的資源錯置與環境、社會不可持續後果。"
+            }
+          ]
+        },
+        {
+          id: "q3",
+          claim: "「既然實現觀承認我們事前永遠不可能集齊所有『機會拼圖』，那事前分析就毫無意義，乾脆全憑運氣擲骰子吧！」",
+          options: [
+            {
+              text: "破綻：這正是論文批判的『認識論宿命論』——無法獲得完美確定知識，不代表不能設計契合環境結構的理性決策規則。",
+              correct: true,
+              why: "✓ 一針見血！（pp. 702–704）作者坦承傳統奈特理論與實現觀都把知識門檻設得太高（完美統計或完整邏輯拼圖），才會滑向宿命論。解方是轉向 Gigerenzer 的生態理性：不追求確定性，而是用簡單透明的啟發式來有效導航。"
+            },
+            {
+              text: "破綻：只要蒐集夠多大數據，實現觀就能提前 100% 證實機會存在。",
+              correct: false,
+              why: "✗ 違背實現觀的核心前提！（p. 702）機會的知識問題是「成分式的」，而且未來具模態不確定性，事前永遠無法百分百證實機會存在（即使在 ECR 模型中，倖存點子也維持不可知論）。"
+            },
+            {
+              text: "破綻：我們應該回到 Kirzner 的發現觀，只讓天生有警覺性的人創業。",
+              correct: false,
+              why: "✗ 走回頭路！（p. 699）發現觀把不確定性相對化，靠神秘的「遠見閃光」繞過知識難題，無法解決 GenAI 時代人人都有海量點子的現實挑戰。"
+            }
+          ]
+        }
+      ];
+
+      function renderSpotFlaw() {
+        const wrap = document.getElementById("spot-flaw-list");
+        wrap.innerHTML = "";
+        SPOT_QUESTIONS.forEach((q, idx) => {
+          const solvedIdx = state.spotSolved[q.id];
+          const card = document.createElement("div");
+          card.className = "sketch-soft p-4 space-y-2.5";
+          card.innerHTML = `<div class="font-bold text-sm"><span class="text-[var(--terracotta)] mr-1">診斷 #${idx + 1}</span>${q.claim}</div>`;
+          const btnWrap = document.createElement("div");
+          btnWrap.className = "space-y-2";
+          const fb = document.createElement("div");
+          fb.className = "hidden p-3 rounded-lg text-xs sm:text-sm border mt-2";
+
+          q.options.forEach((opt, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sketch-btn w-full text-left justify-start font-normal text-xs sm:text-sm py-2.5 px-3";
+            btn.textContent = opt.text;
+            if (solvedIdx === oIdx) {
+              btn.classList.add("primary");
+            }
+            btn.addEventListener("click", () => {
+              fb.classList.remove("hidden");
+              fb.innerHTML = `<strong>h. 深度因果詳解：</strong>${opt.why}`;
+              if (opt.correct) {
+                fb.className = "p-3 rounded-lg text-xs sm:text-sm border mt-2 bg-[var(--sage-soft)] border-[var(--sage)]";
+                state.spotSolved[q.id] = oIdx;
+                saveState();
+                renderSpotFlaw();
+              } else {
+                fb.className = "p-3 rounded-lg text-xs sm:text-sm border mt-2 bg-[var(--terracotta-soft)] border-[var(--terracotta)]";
+              }
+            });
+            btnWrap.appendChild(btn);
+          });
+
+          if (typeof solvedIdx === "number") {
+            fb.classList.remove("hidden");
+            fb.className = "p-3 rounded-lg text-xs sm:text-sm border mt-2 bg-[var(--sage-soft)] border-[var(--sage)]";
+            fb.innerHTML = `<strong>h. 深度因果詳解：</strong>${q.options[solvedIdx].why}`;
+          }
+
+          card.appendChild(btnWrap);
+          card.appendChild(fb);
+          wrap.appendChild(card);
+        });
+
+        const allDone = Object.keys(state.spotSolved).length === SPOT_QUESTIONS.length;
+        document.getElementById("act1-stamp").classList.toggle("hidden", !allDone);
+      }
+
+      /* ==================== 4. ACT 2: DRAG + TAP BUCKETS ==================== */
+      const BUCKET_CARDS = [
+        {
+          id: "b1",
+          text: "Google Flu Trends 動用巨量搜尋數據，卻輸給只看最新一筆數據的『近因啟發式』",
+          target: "eco",
+          why: "（p. 704）這正是生態理性『少即是多』的經典實證：在動態開放的真實世界，簡單契合環境的啟發式往往勝過資料密集的機器學習最優化。"
+        },
+        {
+          id: "b2",
+          text: "西洋棋與圍棋規則封閉穩定，數學最優化可勝出；但創業環境開放複雜，需靠啟發式導航",
+          target: "eco",
+          why: "（p. 703）Gigerenzer 強調，封閉系統（棋局、實驗室）適合最優化，開放不確定世界（in the wild）則須仰賴環境契合的啟發式。"
+        },
+        {
+          id: "b3",
+          text: "在 Prompt 中明確區分『Elon Musk 式十年太空願景』與『生存型創業者的即時現金流需求』",
+          target: "expA",
+          why: "（p. 706）這屬於 ABC 模型的 A（Desirable Futures）：把創業者的主觀目標、利潤取向與時間視野餵給 AI，補足其缺乏前瞻導向的盲點。"
+        },
+        {
+          id: "b4",
+          text: "在提問前先界定團隊偏好的社會影響力與風險承受時間軸，避免 AI 吐出與自己無關的點子",
+          target: "expA",
+          why: "（p. 706）透過注入個體專屬的 A（理想未來狀態），能大幅降低 AI 點子的同質化，讓生成的點子貼近創業者真實情境。"
+        },
+        {
+          id: "b5",
+          text: "輸入特定論壇整理出的『尚未被滿足之市場痛點』，請 AI 構思如雲端 Freemium 般的新解方",
+          target: "expC",
+          why: "（pp. 706–707）這是拆解 ABC 模型中客觀條件 C 的第一條路徑：從既有未解痛點出發，引導 AI 生成多樣化的行動方案（B）。"
+        },
+        {
+          id: "b6",
+          text: "鎖定剛問世的『新興技術（如 GenAI 本身）』，請 AI 探索尚不明朗的跨產業價值應用案例",
+          target: "expC",
+          why: "（pp. 706–707）這是拆解客觀條件 C 的第二條路徑：當新技術出現但價值路徑未明時，藉由情境化 Prompt 激發大量差異化應用構想。"
+        }
+      ];
+
+      let selectedCardId = null;
+
+      function updateBucketHighlights() {
+        const banner = document.getElementById("bucket-banner");
+        banner.classList.toggle("hidden", !selectedCardId);
+        document.querySelectorAll(".drop-zone").forEach((z) => {
+          z.classList.toggle("ready-target", Boolean(selectedCardId));
+        });
+      }
+
+      function attemptPlaceCard(cardId, bucketKey) {
+        const card = BUCKET_CARDS.find((c) => c.id === cardId);
+        if (!card) return;
+        const fb = document.getElementById("bucket-feedback");
+        fb.classList.remove("hidden");
+
+        if (card.target === bucketKey) {
+          state.bucketPlaced[cardId] = bucketKey;
+          selectedCardId = null;
+          fb.className = "p-3.5 rounded-lg text-sm border bg-[var(--sage-soft)] border-[var(--sage)]";
+          fb.innerHTML = `<strong>✓ 歸類正確！h. 深度因果詳解：</strong>${card.why}`;
+          saveState();
+          renderBuckets();
+        } else {
+          selectedCardId = null;
+          fb.className = "p-3.5 rounded-lg text-sm border bg-[var(--terracotta-soft)] border-[var(--terracotta)]";
+          const hintMap = {
+            eco: "這張卡在討論『封閉最優化 vs. 真實世界啟發式』的理性標準喔！",
+            expA: "注意看它是在設定創業者的『主觀願景與時間視野（A）』，而不是外部條件或理性比較！",
+            expC: "它聚焦於外部客觀條件（C）：『未解市場痛點』或『新技術應用場景』！"
+          };
+          fb.innerHTML = `<strong>↺ 再試一次（零壓力）：</strong>${hintMap[card.target]}`;
+          renderBuckets();
+        }
+      }
+
+      function renderBuckets() {
+        const pool = document.getElementById("bucket-pool");
+        pool.innerHTML = "";
+        document.querySelectorAll(".drop-zone .bucket-items").forEach((el) => (el.innerHTML = ""));
+
+        BUCKET_CARDS.forEach((c) => {
+          const placed = state.bucketPlaced[c.id];
+          if (placed) {
+            const box = document.querySelector(`.drop-zone[data-bucket="${placed}"] .bucket-items`);
+            if (box) {
+              const chip = document.createElement("div");
+              chip.className = "p-2 rounded bg-[var(--paper-card)] border border-[var(--sage)] text-xs";
+              chip.innerHTML = `<span class="text-[var(--sage)] font-bold">✓</span> ${c.text}`;
+              box.appendChild(chip);
+            }
+          } else {
+            const el = document.createElement("div");
+            el.className = "drag-card text-xs sm:text-sm" + (selectedCardId === c.id ? " selected" : "");
+            el.setAttribute("draggable", "true");
+            el.textContent = c.text;
+            el.addEventListener("dragstart", (e) => {
+              selectedCardId = c.id;
+              e.dataTransfer.setData("text/plain", c.id);
+              updateBucketHighlights();
+            });
+            el.addEventListener("dragend", () => {
+              selectedCardId = null;
+              updateBucketHighlights();
+            });
+            el.addEventListener("click", () => {
+              selectedCardId = selectedCardId === c.id ? null : c.id;
+              renderBuckets();
+            });
+            pool.appendChild(el);
+          }
+        });
+
+        updateBucketHighlights();
+        const allDone = Object.keys(state.bucketPlaced).length === BUCKET_CARDS.length;
+        document.getElementById("act2-stamp").classList.toggle("hidden", !allDone);
+        if (allDone) {
+          pool.innerHTML = `<div class="col-span-full text-center text-sm font-bold text-[var(--sage)] py-2">🎉 6 張卡片全數歸位！你已掌握生態理性與 Expansion 的 ABC 情境化精髓。</div>`;
+        }
+      }
+
+      function initBucketZones() {
+        document.querySelectorAll(".drop-zone").forEach((zone) => {
+          const bKey = zone.dataset.bucket;
+          zone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            zone.classList.add("drag-over");
+          });
+          zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+          zone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            zone.classList.remove("drag-over");
+            const cid = e.dataTransfer.getData("text/plain") || selectedCardId;
+            if (cid) attemptPlaceCard(cid, bKey);
+          });
+          zone.addEventListener("click", () => {
+            if (selectedCardId) attemptPlaceCard(selectedCardId, bKey);
+          });
+        });
+      }
+
+      /* ==================== 5. ACT 3A: STEP ORDERING ==================== */
+      const ORDER_META = {
+        exp:   { title: "AI 情境化擴張", sub: "ABC 提示生成大量多樣點子" },
+        c_tmp: { title: "時間不可能過濾", sub: "檢視當前科技可行性（如達文西飛行器）" },
+        c_reg: { title: "區域不可能過濾", sub: "檢視法規、文化與制度禁忌（如狗肉餐廳）" },
+        c_ent: { title: "實體專屬過濾", sub: "檢視自身資源與競爭護城河（如 CUDA）" },
+        surv:  { title: "倖存高勝率池", sub: "統計上提高機會比率，進入實踐階段" }
+      };
+      const CORRECT_ORDER = ["exp", "c_tmp", "c_reg", "c_ent", "surv"];
+      let dragOrderIdx = null;
+
+      function renderOrderList() {
+        const list = document.getElementById("order-list");
+        list.innerHTML = "";
+        state.orderArr.forEach((key, idx) => {
+          const item = ORDER_META[key];
+          const card = document.createElement("div");
+          card.className = "drag-card flex flex-col justify-between gap-2 p-3";
+          card.setAttribute("draggable", "true");
+          card.innerHTML = `
+            <div>
+              <div class="text-[11px] font-mono font-bold text-[var(--slate)] mb-0.5">步驟 ${idx + 1}</div>
+              <div class="font-bold text-sm leading-snug">${item.title}</div>
+              <div class="text-xs text-[var(--ink-muted)] mt-1">${item.sub}</div>
+            </div>
+            <div class="flex items-center justify-end gap-1.5 pt-1 border-t border-[var(--line-pencil)]/60">
+              <button type="button" class="sketch-btn min-w-[34px] min-h-[34px] p-0 text-xs" data-dir="-1" ${idx === 0 ? "disabled" : ""} aria-label="往前移">
+                <span class="sm:hidden">↑</span><span class="hidden sm:inline">←</span>
+              </button>
+              <button type="button" class="sketch-btn min-w-[34px] min-h-[34px] p-0 text-xs" data-dir="1" ${idx === state.orderArr.length - 1 ? "disabled" : ""} aria-label="往後移">
+                <span class="sm:hidden">↓</span><span class="hidden sm:inline">→</span>
+              </button>
+            </div>
+          `;
+
+          card.querySelectorAll("button[data-dir]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const dir = Number(btn.dataset.dir);
+              const target = idx + dir;
+              if (target < 0 || target >= state.orderArr.length) return;
+              const tmp = state.orderArr[idx];
+              state.orderArr[idx] = state.orderArr[target];
+              state.orderArr[target] = tmp;
+              saveState();
+              renderOrderList();
+            });
+          });
+
+          card.addEventListener("dragstart", () => { dragOrderIdx = idx; });
+          card.addEventListener("dragover", (e) => { e.preventDefault(); });
+          card.addEventListener("drop", (e) => {
+            e.preventDefault();
+            if (dragOrderIdx === null || dragOrderIdx === idx) return;
+            const moved = state.orderArr.splice(dragOrderIdx, 1)[0];
+            state.orderArr.splice(idx, 0, moved);
+            dragOrderIdx = null;
+            saveState();
+            renderOrderList();
+          });
+
+          list.appendChild(card);
+        });
+
+        document.getElementById("act3a-stamp").classList.toggle("hidden", !state.orderSolved);
+      }
+
+      /* ==================== 6. ACT 3B: ECR SIMULATOR ==================== */
+      function updateSimulator(fromUser) {
+        const n = Number(document.getElementById("sim-n").value);
+        const ctx = Number(document.getElementById("sim-ctx").value); // %
+        const cut = Number(document.getElementById("sim-cut").value); // %
+
+        state.sim.n = n;
+        state.sim.ctx = ctx;
+        state.sim.cut = cut;
+
+        const p = ctx / 100;
+        const zeroProb = Math.pow(1 - p, n) * 100; // Poisson-like zero-opportunity risk
+        // Assume weak-link filter eliminates `cut`% of false positives, and accidentally drops a small fraction (0.2 * cut) of true opps
+        const rawTrue = n * p;
+        const rawFP = n * (1 - p);
+        const survTrue = rawTrue * (1 - 0.18 * (cut / 100));
+        const survFP = rawFP * (1 - cut / 100);
+        const totalSurv = survTrue + survFP;
+        const ratio = totalSurv > 0 ? (survTrue / totalSurv) * 100 : 0;
+
+        document.getElementById("sim-n-val").textContent = n + " 個";
+        document.getElementById("sim-ctx-val").textContent = (ctx <= 5 ? "低" : ctx <= 10 ? "中" : "高") + " (" + ctx + "%)";
+        document.getElementById("sim-cut-val").textContent = cut + "%";
+
+        document.getElementById("sim-zero").textContent = zeroProb < 0.1 ? "<0.1%" : zeroProb.toFixed(1) + "%";
+        document.getElementById("sim-true").textContent = survTrue.toFixed(1);
+        document.getElementById("sim-fp").textContent = survFP.toFixed(1);
+        document.getElementById("sim-ratio").textContent = ratio.toFixed(1) + "%";
+
+        const insight = document.getElementById("sim-insight");
+        if (ratio >= 40 && survTrue >= 1) {
+          if (fromUser) state.sim.solved = true;
+          insight.className = "p-3.5 rounded-lg text-sm bg-[var(--sage-soft)] border border-[var(--sage)]";
+          insight.innerHTML = `<strong>✓ 達標！h. 深度因果詳解（pp. 705–709, 712–713）：</strong>你看！當 AI 擴張（N=${n}）把「零機會風險」壓低到 ${zeroProb.toFixed(1)}%，再用 ABC 情境化拉升原始密度（${ctx}%）並啟動三層弱鏈過濾剔除 ${cut}% 偽陽性時，倖存池的真機會濃度躍升至 <strong>${ratio.toFixed(1)}%</strong>！這正印證論文主張：ECR 不提供 100% 確定性，卻能在統計上大幅改善機會／非機會比率。`;
+        } else if (cut < 70) {
+          insight.className = "p-3.5 rounded-lg text-sm bg-[var(--ochre-soft)] border border-[var(--ochre)]";
+          insight.innerHTML = `<strong>⚠️ 偽陽性仍淹沒決策池：</strong>即使你把 AI 點子數（N）拉高，只要弱鏈淘汰率（目前 ${cut}%）不夠強，倖存池裡還是塞滿 ${survFP.toFixed(1)} 個假機會！試著把「弱鏈樹淘汰率」拉高到 85%–95%，再搭配 ABC 情境化看看變化。`;
+        } else {
+          insight.className = "p-3.5 rounded-lg text-sm bg-[var(--slate-soft)] border border-[var(--slate)]";
+          insight.innerHTML = `<strong>💡 再微調一下：</strong>目前的濃度為 ${ratio.toFixed(1)}%，倖存真機會 ${survTrue.toFixed(1)} 個。試著同步提高「AI 擴張池總數 (N)」與「ABC 情境化程度」，達成「濃度 ≥ 40% 且至少保留 1 個真機會」！`;
+        }
+
+        document.getElementById("act3b-stamp").classList.toggle("hidden", !state.sim.solved);
+        if (fromUser) saveState();
+      }
+
+      /* ==================== 7. ACT 4A: SVG LINE MATCHING ==================== */
+      const MATCH_ITEMS = [
+        {
+          id: "m1",
+          left: "Vafa et al. (2024) 曼哈頓導航系統的『物理不可能立交橋』地圖",
+          rightId: "r1",
+          right: "AI 缺乏『世界模型』與演化常識，高預測表現不等於懂得何者真實可能",
+          color: "#6A8270",
+          badge: "配對 A",
+          why: "（p. 710）導航 AI 雖能報對路，內部表徵卻違背物理常理，證明缺乏世界模型的機器無法勝任現實濾鏡。"
+        },
+        {
+          id: "m2",
+          left: "諾貝爾獎得主 David Baker 點出蛋白質預測成功仰賴 Protein Data Bank (PDB)",
+          rightId: "r2",
+          right: "創業 GenAI 吃的是未經策展的網路雜訊，無法直接複製科學資料庫的 AI 奇蹟",
+          color: "#B67463",
+          badge: "配對 B",
+          why: "（p. 711）科學突破倚賴極度乾淨的 PDB 資料，但創業世界充滿雜訊與變動，資料品質形成硬限制。"
+        },
+        {
+          id: "m3",
+          left: "『烹飪（Cooking）』vs.『砌磚（Bricklaying）』與法規遊說的可塑性",
+          rightId: "r3",
+          right: "機會要素具湧現互動性且環境部分可塑，演算法原則上難以完全自動化鑑別",
+          color: "#61798A",
+          badge: "配對 C",
+          why: "（p. 711）就算資料完美，要素混合後的化學反應與人類能動性改寫法規的潛力，仍是 AI 無法算清的本體論難題。"
+        },
+        {
+          id: "m4",
+          left: "描述性 AI（輿情／競爭圖）＋ 符號推理財務規則 ＋ RLHF",
+          rightId: "r4",
+          right: "拒絕非此即彼：在人類領舞的收斂期中，AI 仍可擔任輔助鑑別的『雙人舞伴』",
+          color: "#877283",
+          badge: "配對 D",
+          why: "（p. 712）這正是編舞思維的精髓：AI 不僅能擴張創意，也能在收斂期透過數據與規則約束協助人類提高淘汰精準度。"
+        }
+      ];
+
+      // Fixed shuffled right order so it's a real puzzle
+      const RIGHT_ORDER = ["r3", "r1", "r4", "r2"];
+      let activeLeftId = null;
+
+      function renderMatch() {
+        const leftWrap = document.getElementById("match-left");
+        const rightWrap = document.getElementById("match-right");
+        leftWrap.innerHTML = "";
+        rightWrap.innerHTML = "";
+
+        MATCH_ITEMS.forEach((item) => {
+          const matched = Boolean(state.matchPairs[item.id]);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.leftId = item.id;
+          btn.className = "sketch-btn w-full text-left justify-between font-normal text-xs sm:text-sm py-2.5 px-3" +
+            (activeLeftId === item.id ? " danger" : matched ? " primary" : "");
+          btn.innerHTML = `<span>${item.left}</span>${matched ? `<span class="md:hidden shrink-0 text-[11px] font-bold px-1.5 py-0.5 rounded text-white" style="background:${item.color}">${item.badge}</span>` : ""}`;
+          btn.addEventListener("click", () => {
+            if (matched) return;
+            activeLeftId = activeLeftId === item.id ? null : item.id;
+            updateMatchBanner();
+            renderMatch();
+          });
+          leftWrap.appendChild(btn);
+        });
+
+        RIGHT_ORDER.forEach((rId) => {
+          const item = MATCH_ITEMS.find((m) => m.rightId === rId);
+          const matched = Boolean(state.matchPairs[item.id]);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.rightId = rId;
+          btn.className = "sketch-btn w-full text-left justify-between font-normal text-xs sm:text-sm py-2.5 px-3" +
+            (matched ? " primary" : activeLeftId ? " border-[var(--plum)]" : "");
+          btn.innerHTML = `<span>${item.right}</span>${matched ? `<span class="md:hidden shrink-0 text-[11px] font-bold px-1.5 py-0.5 rounded text-white" style="background:${item.color}">${item.badge}</span>` : ""}`;
+          btn.addEventListener("click", () => {
+            if (!activeLeftId || matched) return;
+            const chosen = MATCH_ITEMS.find((m) => m.id === activeLeftId);
+            const fb = document.getElementById("match-feedback");
+            fb.classList.remove("hidden");
+            if (chosen.rightId === rId) {
+              state.matchPairs[chosen.id] = rId;
+              activeLeftId = null;
+              fb.className = "p-3.5 rounded-lg text-sm border bg-[var(--sage-soft)] border-[var(--sage)]";
+              fb.innerHTML = `<strong>✓ 配對成功！h. 深度因果詳解：</strong>${chosen.why}`;
+              saveState();
+              renderMatch();
+            } else {
+              fb.className = "p-3.5 rounded-lg text-sm border bg-[var(--terracotta-soft)] border-[var(--terracotta)]";
+              fb.innerHTML = `<strong>↺ 還沒連對喔：</strong>再回想一下「${chosen.left.slice(0, 18)}…」在論文第四幕（pp. 710–712）究竟是用來證明哪一個論點？`;
+            }
+          });
+          rightWrap.appendChild(btn);
+        });
+
+        updateMatchBanner();
+        document.getElementById("act4a-stamp").classList.toggle("hidden", Object.keys(state.matchPairs).length !== MATCH_ITEMS.length);
+        setTimeout(drawMatchLines, 30);
+      }
+
+      function updateMatchBanner() {
+        const banner = document.getElementById("match-banner");
+        if (!activeLeftId) {
+          banner.classList.add("hidden");
+          return;
+        }
+        const item = MATCH_ITEMS.find((m) => m.id === activeLeftId);
+        banner.classList.remove("hidden");
+        banner.textContent = "👇 已選取：「" + item.left.slice(0, 26) + "…」，請點選右側（或下方）對應的理論洞見！";
+      }
+
+      function drawMatchLines() {
+        const svg = document.getElementById("match-svg");
+        const grid = document.getElementById("match-grid");
+        if (!svg || !grid || window.innerWidth < 768) return;
+        const svgRect = svg.getBoundingClientRect();
+        if (svgRect.width === 0) return;
+
+        svg.innerHTML = "";
+        Object.keys(state.matchPairs).forEach((lId) => {
+          const rId = state.matchPairs[lId];
+          const lEl = grid.querySelector(`[data-left-id="${lId}"]`);
+          const rEl = grid.querySelector(`[data-right-id="${rId}"]`);
+          const item = MATCH_ITEMS.find((m) => m.id === lId);
+          if (!lEl || !rEl || !item) return;
+
+          const lBox = lEl.getBoundingClientRect();
+          const rBox = rEl.getBoundingClientRect();
+          const x1 = 0;
+          const y1 = lBox.top + lBox.height / 2 - svgRect.top;
+          const x2 = svgRect.width;
+          const y2 = rBox.top + rBox.height / 2 - svgRect.top;
+          const cx = svgRect.width / 2;
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", item.color);
+          path.setAttribute("stroke-width", "2.6");
+          path.setAttribute("stroke-dasharray", "6 4");
+          svg.appendChild(path);
+        });
+      }
+
+      /* ==================== 8. ACT 4B: SCENARIO RPG ==================== */
+      const RPG_SCENARIOS = [
+        {
+          id: "rpg1",
+          title: "兩難情境 #1：全自動 AI 篩選委員會的誘惑",
+          desc: "你帶領一家新創加速器，今年收到 300 份由創業者用 GenAI 寫的提案。技術長提議：「我們直接串接最強 LLM 當自動評審，讓它把 300 份篩到剩 5 份就撥款，省下所有業師時間！」你該如何回應？",
+          options: [
+            {
+              text: "拒絕全自動淘汰；改由領域專家主導『時間→區域→實體』三層弱鏈淘汰，同時請 AI 用輿情檢索與財務符號規則當輔助舞伴。",
+              correct: true,
+              why: "✓ 完美實踐編舞思維！（pp. 710–712）LLM 缺乏世界模型、默會知識與烹飪式有機判斷，全自動篩選只會放行高分偽陽性；但也不必全面排斥 AI，讓描述性 AI 與符號推理輔助人類專家，才能兼顧效率與現實把關。"
+            },
+            {
+              text: "贊成技術長！既然 GAN 的鑑別器已經很成熟，只要換成最新模型就能自動淘汰所有非機會。",
+              correct: false,
+              why: "✗ 過度類比 GAN！（pp. 709–711）GAN 鑑別器在圖像像素空間有效，但創業機會涉及開放社會世界的烹飪式互動與可塑性，AI 無法取代人類現實濾鏡。"
+            },
+            {
+              text: "完全禁止團隊使用任何 AI 工具，回到純人類腦力激盪才最安全。",
+              correct: false,
+              why: "✗ 陷入『非此即彼』謬誤！（p. 712）作者明確警告不要把 AI 當成無用炒作；在擴張期善用 AI 的低成本量產與跨界連結，再搭配人類把關，才能形成更高階的混合智能。"
+            }
+          ]
+        },
+        {
+          id: "rpg2",
+          title: "兩難情境 #2：倖存點子該如何向投資人簡報？",
+          desc: "歷經三輪 ECR 擴張與三層弱鏈樹淘汰，你們從 120 個 AI 構想中留下 2 個倖存點子。共同創辦人興奮地說：「太棒了！我們去跟 VC 說這 2 個已經被 ECR 科學證明是 100% 必勝的真機會！」你的判斷是？",
+          options: [
+            {
+              text: "踩剎車！向投資人誠實說明：倖存代表『尚未發現致命缺口』、統計上勝率池大幅提升，但仍具不確定性，接下來成敗取決於實踐過程中的微決策與艱苦執行。",
+              correct: true,
+              why: "✓ 精準掌握論文認識論立場！（pp. 712–713）作者對倖存點子維持『不可知論』：並非不可能 ≠ 確定實現。ECR 的價值在於統計上改善機會／非機會比率，而信念形成只是第一步，真正的實現（Actualization）還需要後續無數日常微決策與努力，且機會比率會隨時間與競爭環境變動。"
+            },
+            {
+              text: "沒錯，通過三層快速節儉決策樹就等於克服了奈特式不確定性，保證獲利。",
+              correct: false,
+              why: "✗ 違背論文核心前提！（pp. 696, 712）ECR 尊重奈特式不確定性的硬邊界，從未宣稱能提供個案的 100% 確定性。"
+            },
+            {
+              text: "既然還是不能 100% 保證，代表 ECR 流程白做了，乾脆退回 120 個點子全部上線測試。",
+              correct: false,
+              why: "✗ 又跌回認識論宿命論！（pp. 702, 713）在資源有限與永續約束下，將機會濃度從 3% 提高到 50% 以上本身就具備巨大的經濟與社會價值。"
+            }
+          ]
+        }
+      ];
+
+      function renderRPG() {
+        const wrap = document.getElementById("rpg-list");
+        wrap.innerHTML = "";
+        RPG_SCENARIOS.forEach((sc) => {
+          const solvedIdx = state.rpgSolved[sc.id];
+          const card = document.createElement("div");
+          card.className = "sketch-soft p-4 space-y-2.5";
+          card.innerHTML = `<div class="font-bold text-sm text-[var(--terracotta)]">${sc.title}</div><p class="text-xs sm:text-sm">${sc.desc}</p>`;
+          const btnWrap = document.createElement("div");
+          btnWrap.className = "space-y-2";
+          const fb = document.createElement("div");
+          fb.className = "hidden p-3 rounded-lg text-xs sm:text-sm border mt-2";
+
+          sc.options.forEach((opt, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sketch-btn w-full text-left justify-start font-normal text-xs sm:text-sm py-2.5 px-3" +
+              (solvedIdx === oIdx ? " primary" : "");
+            btn.textContent = opt.text;
+            btn.addEventListener("click", () => {
+              fb.classList.remove("hidden");
+              fb.innerHTML = `<strong>h. 深度因果詳解：</strong>${opt.why}`;
+              if (opt.correct) {
+                fb.className = "p-3 rounded-lg text-xs sm:text-sm border mt-2 bg-[var(--sage-soft)] border-[var(--sage)]";
+                state.rpgSolved[sc.id] = oIdx;
+                saveState();
+                renderRPG();
+              } else {
+                fb.className = "p-3 rounded-lg text-xs sm:text-sm border mt-2 bg-[var(--terracotta-soft)] border-[var(--terracotta)]";
+              }
+            });
+            btnWrap.appendChild(btn);
+          });
+
+          if (typeof solvedIdx === "number") {
+            fb.classList.remove("hidden");
+            fb.className = "p-3 rounded-lg text-xs sm:text-sm border mt-2 bg-[var(--sage-soft)] border-[var(--sage)]";
+            fb.innerHTML = `<strong>h. 深度因果詳解：</strong>${sc.options[solvedIdx].why}`;
+          }
+
+          card.appendChild(btnWrap);
+          card.appendChild(fb);
+          wrap.appendChild(card);
+        });
+
+        document.getElementById("act4b-stamp").classList.toggle("hidden", Object.keys(state.rpgSolved).length !== RPG_SCENARIOS.length);
+      }
+
+      /* ==================== 9. ACT 5: INTERACTIVE SVG CONCEPT MAP ==================== */
+      const CM_NODES = [
+        {
+          id: "abc", x: 110, y: 70, label: "實現觀與 ABC 模型", color: "sage",
+          b: "「當存在一整套必要條件 (C)，使創業者能透過創意行動 (B) 實現理想未來 (A) 時，機會才存在。」（p. 698）",
+          c: "機會不是等著被撿的鑽石，也不是憑空變出來的；天時地利 (C) 加上你的行動 (B)，才能把願景 (A) 變真。",
+          d: "綜合並批判發現觀與創造觀，把焦點從『人有沒有天分』轉向『機會 vs. 非機會』。",
+          e: "缺少現實條件 (C) 的點子就是『非機會』，再努力也無法實現。",
+          f: "專案啟動前必畫 ABC 三欄檢核表，明確寫出依賴哪些外部條件 (C)。"
+        },
+        {
+          id: "gec", x: 320, y: 70, label: "大認識論挑戰", color: "terracotta",
+          b: "「GenAI 時代的奈特式不確定性轉化為大認識論挑戰，因為 (1) 偽陽性比率上升，(2) 不可持續創業風險加劇。」（p. 701）",
+          c: "AI 給的點子又多又會拍馬屁，但缺常識常產生幻覺，害大家把資金與地球資源澆在沒種子的土裡。",
+          d: "結合 Si et al. (2024) 實驗、LeCun 世界模型批判與社會永續成本分析。",
+          e: "瓶頸已從『缺創意』徹底翻轉為『如何過濾偽陽性』。",
+          f: "投資機構與政府補助應把審查重心從『提案新穎度』轉移至『假機會排除力』。"
+        },
+        {
+          id: "eco", x: 550, y: 70, label: "Gigerenzer 生態理性", color: "sage",
+          b: "「決策的理性取決於決策環境結構與決策結構的契合度……仰賴最少資訊與簡單透明的規則。」（p. 704）",
+          c: "不追求完美機率預測，而是挑一把最貼合叢林地形的簡單規則（如近因啟發式打敗 Google Flu Trends）。",
+          d: "為了打破奈特派與實現觀雙雙陷入的『認識論宿命論』，引進演化認識論典範。",
+          e: "不知道確定答案，不代表不知道怎麼理性做決定。",
+          f: "在高變動市場中，用 3 條透明檢核規則取代複雜的黑箱預測模型。"
+        },
+        {
+          id: "exp", x: 160, y: 205, label: "E：擴張期（量變生質變）", color: "ochre",
+          b: "「卜瓦松推論的直覺在於：『零機會』的機率會隨多加一個候選點子不成比例地大幅下降。」（p. 705）",
+          c: "AI 生點子幾乎免費，先撐大點子池當防漏保險，避免太早鎖定爛點子。",
+          d: "轉化 Simonton (1999) 與 Linus Pauling 洞見，發揮 GenAI 低成本變異優勢。",
+          e: "早期探索重在『擴大變異』，防止假陰性（漏掉金礦）。",
+          f: "產品與行銷腦力激盪時，強制先產出 50 個異質構想再進入討論。"
+        },
+        {
+          id: "var", x: 380, y: 205, label: "量中求異（ABC 提示）", color: "ochre",
+          b: "「透過提示工程注入 A（願景與時間視野）與 C（未解痛點／新技術應用），對抗 AI 原創性遞減。」（pp. 706–707）",
+          c: "別問籠統問題；把你的野心時間表加上具體市場痛點或新技術餵給 AI，才不會拿到罐頭點子。",
+          d: "回應 Doshi &amp; Hauser (2024) 揭露 GenAI 降低集體多樣性的實證風險。",
+          e: "AI 負責產量，人類的情境化提問負責保住多樣性。",
+          f: "建立企業專屬的『A+C 提示詞範本庫』，讓各部門用真實客戶痛點驅動 AI 發想。"
+        },
+        {
+          id: "weak", x: 640, y: 205, label: "C：弱鏈原則", color: "slate",
+          b: "「單一機會成分的缺席，本身就足以確認其為非機會——完美腎臟無法彌補衰竭心臟。」（p. 707）",
+          c: "創業是連乘題不是加總題；像 Theranos 只要『技術可行性』是 0，需求再大也是 0。",
+          d: "善用『證偽比證實容易』的認識論不對稱性，將成分式難題轉為淘汰利器。",
+          e: "放棄加權打分，改用一票否決制快速踢掉非機會。",
+          f: "在決策會議導入『事前驗屍』，先找致命零分項再談樂觀願景。"
+        },
+        {
+          id: "tree", x: 640, y: 340, label: "三層快速節儉樹", color: "slate",
+          b: "「依序過濾時間不可能（科技）、區域不可能（制度文化）與實體專屬不可能（資源護城河）。」（pp. 708–709）",
+          c: "三道省力濾網：先問時代做不做得到（達文西）→ 再問當地允不允許（狗肉餐廳）→ 最後問自己打不打得贏（CUDA）。",
+          d: "從第三人稱下探第一人稱機會，優先極小化偽陽性以守護永續資源。",
+          e: "把最硬的普遍限制放第一關，能用最少力氣砍掉最多假點子。",
+          f: "跨國併購或新事業評估直接建立三層 Gate-Review 淘汰流程。"
+        },
+        {
+          id: "real", x: 180, y: 340, label: "R：人類現實與烹飪比喻", color: "plum",
+          b: "「實現未來更像『烹飪』而非『砌磚』……AI 缺乏世界模型、默會知識與對環境可塑性的判斷。」（pp. 710–711）",
+          c: "Vafa 曼哈頓地圖證明 AI 沒常識；創業要素下鍋會起化學變化，法規有時也能靠遊說改寫，只有人類懂這套現場直覺。",
+          d: "結合 Vafa (2024)、Polanyi 默會知識與 David Baker 的 PDB 資料瓶頸論證。",
+          e: "在可預見的未來，收斂期的『現實裁判權』必須留在人類手中。",
+          f: "高風險領域（醫療、金融、策略）部署 AI 時，強制保留資深實務者的常識否決權。"
+        },
+        {
+          id: "dance", x: 410, y: 340, label: "ECR 編舞雙人舞", color: "plum",
+          b: "「拒絕非此即彼，以 GAN 式『對抗性雙人舞』整合人機智能，在統計上改善機會／非機會比率。」（pp. 711–714）",
+          c: "擴張期 AI 領舞、人給提示；收斂期人領舞、AI 用輿情與符號規則助陣。留下的點子雖不保證必勝，但勝率池已大幅淨化。",
+          d: "避免把 AI 當炒作或把人類當廢物兩種極端，打造可藉 RLHF 動態演化的適應架構。",
+          e: "最高階的競爭力不是『純人』或『純 AI』，而是精準編排每一步的人機共生。",
+          f: "把企業淘汰紀錄回饋給內部 AI（RLHF），打造越用越懂產業現實的混合決策引擎。"
+        }
+      ];
+
+      const CM_EDGES = [
+        ["abc", "gec"], ["gec", "eco"], ["eco", "exp"], ["eco", "weak"],
+        ["exp", "var"], ["abc", "var"], ["var", "weak"], ["weak", "tree"],
+        ["real", "dance"], ["tree", "dance"], ["var", "dance"], ["eco", "dance"]
+      ];
+
+      function renderConceptMap() {
+        const svg = document.getElementById("concept-map-svg");
+        svg.innerHTML = "";
+
+        const activeId = state.cmNode || "dance";
+        const connected = new Set([activeId]);
+        CM_EDGES.forEach(([a, b]) => {
+          if (a === activeId) connected.add(b);
+          if (b === activeId) connected.add(a);
+        });
+
+        const colorVar = (c) => `var(--${c})`;
+        const softVar = (c) => `var(--${c}-soft)`;
+
+        // Draw edges first
+        CM_EDGES.forEach(([aId, bId]) => {
+          const a = CM_NODES.find((n) => n.id === aId);
+          const b = CM_NODES.find((n) => n.id === bId);
+          const isHot = aId === activeId || bId === activeId;
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", a.x);
+          line.setAttribute("y1", a.y);
+          line.setAttribute("x2", b.x);
+          line.setAttribute("y2", b.y);
+          line.setAttribute("class", "cm-edge");
+          line.setAttribute("stroke", isHot ? "var(--terracotta)" : "var(--line-pencil)");
+          line.setAttribute("stroke-width", isHot ? "3" : "1.6");
+          line.setAttribute("stroke-dasharray", isHot ? "none" : "5 4");
+          line.setAttribute("opacity", isHot ? "1" : "0.55");
+          svg.appendChild(line);
+        });
+
+        // Draw nodes
+        CM_NODES.forEach((n) => {
+          const isActive = n.id === activeId;
+          const isRel = connected.has(n.id);
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("class", "cm-node");
+          g.setAttribute("transform", `translate(${n.x}, ${n.y})`);
+          g.style.opacity = isRel ? "1" : "0.58";
+
+          const w = 166;
+          const h = 44;
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x", -w / 2);
+          rect.setAttribute("y", -h / 2);
+          rect.setAttribute("width", w);
+          rect.setAttribute("height", h);
+          rect.setAttribute("rx", "12");
+          rect.setAttribute("fill", isActive ? softVar(n.color) : "var(--paper-card)");
+          rect.setAttribute("stroke", isActive ? colorVar(n.color) : "var(--line-ink)");
+          rect.setAttribute("stroke-width", isActive ? "3" : "1.6");
+
+          const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          text.setAttribute("text-anchor", "middle");
+          text.setAttribute("dy", "0.35em");
+          text.setAttribute("fill", "var(--ink-main)");
+          text.setAttribute("font-size", "12.5");
+          text.setAttribute("font-weight", isActive ? "800" : "600");
+          text.textContent = n.label;
+
+          g.appendChild(rect);
+          g.appendChild(text);
+          g.addEventListener("click", () => {
+            state.cmNode = n.id;
+            saveState();
+            renderConceptMap();
+          });
+          svg.appendChild(g);
+        });
+
+        // Detail panel
+        const cur = CM_NODES.find((n) => n.id === activeId) || CM_NODES[0];
+        document.getElementById("cm-active-tag").textContent = "目前選取：" + cur.label;
+        document.getElementById("cm-detail-box").innerHTML = `
+          <div class="font-hand text-lg font-bold mb-2">a. ${cur.label}</div>
+          <div class="facet-row b-quote"><strong>b. 原話解釋（原文中譯）：</strong>${cur.b}</div>
+          <div class="facet-row c-plain"><strong>c. 白話說明：</strong>${cur.c}</div>
+          <div class="facet-row d-derive"><strong>d. 背後推導與動機：</strong>${cur.d}</div>
+          <div class="facet-row e-core"><strong>e. 傳達的核心訊息：</strong>${cur.e}</div>
+          <div class="facet-row f-apply"><strong>f. 跨場景應用發想：</strong>${cur.f}</div>
+        `;
+      }
+
+      /* ==================== 10. ACT 5: MARKDOWN GENERATOR ==================== */
+      function buildMarkdown() {
+        const checked = new Set(Array.from(document.querySelectorAll(".md-opt:checked")).map((i) => i.value));
+        const parts = [];
+        parts.push("# Opportunity Search in the Era of GenAI — 深度學習速查表");
+        parts.push("> Ramoglou, S., Chandra, Y., & Jin, Q. (2026). *Journal of Management Studies*, 63(2), 695–721.\n");
+
+        if (checked.has("meta")) {
+          parts.push("## 1. 核心問題：大認識論挑戰（Grand Epistemological Challenge）");
+          parts.push("- **典範翻轉**：創業瓶頸已從「創意稀缺」轉為「模態奈特式不確定性（能否實現）」，焦點從「創業者 vs. 非創業者」轉向「機會 vs. 非機會」（pp. 698–699）。");
+          parts.push("- **雙重危機**：GenAI 缺乏世界模型與常識（LeCun, 2022; Gigerenzer, 2022）且過度迎合，造成 **(1) 偽陽性暴增** 與 **(2) 不可持續創業風險**（「在沒種子的土裡澆水」，pp. 701–702）。");
+          parts.push("- **破局關鍵**：跳脫奈特派與實現觀的「認識論宿命論」，引入 **Gerd Gigerenzer 生態理性**（環境契合、極少資訊、簡單透明規則，pp. 703–704）。\n");
+        }
+
+        if (checked.has("ecr")) {
+          parts.push("## 2. ECR 生態理性模型（Expansion · Contraction · Realism）");
+          parts.push("1. **E — 擴張期（AI 領舞、人類導航）**：運用「量變生質變（卜瓦松直覺）」防範假陰性，並以 ABC 模型（A 願景／時間視野 ＋ C 未解痛點／新技術應用）透過 Prompt Engineering 破除 AI 同質化（pp. 705–707）。");
+          parts.push("2. **C — 收斂期（人類領舞、AI 助陣）**：基於「弱鏈原則」（缺一必要成分即為非機會），依序執行三層快速節儉決策樹：**① 時間不可能（科技）→ ② 區域不可能（法規／文化）→ ③ 實體專屬不可能（資源／護城河）**，優先極小化偽陽性（pp. 707–709）。");
+          parts.push("3. **R — 現實主義（人機對抗雙人舞）**：因人類擁有演化現實濾鏡、默會知識，且創業如「烹飪」而非「砌磚」，收斂期須由人類把關（pp. 709–711）。\n");
+        }
+
+        if (checked.has("cases")) {
+          parts.push("## 3. 論文真實案例與實證速記");
+          parts.push("- **Si et al. (2024)**：AI 科學點子更具新穎性，但也更不切實際（pp. 700–701）。");
+          parts.push("- **Google Flu Trends vs. 近因啟發式**：單一最新數據點打敗大數據機器學習（p. 704）。");
+          parts.push("- **Theranos 一滴血檢測**：需求龐大卻缺技術可行性，標準的弱鏈非機會（p. 707）。");
+          parts.push("- **達文西飛行器 / 狗肉餐廳 / NVIDIA CUDA**：分別對應時間、區域、實體專屬不可能（pp. 708–709）。");
+          parts.push("- **Vafa et al. (2024) 曼哈頓地圖**：高準確率導航 AI 腦中竟是物理不可能的立交橋（p. 710）。");
+          parts.push("- **David Baker & Protein Data Bank (PDB)**：科學 AI 仰賴罕見乾淨資料庫，創業資料則充滿雜訊（p. 711）。\n");
+        }
+
+        if (checked.has("choreo")) {
+          parts.push("## 4. 編舞思維（Choreographic Thinking）實戰清單");
+          parts.push("- [ ] 擴張期先定義自身 A（目標／時間軸）與 C（痛點／新技術），再下 Prompt。");
+          parts.push("- [ ] 收斂期改用「一票否決」弱鏈樹，而非加權平均評分表。");
+          parts.push("- [ ] 讓 AI 在收斂期以描述性輿情、符號財務規則與 RLHF 輔助人類，而非全自動決策。");
+          parts.push("- [ ] 對倖存點子保持不可知論：統計勝率提升只是起點，真正成敗仍靠後續實踐（Actualization）。\n");
+        }
+
+        if (checked.has("annots")) {
+          parts.push("## 5. 🖍️ 我的反白重點與附註");
+          if (state.annotations.length === 0) {
+            parts.push("*(尚未新增任何反白附註；在內文選取文字即可建立)*\n");
+          } else {
+            state.annotations.forEach((a, i) => {
+              parts.push(`${i + 1}. **[第 ${a.act} 幕]** 「${a.quote}」`);
+              if (a.note) parts.push(`   - 筆記：${a.note}`);
+            });
+            parts.push("");
+          }
+        }
+        return parts.join("\n");
+      }
+
+      function updateMdPreview() {
+        const el = document.getElementById("md-preview");
+        if (el) el.value = buildMarkdown();
+      }
+
+      /* ==================== 11. HIGHLIGHT & ANNOTATION SYSTEM ==================== */
+      let pendingSelection = null; // { annotId, act, quote, range }
+      let editingAnnotId = null;
+      let chosenHlColor = "ochre";
+
+      function setHlColorUI(color) {
+        chosenHlColor = color;
+        document.querySelectorAll(".hl-color-btn").forEach((b) => {
+          b.style.transform = b.dataset.color === color ? "scale(1.22)" : "scale(1)";
+          b.style.boxShadow = b.dataset.color === color ? "0 0 0 2px var(--ink-main)" : "none";
+        });
+      }
+
+      function showHlPopover(x, y, quote, existingAnnot) {
+        const pop = document.getElementById("hl-popover");
+        const title = document.getElementById("hl-pop-title");
+        const qEl = document.getElementById("hl-pop-quote");
+        const noteEl = document.getElementById("hl-note-input");
+        const delBtn = document.getElementById("hl-delete-btn");
+
+        qEl.textContent = "「" + quote + "」";
+        if (existingAnnot) {
+          editingAnnotId = existingAnnot.id;
+          title.textContent = "✏️ 編輯反白與附註";
+          noteEl.value = existingAnnot.note || "";
+          setHlColorUI(existingAnnot.color || "ochre");
+          delBtn.classList.remove("hidden");
+        } else {
+          editingAnnotId = null;
+          title.textContent = "🖍️ 反白並加上附註";
+          noteEl.value = "";
+          setHlColorUI(chosenHlColor);
+          delBtn.classList.add("hidden");
+        }
+
+        pop.style.display = "block";
+        const pw = pop.offsetWidth || 300;
+        const ph = pop.offsetHeight || 200;
+        const left = Math.max(12, Math.min(window.innerWidth - pw - 12, x - pw / 2));
+        const top = y + ph + 16 < window.innerHeight ? y + 12 : Math.max(12, y - ph - 12);
+        pop.style.left = left + "px";
+        pop.style.top = top + "px";
+      }
+
+      function hideHlPopover() {
+        document.getElementById("hl-popover").style.display = "none";
+        pendingSelection = null;
+        editingAnnotId = null;
+      }
+
+      function unwrapAllMarks() {
+        document.querySelectorAll("mark.user-hl").forEach((mark) => {
+          const parent = mark.parentNode;
+          if (!parent) return;
+          while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+          parent.removeChild(mark);
+          parent.normalize();
+        });
+      }
+
+      function wrapQuoteInContainer(container, annot) {
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.parentElement && node.parentElement.closest("mark.user-hl")) continue;
+          nodes.push(node);
+        }
+        for (let i = 0; i < nodes.length; i++) {
+          const textNode = nodes[i];
+          const idx = textNode.nodeValue.indexOf(annot.quote);
+          if (idx !== -1) {
+            const range = document.createRange();
+            range.setStart(textNode, idx);
+            range.setEnd(textNode, idx + annot.quote.length);
+            const mark = document.createElement("mark");
+            mark.className = "user-hl hl-" + (annot.color || "ochre");
+            mark.dataset.hlId = annot.id;
+            mark.title = annot.note ? "附註：" + annot.note : "點擊編輯或刪除反白";
+            range.surroundContents(mark);
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function applyAllHighlights() {
+        unwrapAllMarks();
+        state.annotations.forEach((a) => {
+          const container = document.querySelector(`.annotatable[data-annot-id="${a.annotId}"]`);
+          if (container) wrapQuoteInContainer(container, a);
+        });
+        renderAnnotDrawer();
+        updateProgressUI();
+        if (state.act === 5) updateMdPreview();
+      }
+
+      function renderAnnotDrawer() {
+        const list = document.getElementById("annot-list");
+        if (!state.annotations.length) {
+          list.innerHTML = `<div class="text-center text-xs text-[var(--ink-muted)] py-8">目前還沒有反白附註。<br>在任何導讀或拆解卡內文拖選文字即可新增！</div>`;
+          return;
+        }
+        list.innerHTML = "";
+        state.annotations.forEach((a) => {
+          const card = document.createElement("div");
+          card.className = "sketch-soft p-3 space-y-1.5";
+          card.innerHTML = `
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold">第 ${a.act} 幕</span>
+              <span class="w-3.5 h-3.5 rounded-full inline-block border border-[var(--line-ink)]" style="background:var(--hl-${a.color})"></span>
+            </div>
+            <div class="text-xs italic border-l-2 border-[var(--line-ink)] pl-2">「${a.quote}」</div>
+            ${a.note ? `<div class="text-xs text-[var(--ink-main)] bg-[var(--paper-card)] p-2 rounded border border-[var(--line-pencil)]">${a.note}</div>` : ""}
+            <div class="flex justify-end gap-1.5 pt-1">
+              <button type="button" class="sketch-btn text-[11px] py-1 px-2 primary" data-jump="${a.id}">📍 定位</button>
+              <button type="button" class="sketch-btn text-[11px] py-1 px-2 danger" data-del="${a.id}">刪除</button>
+            </div>
+          `;
+          card.querySelector("[data-jump]").addEventListener("click", () => {
+            document.getElementById("annot-drawer").classList.add("hidden");
+            goAct(a.act);
+            setTimeout(() => {
+              const container = document.querySelector(`.annotatable[data-annot-id="${a.annotId}"]`);
+              const details = container ? container.closest("details") : null;
+              if (details) details.open = true;
+              const mark = document.querySelector(`mark.user-hl[data-hl-id="${a.id}"]`);
+              if (mark) {
+                mark.scrollIntoView({ behavior: "smooth", block: "center" });
+                mark.classList.add("hl-flash");
+                setTimeout(() => mark.classList.remove("hl-flash"), 1600);
+              }
+            }, 120);
+          });
+          card.querySelector("[data-del]").addEventListener("click", () => {
+            state.annotations = state.annotations.filter((x) => x.id !== a.id);
+            saveState();
+            applyAllHighlights();
+          });
+          list.appendChild(card);
+        });
+      }
+
+      function initAnnotationEvents() {
+        document.addEventListener("mouseup", handleSelection);
+        document.addEventListener("touchend", () => setTimeout(handleSelection, 120));
+
+        function handleSelection(e) {
+          if (e && e.target && e.target.closest("#hl-popover")) return;
+          const sel = window.getSelection();
+          if (!sel || sel.isCollapsed) return;
+          const quote = sel.toString().trim();
+          if (quote.length < 3 || quote.length > 260) return;
+
+          const range = sel.getRangeAt(0);
+          const common = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+          const container = common ? common.closest(".annotatable") : null;
+          if (!container) return;
+
+          const actEl = container.closest(".act-panel");
+          const actNum = actEl ? Number(actEl.id.replace("act-", "")) : state.act;
+          const rect = range.getBoundingClientRect();
+          pendingSelection = { annotId: container.dataset.annotId, act: actNum, quote };
+          showHlPopover(rect.left + rect.width / 2, rect.bottom, quote, null);
+        }
+
+        document.addEventListener("click", (e) => {
+          const mark = e.target.closest("mark.user-hl");
+          if (mark) {
+            e.stopPropagation();
+            const found = state.annotations.find((a) => a.id === mark.dataset.hlId);
+            if (found) {
+              const rect = mark.getBoundingClientRect();
+              showHlPopover(rect.left + rect.width / 2, rect.bottom, found.quote, found);
+            }
+            return;
+          }
+          if (!e.target.closest("#hl-popover")) hideHlPopover();
+        });
+
+        document.querySelectorAll(".hl-color-btn").forEach((btn) => {
+          btn.addEventListener("click", () => setHlColorUI(btn.dataset.color));
+        });
+
+        document.getElementById("hl-pop-close").addEventListener("click", hideHlPopover);
+
+        document.getElementById("hl-save-btn").addEventListener("click", () => {
+          const note = document.getElementById("hl-note-input").value.trim();
+          if (editingAnnotId) {
+            const target = state.annotations.find((a) => a.id === editingAnnotId);
+            if (target) {
+              target.color = chosenHlColor;
+              target.note = note;
+            }
+          } else if (pendingSelection) {
+            state.annotations.push({
+              id: "hl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+              act: pendingSelection.act,
+              annotId: pendingSelection.annotId,
+              quote: pendingSelection.quote,
+              color: chosenHlColor,
+              note
+            });
+          }
+          window.getSelection().removeAllRanges();
+          hideHlPopover();
+          saveState();
+          applyAllHighlights();
+        });
+
+        document.getElementById("hl-delete-btn").addEventListener("click", () => {
+          if (editingAnnotId) {
+            state.annotations = state.annotations.filter((a) => a.id !== editingAnnotId);
+            hideHlPopover();
+            saveState();
+            applyAllHighlights();
+          }
+        });
+      }
+
+      /* ==================== 12. WIRE ALL EVENTS & BOOT ==================== */
+      function initEvents() {
+        document.querySelectorAll(".nav-pill").forEach((btn) => {
+          btn.addEventListener("click", () => goAct(Number(btn.dataset.act)));
+        });
+
+        document.getElementById("btn-theme").addEventListener("click", () => {
+          state.dark = !state.dark;
+          applyTheme();
+          saveState();
+        });
+
+        // Progress popover
+        const progBtn = document.getElementById("btn-progress");
+        const progPop = document.getElementById("progress-popover");
+        progBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          progPop.classList.toggle("hidden");
+        });
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest("#progress-popover") && !e.target.closest("#btn-progress")) {
+            progPop.classList.add("hidden");
+          }
+        });
+
+        const showProgToast = (msg) => {
+          const t = document.getElementById("progress-toast");
+          t.textContent = msg;
+          t.classList.remove("hidden");
+          setTimeout(() => t.classList.add("hidden"), 2500);
+        };
+
+        document.getElementById("btn-copy-hash").addEventListener("click", async () => {
+          const hash = "#s=" + encodeStateToBase64(state);
+          history.replaceState(null, "", hash);
+          try {
+            await navigator.clipboard.writeText(location.href);
+            showProgToast("✓ 已複製含進度與附註的專屬連結！");
+          } catch (e) {
+            showProgToast("✓ 已更新網址列 Hash，可直接複製網址！");
+          }
+        });
+
+        document.getElementById("btn-export-json").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "ramoglou_2026_progress.json";
+          a.click();
+          showProgToast("✓ 已下載進度檔！");
+        });
+
+        document.getElementById("input-import-json").addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              state = mergeState(JSON.parse(reader.result));
+              saveState();
+              hydrateAll();
+              showProgToast("✓ 已成功載入進度檔！");
+            } catch (err) {
+              showProgToast("⚠ JSON 格式無效");
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById("btn-reset-all").addEventListener("click", () => {
+          if (!confirm("確定要重置所有演練進度與反白附註嗎？此操作無法復原。")) return;
+          state = createDefaultState();
+          history.replaceState(null, "", location.pathname + location.search);
+          saveState();
+          hydrateAll();
+          showProgToast("↺ 已重置為初始狀態");
+        });
+
+        // Annotation Drawer
+        document.getElementById("btn-annot-drawer").addEventListener("click", () => {
+          document.getElementById("annot-drawer").classList.toggle("hidden");
+        });
+        document.getElementById("btn-close-drawer").addEventListener("click", () => {
+          document.getElementById("annot-drawer").classList.add("hidden");
+        });
+
+        // Order check & shuffle
+        document.getElementById("btn-check-order").addEventListener("click", () => {
+          const fb = document.getElementById("order-feedback");
+          fb.classList.remove("hidden");
+          const ok = state.orderArr.every((k, i) => k === CORRECT_ORDER[i]);
+          if (ok) {
+            state.orderSolved = true;
+            fb.className = "p-3.5 rounded-lg text-sm border bg-[var(--sage-soft)] border-[var(--sage)]";
+            fb.innerHTML = "<strong>✓ 順序完全正確！h. 深度因果詳解（pp. 708–709）：</strong>先由 AI 擴張生成多樣池 → 第一刀先砍『時間／科技不可能』（沒過後面全免談，最省力）→ 第二刀砍『區域文化與法規不可能』→ 第三刀砍『自身實體能力不可能』→ 最後留下統計勝率更高的倖存池！";
+            saveState();
+            renderOrderList();
+          } else {
+            fb.className = "p-3.5 rounded-lg text-sm border bg-[var(--terracotta-soft)] border-[var(--terracotta)]";
+            fb.innerHTML = "<strong>↺ 順序還差一點：</strong>請遵循『先擴張 → 再由最普遍的硬限制（時間科技）→ 區域制度 → 最私人的實體能力 → 最後留下倖存池』的省力淘汰邏輯！";
+          }
+        });
+
+        document.getElementById("btn-shuffle-order").addEventListener("click", () => {
+          state.orderArr = ["c_reg", "exp", "surv", "c_ent", "c_tmp"];
+          state.orderSolved = false;
+          document.getElementById("order-feedback").classList.add("hidden");
+          saveState();
+          renderOrderList();
+        });
+
+        // Simulator sliders
+        ["sim-n", "sim-ctx", "sim-cut"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", () => updateSimulator(true));
+        });
+
+        // Markdown generator
+        document.querySelectorAll(".md-opt").forEach((cb) => {
+          cb.addEventListener("change", updateMdPreview);
+        });
+        const showMdToast = (msg) => {
+          const t = document.getElementById("md-toast");
+          t.textContent = msg;
+          t.classList.remove("hidden");
+          setTimeout(() => t.classList.add("hidden"), 2400);
+        };
+        document.getElementById("btn-copy-md").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(buildMarkdown());
+            showMdToast("✓ 已複製 Markdown！");
+          } catch (e) {
+            showMdToast("⚠ 請手動選取下方文字框複製");
+          }
+        });
+        document.getElementById("btn-download-md").addEventListener("click", () => {
+          const blob = new Blob([buildMarkdown()], { type: "text/markdown;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "Ramoglou_2026_ECR_CheatSheet.md";
+          a.click();
+          showMdToast("✓ 已下載 .md 檔案！");
+        });
+        document.getElementById("btn-print-pdf").addEventListener("click", () => window.print());
+
+        window.addEventListener("resize", drawMatchLines);
+      }
+
+      function hydrateAll() {
+        applyTheme();
+        document.getElementById("sim-n").value = state.sim.n;
+        document.getElementById("sim-ctx").value = state.sim.ctx;
+        document.getElementById("sim-cut").value = state.sim.cut;
+        renderSpotFlaw();
+        renderBuckets();
+        renderOrderList();
+        updateSimulator(false);
+        renderMatch();
+        renderRPG();
+        renderConceptMap();
+        applyAllHighlights();
+        goAct(state.act);
+      }
+
+      loadState();
+      initBucketZones();
+      initAnnotationEvents();
+      initEvents();
+      hydrateAll();
+    })();
+  </script>
+<!-- Auto-injected Portal Home Link -->
+<style data-portal-home-style="true">
+  .portal-home-fab {
+    position: fixed; left: 18px; bottom: 18px; z-index: 9998;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; background: #fcfbf7; color: #35322d;
+    border: 2px solid #4a453e; border-radius: 999px;
+    font-family: "LXGW WenKai TC", "Noto Sans TC", sans-serif;
+    font-size: 13.5px; font-weight: 700; text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(53,50,45,0.22); transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .portal-home-fab:hover { background: #35322d; color: #fcfbf7; transform: translate(-1px, -1px); }
+  @media print { .portal-home-fab { display: none !important; } }
+</style>
+<a class="portal-home-fab" data-portal-home-injected="true" href="../../" title="返回總目錄">🏠 返回總目錄</a>
+</body>
+</html>
