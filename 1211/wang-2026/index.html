@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI × 精實創業：為何多數企業買了 AI 卻創不了新？｜Wang &amp; Wu (2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper-bg: #F6F3EB;
+      --paper-card: #FCFBF7;
+      --paper-tint: #EFECE2;
+      --ink-main: #35322D;
+      --ink-muted: #645F57;
+      --ink-light: #928B80;
+      --line-pencil: #CFC8B8;
+      --line-ink: #4A453E;
+      --sage: #6A8270;        --sage-soft: #E4ECE5;
+      --terracotta: #B67463;  --terracotta-soft: #F4E5E0;
+      --slate: #61798A;       --slate-soft: #E2EAF0;
+      --ochre: #BC9C5E;       --ochre-soft: #F4ECD7;
+      --plum: #877283;        --plum-soft: #ECE5EB;
+      --hl-ochre: rgba(214, 185, 126, 0.45);
+      --hl-sage: rgba(142, 166, 148, 0.42);
+      --hl-terracotta: rgba(209, 142, 125, 0.42);
+      --hl-slate: rgba(137, 163, 184, 0.42);
+    }
+
+    html.dark-sketch {
+      --paper-bg: #22211E;    --paper-card: #2B2925;  --paper-tint: #35322C;
+      --ink-main: #EAE4D7;    --ink-muted: #BEB7A9;   --ink-light: #8D867A;
+      --line-pencil: #4E4A42; --line-ink: #A8A090;
+      --sage: #8EA694;        --sage-soft: #2A362D;
+      --terracotta: #D18E7D;  --terracotta-soft: #3E2B26;
+      --slate: #89A3B8;       --slate-soft: #26333D;
+      --ochre: #D6B97E;       --ochre-soft: #3C3423;
+      --plum: #B099AC;        --plum-soft: #372D36;
+      --hl-ochre: rgba(214, 185, 126, 0.32);
+      --hl-sage: rgba(142, 166, 148, 0.30);
+      --hl-terracotta: rgba(209, 142, 125, 0.30);
+      --hl-slate: rgba(137, 163, 184, 0.30);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.78;
+      background-image:
+        radial-gradient(var(--line-pencil) 0.75px, transparent 0.75px),
+        linear-gradient(to bottom, transparent 31px, rgba(160, 152, 136, 0.09) 32px);
+      background-size: 24px 24px, 100% 32px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-hand {
+      font-family: "Kaiti TC", "DFKai-SB", "BiauKai", "Noto Serif TC", Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    .sketch-card {
+      background: var(--paper-card);
+      border: 1.8px solid var(--line-ink);
+      border-radius: 22px 6px 18px 8px / 7px 20px 6px 22px;
+      box-shadow: 3px 4px 0px rgba(53, 50, 45, 0.11);
+      position: relative;
+    }
+    html.dark-sketch .sketch-card {
+      box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.36);
+    }
+
+    .sketch-soft {
+      background: var(--paper-tint);
+      border: 1.5px dashed var(--line-pencil);
+      border-radius: 14px 8px 16px 6px / 8px 14px 6px 16px;
+    }
+
+    .sketch-btn {
+      background: var(--paper-card);
+      color: var(--ink-main);
+      border: 1.6px solid var(--line-ink);
+      border-radius: 14px 5px 12px 6px / 6px 12px 5px 14px;
+      box-shadow: 2px 2.5px 0px rgba(53, 50, 45, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .sketch-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3.5px 0px rgba(53, 50, 45, 0.18); }
+    .sketch-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px rgba(53, 50, 45, 0.12); }
+
+    .sketch-btn-primary {
+      background: var(--sage);
+      color: #FCFBF7;
+      border-color: var(--line-ink);
+    }
+    html.dark-sketch .sketch-btn-primary { color: #1C1B18; font-weight: 600; }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 24px;
+      width: 96px;
+      height: 22px;
+      background: var(--ochre-soft);
+      border: 1px solid var(--line-pencil);
+      opacity: 0.88;
+      transform: rotate(-2.2deg);
+      pointer-events: none;
+    }
+
+    .ink-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border: 2px solid var(--sage);
+      color: var(--sage);
+      border-radius: 8px 4px 10px 5px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      transform: rotate(-2deg);
+      background: var(--sage-soft);
+    }
+
+    .term {
+      background: var(--ochre-soft);
+      color: var(--ink-main);
+      padding: 0 5px;
+      border-radius: 5px;
+      border-bottom: 1.5px dotted var(--ochre);
+      font-weight: 600;
+    }
+    .term-sage { background: var(--sage-soft); border-bottom-color: var(--sage); }
+    .term-slate { background: var(--slate-soft); border-bottom-color: var(--slate); }
+    .term-terra { background: var(--terracotta-soft); border-bottom-color: var(--terracotta); }
+
+    #chapter-nav {
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    #chapter-nav::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      white-space: nowrap;
+      border: 1.5px solid var(--line-pencil);
+      background: var(--paper-card);
+      color: var(--ink-muted);
+      border-radius: 14px 6px 12px 7px;
+      padding: 6px 13px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      touch-action: manipulation;
+    }
+    .nav-pill.active {
+      background: var(--ink-main);
+      color: var(--paper-card);
+      border-color: var(--ink-main);
+      font-weight: 600;
+    }
+
+    /* Collapsible 6-Facet Cards */
+    .facet-toggle summary {
+      list-style: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .facet-toggle summary::-webkit-details-marker { display: none; }
+    .facet-toggle[open] .facet-chevron { transform: rotate(90deg); }
+    .facet-chevron { transition: transform 0.2s ease; display: inline-block; }
+
+    /* Drag & Tap-to-Place */
+    .drag-card, .drop-zone { touch-action: manipulation; }
+    .drag-card {
+      background: var(--paper-card);
+      border: 1.6px solid var(--line-ink);
+      border-radius: 12px 5px 14px 6px;
+      padding: 10px 12px;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .drag-card.selected-card {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(182, 116, 99, 0.25);
+    }
+    .drop-zone {
+      border: 2px dashed var(--line-pencil);
+      border-radius: 16px 8px 18px 6px;
+      background: var(--paper-tint);
+      min-height: 140px;
+      transition: all 0.18s ease;
+    }
+    .drop-zone.ready-target {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      box-shadow: 0 0 0 3px rgba(182, 116, 99, 0.22);
+      cursor: pointer;
+    }
+    .drop-zone.drag-over {
+      border-style: solid;
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake-anim { animation: shake 0.32s ease; }
+
+    /* Range sliders */
+    input[type="range"].sketch-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--line-pencil);
+      outline: none;
+    }
+    input[type="range"].sketch-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--sage);
+      border: 2px solid var(--line-ink);
+      cursor: pointer;
+    }
+    @media (pointer: coarse) {
+      input[type="range"].sketch-range::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    /* Highlight & Annotation System */
+    mark.user-hl {
+      border-radius: 4px;
+      padding: 1px 2px;
+      cursor: pointer;
+      color: inherit;
+      transition: filter 0.15s ease;
+    }
+    mark.user-hl:hover { filter: brightness(0.94); }
+    mark.user-hl[data-color="ochre"] { background: var(--hl-ochre); border-bottom: 2px solid var(--ochre); }
+    mark.user-hl[data-color="sage"] { background: var(--hl-sage); border-bottom: 2px solid var(--sage); }
+    mark.user-hl[data-color="terracotta"] { background: var(--hl-terracotta); border-bottom: 2px solid var(--terracotta); }
+    mark.user-hl[data-color="slate"] { background: var(--hl-slate); border-bottom: 2px solid var(--slate); }
+    mark.user-hl.hl-pulse {
+      outline: 3px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    .hl-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1.8px solid var(--line-ink); cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .hl-dot:hover { transform: scale(1.12); }
+
+    /* Concept Map Nodes */
+    .cm-node { cursor: pointer; transition: opacity 0.2s ease; }
+    .cm-node rect { transition: fill 0.2s ease, stroke-width 0.2s ease; }
+    .cm-edge { transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease; }
+
+    /* Print Styling */
+    @media print {
+      header, .no-print, #hl-toolbar, #notes-drawer, #progress-popover { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .act-section { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--line-pencil)] bg-[var(--paper-bg)]/95 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="text-[11px] uppercase tracking-wider text-[var(--ink-light)] font-semibold truncate">
+          Management Science (2026) · Wang &amp; Wu · pp. 756–782
+        </div>
+        <h1 class="font-hand text-base sm:text-lg font-bold truncate">
+          AI × 精實創業：為何多數企業買了 AI 卻創不了新？
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-theme" type="button" class="sketch-btn px-2.5 py-1.5 text-xs sm:text-sm" title="切換暖色紙 / 夜讀紙">
+          <span id="theme-label">🌙 夜讀紙</span>
+        </button>
+        <button id="btn-notes" type="button" class="sketch-btn px-2.5 py-1.5 text-xs sm:text-sm">
+          🖍️ 附註 (<span id="notes-count">0</span>)
+        </button>
+        <div class="relative">
+          <button id="btn-progress" type="button" class="sketch-btn px-2.5 py-1.5 text-xs sm:text-sm">
+            💾 進度 <span id="progress-badge" class="font-bold text-[var(--sage)]">0/4</span>
+          </button>
+          <!-- Progress Popover -->
+          <div id="progress-popover" class="hidden absolute right-0 mt-2 w-72 sketch-card p-3.5 z-50 text-sm">
+            <div class="flex items-center justify-between mb-2 pb-2 border-b border-[var(--line-pencil)]">
+              <span class="font-hand font-bold">學習進度與附註存檔</span>
+              <span id="storage-status" class="text-xs text-[var(--sage)] font-semibold">✓ 已自動存檔</span>
+            </div>
+            <div class="text-xs text-[var(--ink-muted)] mb-3">
+              進度與所有螢光筆附註會自動綁定此頁路徑，與同網域其他簡報互不覆蓋。
+            </div>
+            <div class="grid gap-2">
+              <button id="btn-copy-hash" type="button" class="sketch-btn px-3 py-1.5 text-xs text-left">🔗 複製含進度的連結</button>
+              <button id="btn-export-json" type="button" class="sketch-btn px-3 py-1.5 text-xs text-left">⬇️ 匯出進度檔 (.json)</button>
+              <label class="sketch-btn px-3 py-1.5 text-xs text-left cursor-pointer block">
+                ⬆️ 載入進度檔 (.json)
+                <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+              <button id="btn-reset-all" type="button" class="sketch-btn px-3 py-1.5 text-xs text-left text-[var(--terracotta)]">↺ 重置全部進度與附註</button>
+            </div>
+            <div id="progress-msg" class="text-xs mt-2 text-[var(--sage)] min-h-[16px]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter Navigation -->
+    <nav id="chapter-nav" class="max-w-5xl mx-auto px-3 sm:px-5 pb-2.5 flex items-center gap-2 overflow-x-auto">
+      <button type="button" class="nav-pill active" data-act="0">第一幕｜AI 投資悖論</button>
+      <button type="button" class="nav-pill" data-act="1">第二幕｜2×2 黃金配對</button>
+      <button type="button" class="nav-pill" data-act="2">第三幕｜因果推論防線</button>
+      <button type="button" class="nav-pill" data-act="3">第四幕｜速度、品質與動盪</button>
+      <button type="button" class="nav-pill" data-act="4">第五幕｜終極總結與速查表</button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-6 space-y-6">
+
+    <!-- Tip Banner for Highlighting -->
+    <div class="sketch-soft px-3.5 py-2 text-xs text-[var(--ink-muted)] flex flex-wrap items-center justify-between gap-2 no-print">
+      <span>💡 <strong>手繪筆記提示</strong>：在任一導讀段落反白選取文字，即可彈出 4 色螢光筆並寫下附註；所有附註都能納入終幕 Markdown 速查表。</span>
+      <span id="global-progress-text" class="font-semibold text-[var(--sage)]">已完成 0 / 4 幕演練</span>
+    </div>
+
+    <!-- ==================== ACT 1 ==================== -->
+    <section id="act-0" class="act-section space-y-6">
+      <!-- Beat 1: Opening Bridge -->
+      <div class="sketch-soft p-3.5 border-l-4 border-l-[var(--ochre)] text-sm">
+        <span class="font-bold text-[var(--ochre)]">📍 序幕切入｜</span>
+        為什麼同樣投入大筆預算導入 AI，中國茶飲新創<strong>元氣森林（Genki Forest）</strong>靠它挖出「無糖氣泡水」百億商機，卻有大批新創買了 AI 後創新產出不增反降？讓我們走進 Wang &amp; Wu (2026) 追蹤 <strong>1,800 家中國新創（2011–2020）</strong> 的十年實證現場。
+      </div>
+
+      <!-- Beat 2: Narrative + 6-Facet Cards -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--sage-soft)] text-[var(--sage)]">第一幕 · 先學導讀</span>
+          <span class="text-xs text-[var(--ink-light)]">引用範圍：pp. 756–759, 767–769 · Fig. 3 · Table 3–4</span>
+        </div>
+
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">
+          單買 AI 竟會拖累創新？元氣森林與 1,800 家新創揭開的互補真相
+        </h2>
+
+        <div class="annotatable space-y-3.5 text-[15px] sm:text-base" data-section="act1-prose">
+          <p>
+            2010 年代中期，起初專注於茶飲的中國新創<strong>元氣森林（Genki Forest）</strong>面臨激烈紅海競爭。他們運用 AI 分析各大社群平台的海量消費者貼文，意外偵測到中國年輕人對「糖分、糖尿病與肥胖」的高度焦慮，進而推出主打零糖的氣泡水，成為現象級爆款（p. 756–757）。同一時期，<strong>Airbnb</strong> 則用 AI 將手繪草圖直接轉譯為程式碼，大幅加速產品迭代（p. 757）。
+          </p>
+          <p>
+            然而，當 Wharton 商學院教授 Lynn Wu 與 UT Dallas 教授 Xiaoning Wang 收集 <strong>2011–2020 年間 1,800 家中國新創</strong>（包含 600 家軟體公司與 1,200 家實體產品公司，共 10,641 筆公司-年觀察值）並搭配事件研究（Event Study）追蹤後，卻發現一個震撼的悖論：<strong>光靠導入 AI 遠遠不夠</strong>！
+          </p>
+          <p>
+            原因出在 AI 的<span class="term term-terra">黑箱本質（Black Box Nature）</span>與<span class="term">資料稀缺悖論</span>：一個點子越具創新性，歷史上可靠的資料就越稀少（Thomke 2020；p. 759）。當輸入資料稀疏或帶有偏誤時，演算法就會陷入<span class="term term-terra">不良學習（Poor Learning）</span>，反而放大資訊扭曲、誤導產品決策。此時，源自豐田精實生產的<span class="term term-sage">精實創業法（Lean Startup Method, LSM）</span>成為不可或缺的組織互補——AI 擅長從「既有資料」預測與發想，而 LSM 則透過原型試產與市場實驗「主動創造第一手真實資料」，替 AI 校準目標與驗證假設（p. 759）。
+          </p>
+          <p>
+            實證結果極為驚人（Table 4，p. 769）：整體而言，AI 能力每增加 1 個標準差，軟體新創隔年多產出約 <strong>0.6 件首發軟體著作權</strong>與 <strong>0.4 件迭代軟著</strong>，實體新創則多出約 <strong>2.5 件首發商標</strong>與 <strong>2 件迭代商標</strong>（Table 3，p. 767）。但一旦拆解出交互作用項（<code>AI × LSM</code>），<strong>「只買 AI、不做 LSM」的單獨係數竟然轉為顯著負值</strong>（軟體 -2.694***、實體 -22.85***，Table 4；實體企業在 Fig. 3 事件研究中也呈現負衝擊）！相反地，當企業同時具備高於均值 1 個標準差的 LSM 時，AI 投資能帶來 <strong>+20% 的產品產出（+1.8 件軟著）</strong>，並讓平均 180 天的開發週期<strong>大幅縮短 45 天（-25%）</strong>。
+          </p>
+        </div>
+
+        <!-- 6-Facet Deep-Dive Cards -->
+        <div class="space-y-3 pt-2">
+          <details class="facet-toggle sketch-soft p-3.5" open>
+            <summary class="flex items-center justify-between gap-2 font-bold text-sm sm:text-base">
+              <span><span class="facet-chevron mr-1.5">▶</span>🔎 六維拆解卡 1：AI 的黑箱本質與「不良學習（Poor Learning）」悖論</span>
+              <span class="text-xs font-normal text-[var(--ink-light)]">p. 758–759</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-sm">
+              <div><strong class="text-[var(--slate)]">a. 概念定位：</strong>AI 投資報酬不均（AI Productivity Paradox）的微觀機制——資料稀缺下的「不良學習」。</div>
+              <div class="annotatable" data-section="act1-card1-b"><strong class="text-[var(--slate)]">b. 原話解釋（原文中譯，p. 759）：</strong>「造成此挑戰的關鍵因素是 AI 的黑箱本質，限制了它在處理稀疏或不可靠資料時的效用……矛盾的是，點子越具創新性，就越不可能取得可靠的資料。例如，當完全沒有歷史資料且消費者難以想像產品如何使用時，用 AI 預測全新產品的市場需求可能毫無效果。」</div>
+              <div><strong class="text-[var(--slate)]">c. 白話說明：</strong>AI 是個超級會看後照鏡開車的高手，但新創要做的是「前面根本沒有路」的新產品。如果沒有先派探路小隊去踩點拿新數據，只靠 AI 看舊資料硬算，算得越快、開進溝裡越慘。</div>
+              <div><strong class="text-[var(--slate)]">d. 背後推導與動機：</strong>作者整合 Agrawal et al. (2018)、Berente et al. (2021) 與 Cao et al. (2022) 的「不良學習」文獻，指出創新情境同時存在市場不確定性與技術不確定性（連「什麼叫更高品質」都很模糊），因此 AI 必須仰賴持續性的組織校準流程。</div>
+              <div><strong class="text-[var(--slate)]">e. 傳達的核心訊息：</strong>AI 無法取代市場驗證；沒有組織流程幫它源源不絕餵進「真實世界的新鮮反饋資料」，高昂的 AI 投資只會變成昂貴的盲猜機器。</div>
+              <div><strong class="text-[var(--slate)]">f. 跨場景應用發想：</strong>生技新藥研發（AI 預測分子結構後，仍需快速微流體體外實驗驗證）、或是 SaaS 企業推全新 AI Agent 功能時，不能只用既有客服紀錄訓練，必須先用小規模 Beta 測試收集真實對話軌跡。</div>
+            </div>
+          </details>
+
+          <details class="facet-toggle sketch-soft p-3.5">
+            <summary class="flex items-center justify-between gap-2 font-bold text-sm sm:text-base">
+              <span><span class="facet-chevron mr-1.5">▶</span>🔎 六維拆解卡 2：AI × 精實創業法（LSM）的系統互補性（H1 &amp; H2）</span>
+              <span class="text-xs font-normal text-[var(--ink-light)]">p. 759, 767–769 · Table 3–4</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-sm">
+              <div><strong class="text-[var(--slate)]">a. 概念定位：</strong>組織經濟學互補性理論（Complementarity）在 AI 創新中的實證——H1（主效果）與 H2（系統互補）。</div>
+              <div class="annotatable" data-section="act1-card2-b"><strong class="text-[var(--slate)]">b. 原話解釋（原文中譯，p. 759, 769）：</strong>「AI 仰賴分析既有資料來產生點子、推導洞見並預測結果；相對地，LSM 專注於透過原型製作與實驗來『產生新資料』……在加入 AI 與 LSM 的交互項後，單獨 AI 能力的係數變為負值，顯示僅提升 AI 能力而不搭配 LSM，可能對公司創新績效造成負面衝擊；然而兩者同步提升時，整體效果為正。」</div>
+              <div><strong class="text-[var(--slate)]">c. 白話說明：</strong>AI 是「超強分析腦」，LSM 是「快速行動手腳」。只有腦沒有手腳，公司會花大錢養團隊卻做不出市場要的東西（甚至因為資源錯置而倒退）；腦與手腳並用，產品數量多 20%、開發時間直接砍掉四分之一（180 天變 135 天）。</div>
+              <div><strong class="text-[var(--slate)]">d. 背後推導與動機：</strong>作者採用 Arora &amp; Gambardella (1990) 與 Brynjolfsson &amp; Milgrom (2013) 的雙重互補檢定：① 需求相關方程式（有 LSM 的公司更傾向投資 AI，係數 0.409*** / 0.381***）② 績效交互項檢定（<code>AI × LSM</code> 在軟體與實體產品皆顯著為正），並以 Callaway &amp; Sant'Anna (2021) 雙重穩健事件研究（Fig. 3）確認 AI 導入後約有 1 年滯後期才顯現效益。</div>
+              <div><strong class="text-[var(--slate)]">e. 傳達的核心訊息：</strong>給政策制定者與創投的警訊——單純補貼或鼓吹企業「快導入 AI」卻不輔導其建立精實實驗流程，可能造成有限甚至負面的投資報酬（p. 772）。</div>
+              <div><strong class="text-[var(--slate)]">f. 跨場景應用發想：</strong>傳統製造業或醫院導入 AI 排程／診斷系統時，若未同步建立前線人員「小範圍試點 → 回報例外 → 調整模型」的精實回饋迴路，系統上線後往往因水土不服而閒置。</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3: Interactive Exercise 1 (Spot-the-Flaw) -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--terracotta-soft)] text-[var(--terracotta)]">第一幕 · 馬上動手演練（挑錯診斷）</span>
+            <h3 class="font-hand text-xl font-bold mt-1">🧐 Spot-the-Flaw：找出創投簡報裡的 3 個致命盲點</h3>
+          </div>
+          <span id="act1-stamp" class="ink-stamp hidden">✓ 通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          以下 4 句是某新創團隊在募資簡報中對 AI 與精實創業的論述。其中<strong>有 3 句違背 Wang &amp; Wu (2026) 的實證發現，只有 1 句是正確的</strong>。請點選你認為「有破綻（錯誤）」的論述來揭露真相！（零壓力重試）
+        </p>
+
+        <div id="flaw-list" class="grid gap-3"></div>
+        <div id="flaw-feedback" class="hidden sketch-soft p-4 text-sm space-y-2"></div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" class="sketch-btn sketch-btn-primary px-5 py-2.5 text-sm font-semibold" onclick="goAct(1)">
+          下一幕：拆解 2×2 黃金配對 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2 ==================== -->
+    <section id="act-1" class="act-section hidden space-y-6">
+      <!-- Beat 1: Bridge -->
+      <div class="sketch-soft p-3.5 border-l-4 border-l-[var(--ochre)] text-sm">
+        <span class="font-bold text-[var(--ochre)]">📍 上幕銜接｜</span>
+        剛才我們證實了 AI 必須搭配精實創業法（LSM）才不會陷入「單買 AI 反而倒退」的陷阱。但等等——<strong>是不是隨便抓一套 AI 工具，配隨便一種精實做法就能奏效？</strong>Wang &amp; Wu (2026) 接著打開黑箱，發現「配錯對」不只浪費錢，還會讓創新產出不升反降！
+      </div>
+
+      <!-- Beat 2: Narrative + 6-Facet Cards -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--sage-soft)] text-[var(--sage)]">第二幕 · 先學導讀</span>
+          <span class="text-xs text-[var(--ink-light)]">引用範圍：pp. 757–760, 763, 770 · Table 1 · Table 5</span>
+        </div>
+
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">
+          別把 AI 當鐵板一塊：兩種 AI × 兩種精實實踐的 2×2 精準配對
+        </h2>
+
+        <div class="annotatable space-y-3.5 text-[15px] sm:text-base" data-section="act2-prose">
+          <p>
+            借鏡組織學習理論的<span class="term">IT 雙元性（IT Ambidexterity：探索 Exploration vs. 開發利用 Exploitation）</span>（March 1991；p. 757），作者將籠統的「AI 能力」精準切割為兩類完全不同的構念：
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>
+              <span class="term term-sage">探索型 AI（Discovery-oriented AI）</span>：用來在未知領域挖掘隱藏模式、預測市場動態並形成假設，核心目標是<strong>確認「目標函數（Objective Function）是否正確」</strong>，高度依賴產業專屬領域知識（Domain Expertise）。例如時尚電商 <strong>Stitch Fix</strong> 用演算法分析數百萬顧客穿搭檔案、回饋與社群趨勢，在換季生產前數月精準預測哪些品類、顏色與版型會受青睞（p. 758–759）；<strong>元氣森林</strong>則用它從社群數據挖出無糖飲品缺口。
+            </li>
+            <li>
+              <span class="term term-slate">最佳化型 AI（Optimization-oriented AI）</span>：在目標函數已經確立的前提下，負責自動化重複流程、微調既有產品與拉升效率，跨產業通用性高（如 RPA 流程自動化）。例如新創 <strong>Turing Labs</strong> 用 AI 自動化產品配方研發，讓流程從「90% 人工變成 90% 數位化」（p. 759）；<strong>Airbnb</strong> 則用它自動分類房源照片以加速推出 Airbnb Plus（p. 760）。
+            </li>
+          </ul>
+          <p>
+            同步地，精實創業法（LSM）內部也分為兩種截然不同的實踐：早期用來驗證市場需求、探索 Product-Market Fit 的<span class="term term-sage">原型開發（Prototyping / MVP）</span>（依賴質性訪談、試產品與產業知識）；以及中後期在市場已驗證後、針對既有產品微調功能的<span class="term term-slate">受控實驗（Controlled Experimentation / A/B Testing）</span>（依賴數位軌跡大數據與跨產業通用的統計實驗設計，p. 757–758）。
+          </p>
+          <p>
+            Table 5（p. 770）的實證結果猶如精準手術刀：
+            <strong>①「探索型 AI × 原型開發」只顯著互補於「首發產品（First Releases）」</strong>（軟體 FE 0.437** / 2SLS 1.073***；實體 FE 1.433** / 2SLS 7.058***），對迭代產品無效；
+            <strong>②「最佳化型 AI × 受控實驗」只顯著互補於「迭代產品（Iterative Releases）」</strong>（軟體 FE 0.535** / 2SLS 2.502***；實體 FE 2.505** / 2SLS 3.257**），例如 Airbnb 用 A/B 測試篩選出最關鍵的影像特徵，再回饋給分類 AI 簡化運算、提升準度（p. 760）；
+            <strong>③ 交叉錯配（Prototyping × Optimization AI 或 Controlled Experimentation × Discovery AI）不僅不顯著，甚至出現顯著負值！</strong>這也順帶排除了「只是因為有錢公司資源多（Slack Resources）」的替代解釋——如果只是資源多，四個交互項應該全部為正才對（p. 771）。
+          </p>
+        </div>
+
+        <!-- 6-Facet Cards -->
+        <div class="space-y-3 pt-2">
+          <details class="facet-toggle sketch-soft p-3.5" open>
+            <summary class="flex items-center justify-between gap-2 font-bold text-sm sm:text-base">
+              <span><span class="facet-chevron mr-1.5">▶</span>🔎 六維拆解卡 3：探索型 AI × 原型開發（H3a）如何引爆首發產品</span>
+              <span class="text-xs font-normal text-[var(--ink-light)]">p. 758, 760, 770 · Table 5</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-sm">
+              <div><strong class="text-[var(--slate)]">a. 概念定位：</strong>早期研發（0 → 1 首發產品）的雙引擎互補機制（Hypothesis 3a）。</div>
+              <div class="annotatable" data-section="act2-card3-b"><strong class="text-[var(--slate)]">b. 原話解釋（原文中譯，p. 760）：</strong>「探索型 AI 需要領域專屬知識來界定相關問題、設計探索模型並準確解讀結果，這與原型開發所需的產業專業知識高度一致……將原型投放到真實市場能進一步獲取探索型 AI 所需的資料，藉以改進或轉向（pivot）原型。例如元氣森林最初聚焦無糖茶飲，來自原型的市場回饋促成策略轉向，造就了暢銷的無糖氣泡水。」</div>
+              <div><strong class="text-[var(--slate)]">c. 白話說明：</strong>想開闢新賽道時，探索型 AI 幫你把雷達範圍拉大 10 倍、先圈出最有潛力的幾個方向；接著原型開發（MVP）立刻做小樣丟給消費者試喝試用，拿到第一手反饋再餵回 AI 修正方向——少走冤枉路，首發命中率大增。</div>
+              <div><strong class="text-[var(--slate)]">d. 背後推導與動機：</strong>作者發現傳統 LSM 的痛點是「原型摸索太耗時且容易只顧短期微調而錯過大突破」（Felin et al. 2020；p. 758），而探索型 AI（含生成式 AI 快速產出多樣概念，p. 760）正好大幅擴展搜尋空間並導引原型投放精準度。</div>
+              <div><strong class="text-[var(--slate)]">e. 傳達的核心訊息：</strong>兩者之所以互補，是因為「研發階段目標（降低市場不確定性）」與「所需情境知識（深厚產業經驗）」完全對齊。</div>
+              <div><strong class="text-[var(--slate)]">f. 跨場景應用發想：</strong>遊戲工作室開發全新 IP 時，用生成式／探索型 AI 分析玩家社群痛點並快速生成 20 組美術與玩法原型（Vertical Slice），投放給封測玩家試玩後再決定最終立項方向。</div>
+            </div>
+          </details>
+
+          <details class="facet-toggle sketch-soft p-3.5">
+            <summary class="flex items-center justify-between gap-2 font-bold text-sm sm:text-base">
+              <span><span class="facet-chevron mr-1.5">▶</span>🔎 六維拆解卡 4：最佳化型 AI × 受控實驗（H3b）與「錯配代價」</span>
+              <span class="text-xs font-normal text-[var(--ink-light)]">p. 760–761, 770–771 · Table 5</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-sm">
+              <div><strong class="text-[var(--slate)]">a. 概念定位：</strong>既有產品精煉（1 → N 迭代產品）的雙引擎互補（Hypothesis 3b）與資源錯配風險。</div>
+              <div class="annotatable" data-section="act2-card4-b"><strong class="text-[var(--slate)]">b. 原話解釋（原文中譯，p. 760, 771）：</strong>「受控實驗透過測試產品開發中的不同輸入特徵來互補最佳化型 AI，提供回饋資料以進一步精煉 AI 演算法……（且如多臂老虎機演算法 Multiarmed Bandit 也能反向最佳化實驗本身）。相對地，交叉互補項不是統計不顯著就是負值，顯示互補資源的錯置反而可能削弱創新。」</div>
+              <div><strong class="text-[var(--slate)]">c. 白話說明：</strong>產品已經賣起來之後，重點不再是猜市場，而是把體驗打磨到極致。最佳化型 AI 負責把重複工作自動化、加速出新版；A/B 測試則科學地找出哪個按鈕或參數最有效，再把結果餵回 AI 讓它越跑越精準。但如果拿「還在摸索市場的原型階段」去套 RPA 僵化自動化，或是拿「探索型 AI」去做微小 A/B 測試，反而會卡死創新。</div>
+              <div><strong class="text-[var(--slate)]">d. 背後推導與動機：</strong>兩者皆聚焦於已確立目標函數的結構化任務、仰賴跨產業通用的統計與工程技能。實證上 Table 5 顯示 <code>Prototyping × Optimization AI</code> 在軟體迭代達 -0.506*（2SLS -1.994***），<code>Controlled Exp × Discovery AI</code> 在軟體首發達 -0.468*（2SLS -1.063***），鐵證如山。</div>
+              <div><strong class="text-[var(--slate)]">e. 傳達的核心訊息：</strong>資源錯置（Misallocation）比不投資更傷身；管理者必須依產品生命週期階段，把對的 AI 工具交給對的精實流程。</div>
+              <div><strong class="text-[var(--slate)]">f. 跨場景應用發想：</strong>電商推薦系統成熟後，結合 Multi-armed Bandit 動態分流實驗與最佳化 AI，自動收斂首頁版位與定價策略，而非在全新商業模式尚未驗證時就花重金打造全自動資料管線。</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3: Interactive Exercise 2 (Drag + Tap-to-Place Classification Buckets) -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--terracotta-soft)] text-[var(--terracotta)]">第二幕 · 馬上動手演練（雙棲分類桶）</span>
+            <h3 class="font-hand text-xl font-bold mt-1">🗂️ 把 6 張論文實務卡片放入正確的「AI × 精實」配對箱</h3>
+          </div>
+          <span id="act2-stamp" class="ink-stamp hidden">✓ 通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          <strong>電腦可拖拉、手機／觸控板請點擊卡片再點擊目標箱</strong>。將下方 6 張源自論文案例與 Table 1 關鍵字庫的卡片，正確歸類到兩個黃金互補箱中！
+        </p>
+
+        <!-- Mobile / Tap Selection Status Banner -->
+        <div id="bucket-status" class="hidden px-3.5 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-[var(--terracotta)] text-xs sm:text-sm font-semibold text-[var(--terracotta)]"></div>
+
+        <!-- Card Pool -->
+        <div id="bucket-pool" class="grid sm:grid-cols-2 gap-2.5"></div>
+
+        <!-- Two Drop Zones -->
+        <div class="grid md:grid-cols-2 gap-4 pt-1">
+          <div id="zone-discovery" class="drop-zone p-4 space-y-2.5" data-bucket="discovery">
+            <div class="flex items-center justify-between">
+              <div class="font-hand font-bold text-base text-[var(--sage)]">🌱 探索型 AI × 原型開發（MVP）</div>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--sage-soft)] text-[var(--sage)] font-semibold">主攻：首發產品</span>
+            </div>
+            <p class="text-xs text-[var(--ink-muted)]">降低未知市場不確定性、擴大搜尋空間、需要深厚產業領域知識。</p>
+            <div class="zone-items space-y-2"></div>
+          </div>
+
+          <div id="zone-optimization" class="drop-zone p-4 space-y-2.5" data-bucket="optimization">
+            <div class="flex items-center justify-between">
+              <div class="font-hand font-bold text-base text-[var(--slate)]">⚙️ 最佳化型 AI × 受控實驗（A/B）</div>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--slate-soft)] text-[var(--slate)] font-semibold">主攻：迭代產品</span>
+            </div>
+            <p class="text-xs text-[var(--ink-muted)]">加速既有流程自動化與品質微調、跨產業通用統計與工程技能。</p>
+            <div class="zone-items space-y-2"></div>
+          </div>
+        </div>
+
+        <div id="bucket-feedback" class="hidden sketch-soft p-4 text-sm space-y-2"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" class="sketch-btn px-4 py-2 text-sm" onclick="goAct(0)">← 上一幕</button>
+        <button type="button" class="sketch-btn sketch-btn-primary px-5 py-2.5 text-sm font-semibold" onclick="goAct(2)">
+          下一幕：3,231 項政策與因果防線 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3 ==================== -->
+    <section id="act-2" class="act-section hidden space-y-6">
+      <!-- Beat 1: Bridge -->
+      <div class="sketch-soft p-3.5 border-l-4 border-l-[var(--ochre)] text-sm">
+        <span class="font-bold text-[var(--ochre)]">📍 上幕銜接｜</span>
+        2×2 互補矩陣在理論與迴歸上都漂亮得驚人，但嚴格的審稿人立刻會嗆聲：「<strong>會不會本來就是體質最好的明星新創，才同時買 AI、做精實、又剛好出很多產品？你們真的抓到因果關係了嗎？</strong>」這一幕看作者如何築起滴水不漏的計量與效度防線。
+      </div>
+
+      <!-- Beat 2: Narrative + 6-Facet Cards -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--sage-soft)] text-[var(--sage)]">第三幕 · 先學導讀</span>
+          <span class="text-xs text-[var(--ink-light)]">引用範圍：pp. 761–768, 774–778 · Fig. 1–3 · App. A–F</span>
+        </div>
+
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">
+          如何證明不是「好公司剛好買 AI」？3,231 項省級政策與三重因果防線
+        </h2>
+
+        <div class="annotatable space-y-3.5 text-[15px] sm:text-base" data-section="act3-prose">
+          <p>
+            研究 1,800 家非上市新創（Crunchbase 串接中國企業資料庫與天眼查驗證，北京佔 25%、上海 15%、廣東 15%，p. 761, 766–767）面臨兩大實證天險：<strong>怎麼精準量測？怎麼排除內生性（Endogeneity）？</strong>
+          </p>
+          <p>
+            在<strong>量測設計</strong>上，作者先用三大文本來源——<strong>招聘啟事、微信公眾號原創文章、100+ 主流媒體新聞</strong>——搭配 Table 1 關鍵字字典（並以人工標註 1,000 筆資料訓練神經網路交叉驗證，測試集準確率達 <strong>99%</strong>，p. 762–763）萃取第一主成分（PCA）作為 AI 能力與 LSM 水準。怕企業在社群上「吹牛蹭 AI 熱度」？作者直接抓取樣本企業逾 8.5 萬件專利中的 <strong>2,000 件 AI 專利（IPC G06N 類）</strong>，證實文本指標與真實 AI 專利高度顯著相關（Table B.2，p. 775–776）。怕 LSM 指標失真？作者用兩個獨立代理指標驗證：拿<strong>政府／國資基金</strong>的新創因須恪守嚴格商業計畫書而 LSM 顯著較低（Fig. B.1），而<strong>股東投票權較集中（高 HHI）</strong>的新創較易拍板轉向、LSM 顯著較高（Fig. B.2，p. 776）。
+          </p>
+          <p>
+            至於<strong>創新產出（依變數，皆前置 1 年 $t+1$ 避免反向因果）</strong>，作者巧妙區分軟硬體：軟體公司看<span class="term term-slate">軟體著作權</span>（版本號 <code>V1.0</code> 判定為首發，後續版本如 <code>V4.3</code> 為迭代）；實體產品公司看<span class="term term-sage">產品商標</span>（含至少一個公司前所未有的新商品子類別 Subclass 判定為首發，其餘為迭代，p. 761）。此外更以<strong>融資金額（Table A.1）</strong>與<strong>百度搜尋指數（Table A.2）</strong>作為整體商業績效的穩健性檢定。
+          </p>
+          <p>
+            最精彩的莫過於<strong>因果推論（2SLS 工具變數）</strong>：作者從中國各省政府官網爬出 2011–2020 年共 <span class="term">3,231 項省級 AI 激勵政策</span>（現金補貼與減稅，單因子 ANOVA 顯示 55% 變異來自同省跨時間波動，Fig. 2 &amp; Table D.2），再搭配<strong>同產業競爭對手的 AI 採用新聞</strong>作為 AI 能力的外生工具變數（First-stage F 值皆遠大於 20，達 602–645！）；對 LSM 則利用<strong>跨省、跨產業「共享董事（Shared Board Member）」</strong>之他公司 LSM 均值作為策略外溢工具變數（p. 766–767）。最後更執行<strong>簡化式檢定（Table E.1，p. 778）</strong>：證明省級 AI 政策只在「有採用 AI 的新創」身上顯著帶動創新，對「未採用 AI 的新創」完全不顯著，強勢捍衛排他性假設！
+          </p>
+        </div>
+
+        <!-- 6-Facet Cards -->
+        <div class="space-y-3 pt-2">
+          <details class="facet-toggle sketch-soft p-3.5" open>
+            <summary class="flex items-center justify-between gap-2 font-bold text-sm sm:text-base">
+              <span><span class="facet-chevron mr-1.5">▶</span>🔎 六維拆解卡 5：多源文本測量與「反吹牛」效度驗證</span>
+              <span class="text-xs font-normal text-[var(--ink-light)]">p. 761–764, 775–776 · App. B</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-sm">
+              <div><strong class="text-[var(--slate)]">a. 概念定位：</strong>非上市新創的無形能力（AI ＆ LSM）操作化與結構效度檢驗。</div>
+              <div class="annotatable" data-section="act3-card5-b"><strong class="text-[var(--slate)]">b. 原話解釋（原文中譯，p. 763–764, 775）：</strong>「未發布 LSM 相關職缺、社群文章或新聞的公司仍可能在使用 LSM（型二錯誤），這會導致低估 LSM 效果……為緩解企業可能誇大 AI 活動以吸引投資人的疑慮，我們以累積 AI 專利數驗證文本指標，發現微信、新聞與職缺三項指標皆與實際 AI 專利高度顯著正相關。」</div>
+              <div><strong class="text-[var(--slate)]">c. 白話說明：</strong>新創沒財報，所以作者從「徵才、官方微信、媒體報導」三管齊下抓線索；怕公司只會喊口號，就拿硬核的「AI 專利」、以及「有沒有拿國資基金／股權集不集中」來對答案，證明這套量尺不是虛的。</div>
+              <div><strong class="text-[var(--slate)]">d. 背後推導與動機：</strong>同時化解「同源共同方法變異（Overlapped Sources）」疑慮——作者指出若 AI 與 LSM 僅是因同一批文本造成的假性高相關，資料會全擠在「兩者皆有」的格子裡，缺乏「有 AI 無 LSM」與「有 LSM 無 AI」的變異，反而不易跑出顯著的交互項 <code>b3</code>（Aral et al. 2012；p. 764）。</div>
+              <div><strong class="text-[var(--slate)]">e. 傳達的核心訊息：</strong>公開數位足跡（職缺＋社群＋專利＋商標子類別）能精準刻畫組織內部微觀的創新能力與產品生命週期階段。</div>
+              <div><strong class="text-[var(--slate)]">f. 跨場景應用發想：</strong>創投機構（VC）或企業策略部做盡職調查（DD）時，可直接建立類似的「徵才關鍵字 × 專利 × 股權 HHI」儀表板，辨識哪些標的是真正在做 AI 精實落地，哪些只是簡報吹牛。</div>
+            </div>
+          </details>
+
+          <details class="facet-toggle sketch-soft p-3.5">
+            <summary class="flex items-center justify-between gap-2 font-bold text-sm sm:text-base">
+              <span><span class="facet-chevron mr-1.5">▶</span>🔎 六維拆解卡 6：三重因果防線（互補性設計 × 2SLS × CS-DiD）</span>
+              <span class="text-xs font-normal text-[var(--ink-light)]">p. 764–768, 778 · App. D–F</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-sm">
+              <div><strong class="text-[var(--slate)]">a. 概念定位：</strong>觀察性追蹤資料（Panel Data）中的高標準因果識別策略。</div>
+              <div class="annotatable" data-section="act3-card6-b"><strong class="text-[var(--slate)]">b. 原話解釋（原文中譯，p. 766, 778）：</strong>「互補性框架本身對簡單的選擇偏誤與反向因果具天然穩健性，因為干擾因子必須只出現在兩者交會處而非單獨出現……簡化式工具變數檢定顯示，省級 AI 政策與同業 AI 新聞僅在『已採用 AI 的新創』中與創新顯著相關，證明工具變數只透過 AI 採用影響結果。」</div>
+              <div><strong class="text-[var(--slate)]">c. 白話說明：</strong>為了證明真的是「AI × LSM」發威而不是「好公司本來就強」，作者祭出三道鎖：① 省政府發 AI 補貼（外生推力，跟單一公司體質無關）② 跨省跨業共享董事帶來的精實觀念外溢 ③ 對「沒用 AI 的公司」做安慰劑檢定，證實政策沒偷渡其他好處。</div>
+              <div><strong class="text-[var(--slate)]">d. 背後推導與動機：</strong>加上 Appendix F 的對數轉換（Table F.1）與粗化精確配對（Coarsened Exact Matching, CEM，Table F.2）處理新創成長極度右偏問題，並以 Callaway &amp; Sant'Anna (2021) 解決交錯導入時間（Staggered Adoption）的雙向固定效果偏誤。</div>
+              <div><strong class="text-[var(--slate)]">e. 傳達的核心訊息：</strong>即便在沒有隨機對照實驗（RCT）的大規模產業研究裡，結合政策衝擊、董事網絡外溢與互補系統檢定，依然能建立極具說服力的因果證據。</div>
+              <div><strong class="text-[var(--slate)]">f. 跨場景應用發想：</strong>評估政府數位轉型補助、或企業內部不同事業部導入新工具的 ROI 時，應善用「未導入組的簡化式安慰劑檢定」與「交錯導入事件研究（CS-DiD）」，避免把景氣紅利誤算成工具績效。</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3: Interactive Exercise 3 (SVG Line Matching + Mobile Color Badges) -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--terracotta-soft)] text-[var(--terracotta)]">第三幕 · 馬上動手演練（連線配對）</span>
+            <h3 class="font-hand text-xl font-bold mt-1">🔗 計量防線配對：替每個實證難題連上正確的解法武器</h3>
+          </div>
+          <span id="act3-stamp" class="ink-stamp hidden">✓ 通關</span>
+        </div>
+        <p class="text-sm text-[var(--ink-muted)]">
+          先點選左側（手機為上方）的「審稿人質疑」，再點選右側（手機為下方）對應的「論文解法」。桌面版會畫出手繪虛線，手機版會自動顯示同色編號徽章！
+        </p>
+
+        <div id="match-mobile-banner" class="hidden md:hidden px-3.5 py-2 rounded-lg bg-[var(--ochre-soft)] border border-[var(--ochre)] text-xs font-semibold text-[var(--ink-main)]"></div>
+
+        <div id="match-container" class="relative grid grid-cols-1 md:grid-cols-[1fr_90px_1fr] gap-3 md:gap-0 items-stretch">
+          <div id="match-left" class="space-y-2.5 z-10"></div>
+          <svg id="match-svg" class="hidden md:block w-full h-full pointer-events-none" aria-hidden="true"></svg>
+          <div id="match-right" class="space-y-2.5 z-10"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <button type="button" id="btn-reset-match" class="sketch-btn px-3 py-1 text-xs">↺ 重置連線</button>
+          <span id="match-counter" class="text-xs font-semibold text-[var(--ink-muted)]">已正確配對 0 / 4</span>
+        </div>
+        <div id="match-feedback" class="hidden sketch-soft p-4 text-sm space-y-2"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" class="sketch-btn px-4 py-2 text-sm" onclick="goAct(1)">← 上一幕</button>
+        <button type="button" class="sketch-btn sketch-btn-primary px-5 py-2.5 text-sm font-semibold" onclick="goAct(3)">
+          下一幕：動盪市場、速度與品質 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 4 ==================== -->
+    <section id="act-3" class="act-section hidden space-y-6">
+      <!-- Beat 1: Bridge -->
+      <div class="sketch-soft p-3.5 border-l-4 border-l-[var(--ochre)] text-sm">
+        <span class="font-bold text-[var(--ochre)]">📍 上幕銜接｜</span>
+        通過嚴苛的因果檢定後，最後一個關鍵問題浮現了：<strong>這套「AI × 精實」組合拳只會讓公司狂刷一堆廉價低質產品嗎？在極度動盪的市場裡還管用嗎？對實體硬體公司也一樣快嗎？</strong>第四幕揭曉論文 Section 6 最具管理含金量的三大延伸實證！
+      </div>
+
+      <!-- Beat 2: Narrative + 6-Facet Cards -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--sage-soft)] text-[var(--sage)]">第四幕 · 先學導讀</span>
+          <span class="text-xs text-[var(--ink-light)]">引用範圍：pp. 771–773 · Table 6 · Table 7</span>
+        </div>
+
+        <h2 class="font-hand text-2xl sm:text-3xl font-bold leading-snug">
+          越動盪越值錢：速度、版圖擴張與 ISO 品質認證的雙軌爆發
+        </h2>
+
+        <div class="annotatable space-y-3.5 text-[15px] sm:text-base" data-section="act4-prose">
+          <p>
+            為了驗證背後的真實機制，Wang &amp; Wu (2026) 在第六節展開三場精準的機制與結果檢驗（Table 6 &amp; Table 7，pp. 771–773），而且同時在<strong>軟體（600 家）與實體產品（1,200 家）</strong>兩大族群中全面驗證：
+          </p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>
+              <strong>機制一｜越動盪的市場，探索型 AI × 原型開發威力越猛（Table 6，p. 771）</strong>：作者以各產業新創的失敗率衡量<span class="term term-terra">市場不確定性（Market Uncertainty）</span>，跑出顯著為正的三階交互項（<code>Discovery AI × Prototyping × Market Uncertainty</code>）。當產業不確定性高於均值 1 個標準差時，同步提升探索型 AI 與原型開發能額外多產出 <strong>+1.7 件首發軟體著作權（1.673***）</strong>與 <strong>+2.3 件首發實體商標（2.302***）</strong>！這鐵證了該組合的核心價值正在於「穿透高度未知的市場迷霧」。
+            </li>
+            <li>
+              <strong>機制二｜不只量多，而且更快（Table 7 Col 1–4，p. 772–773）</strong>：樣本新創開發一件首發產品平均需 <strong>170 天</strong>、迭代產品平均需 <strong>220 天</strong>。實證顯示，「探索型 AI × 原型開發」能將首發開發時間<strong>縮短約 15%</strong>（軟體 <strong>-24.61*** 天</strong>、實體 <strong>-40.94*** 天</strong>）；而「最佳化型 AI × 受控實驗」則將迭代開發時間<strong>縮短約 5%</strong>（軟體 <strong>-9.24** 天</strong>、實體 <strong>-6.77** 天</strong>）。有趣的是，實體產品在首發縮短天數上甚至比軟體更顯著！
+            </li>
+            <li>
+              <strong>機制三｜新戰場擴張 vs. 第三方品質認證的精準分工（Table 7 Col 5–8，p. 772–773）</strong>：在中國，企業跨入新業務必須向政府正式申請營業執照上的<span class="term term-sage">新增經營範圍（New Business Scope Entries）</span>（平均每年約新增 2 項）；實證顯示這項跨界擴張只由「探索型 AI × 原型開發」顯著驅動（+2%–7%）。相對地，針對「會不會只是刷出一堆低品質垃圾產品」的質疑，作者改用中立第三方機構（如 ISO）核發的<span class="term term-slate">高品質認證產品數（Certificated Products）</span>，發現只有「最佳化型 AI × 受控實驗」能顯著拉升認證品質（+0.15 件，p. 772）！
+            </li>
+          </ul>
+        </div>
+
+        <!-- 6-Facet Cards -->
+        <div class="space-y-3 pt-2">
+          <details class="facet-toggle sketch-soft p-3.5" open>
+            <summary class="flex items-center justify-between gap-2 font-bold text-sm sm:text-base">
+              <span><span class="facet-chevron mr-1.5">▶</span>🔎 六維拆解卡 7：市場不確定性的放大效應（三階交互作用，Table 6）</span>
+              <span class="text-xs font-normal text-[var(--ink-light)]">p. 771 · Table 6</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-sm">
+              <div><strong class="text-[var(--slate)]">a. 概念定位：</strong>環境調節效應——高失敗率產業中探索型 AI × 原型開發的超額報酬。</div>
+              <div class="annotatable" data-section="act4-card7-b"><strong class="text-[var(--slate)]">b. 原話解釋（原文中譯，p. 771）：</strong>「若探索型 AI 與原型開發的互補性確實有助於企業在難以尋找並驗證利基市場時進行創新，那麼此效應在市場不確定性高的環境中應該更強……Table 6 顯示三階交互項顯著為正，當不確定性高於均值 1 標準差時，額外增加 1.7 件首發軟著與 2.3 件首發產品商標。」</div>
+              <div><strong class="text-[var(--slate)]">c. 白話說明：</strong>風平浪靜的成熟市場，靠經驗猜大概也能中；但在九死一生、需求天天變的高風險賽道，「AI 大雷達＋MVP 快試錯」的優勢會被倍數放大，直接決定誰活下來。</div>
+              <div><strong class="text-[var(--slate)]">d. 背後推導與動機：</strong>直接檢驗第 2.3.1 節提出的核心理論機制（Reducing Market Uncertainty），而非只停留在主效果相關性；依循 Hyytinen et al. (2015) 用產業新創失敗率客觀量化不確定性。</div>
+              <div><strong class="text-[var(--slate)]">e. 傳達的核心訊息：</strong>市場越混亂、越不能因為「資料少」就放棄 AI 或放棄試錯；恰恰相反，這正是兩者最能拉開與競爭者差距的黃金戰場。</div>
+              <div><strong class="text-[var(--slate)]">f. 跨場景應用發想：</strong>處於法規與技術高速演變的領域（如電動車智慧座艙、Web3/AI 應用層、新能源儲能），應將預算優先押注在「探索型市場偵測＋極速 MVP 驗證」，而非過早投入僵化的後端自動化。</div>
+            </div>
+          </details>
+
+          <details class="facet-toggle sketch-soft p-3.5">
+            <summary class="flex items-center justify-between gap-2 font-bold text-sm sm:text-base">
+              <span><span class="facet-chevron mr-1.5">▶</span>🔎 六維拆解卡 8：速度、營業版圖與 ISO 品質認證的雙軌分化（Table 7）</span>
+              <span class="text-xs font-normal text-[var(--ink-light)]">p. 772–773 · Table 7</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[var(--line-pencil)] space-y-2.5 text-sm">
+              <div><strong class="text-[var(--slate)]">a. 概念定位：</strong>超越「產品數量」的多維績效檢驗——開發速度、跨界版圖與客觀品質。</div>
+              <div class="annotatable" data-section="act4-card8-b"><strong class="text-[var(--slate)]">b. 原話解釋（原文中譯，p. 772）：</strong>「新產品平均開發時間為 170 天、迭代產品為 220 天，AI 與 LSM 的組合分別縮短約 15% 與 5%……探索型 AI 與原型開發顯著帶動營業範圍擴張（2%–7%）；而最佳化型 AI 與受控實驗則與更多第三方認證的高品質產品顯著相關（+0.15 件）。」</div>
+              <div><strong class="text-[var(--slate)]">c. 白話說明：</strong>「探索＋原型」是開疆闢土的先鋒部隊，幫你快 15% 殺進新市場、合法擴充營業項目；「最佳化＋實驗」則是精工細磨的品質部隊，幫你快 5% 迭代並拿下 ISO 等硬核品質認證，打破「AI 只會量產垃圾」的偏見。</div>
+              <div><strong class="text-[var(--slate)]">d. 背後推導與動機：</strong>正面回應兩大質疑：① 軟著／商標數量會不會只是灌水？（用中立第三方認證如 ISO 破解）② 實體硬體開發週期長、試錯貴，這套理論行得通嗎？（實體首發開發天數大降 40.94 天，證實軟硬體皆適用）。</div>
+              <div><strong class="text-[var(--slate)]">e. 傳達的核心訊息：</strong>雙軌互補不僅「做更多」，更能「做得更快、跨得更廣、品質更硬」，且橫跨數位軟體與實體製造業。</div>
+              <div><strong class="text-[var(--slate)]">f. 跨場景應用發想：</strong>消費性電子或食品飲料品牌（如元氣森林）可成立雙軌團隊：前鋒組用「社群探索 AI＋小批量試產」每季測試新口味擴版圖；主力組用「配方最佳化 AI＋受控盲測」把爆款品打磨到高良率與國際食安認證。</div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Beat 3A: Interactive Exercise 4A (Parameter Simulator) -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--slate-soft)] text-[var(--slate)]">第四幕 · 互動沙盤 A（實證係數模擬器）</span>
+          <h3 class="font-hand text-xl font-bold mt-1">🎛️ 新創研發儀表板：調整 AI × 精實配置，實時預測創新結果</h3>
+          <p class="text-sm text-[var(--ink-muted)] mt-1">
+            依 Wang &amp; Wu (2026) Table 4–7 的實證方向與經濟幅度建構（基準：平均首發 170 天、迭代 220 天）。試著把「探索型 AI」拉高但「原型開發」歸零，看看會發生什麼警訊！
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="space-y-3.5 sketch-soft p-4">
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                <span>🌱 探索型 AI 投入</span><span id="val-disc" class="text-[var(--sage)]">+1.0 SD</span>
+              </div>
+              <input id="sim-disc" type="range" min="0" max="2" step="0.5" value="1" class="sketch-range" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                <span>🧪 原型開發（MVP）強度</span><span id="val-proto" class="text-[var(--sage)]">+1.0 SD</span>
+              </div>
+              <input id="sim-proto" type="range" min="0" max="2" step="0.5" value="1" class="sketch-range" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                <span>🌪️ 產業市場不確定性（失敗率）</span><span id="val-unc" class="text-[var(--terracotta)]">+1.0 SD</span>
+              </div>
+              <input id="sim-unc" type="range" min="0" max="2" step="0.5" value="1" class="sketch-range" />
+            </div>
+            <hr class="border-[var(--line-pencil)]" />
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                <span>⚙️ 最佳化型 AI 投入</span><span id="val-opt" class="text-[var(--slate)]">+1.0 SD</span>
+              </div>
+              <input id="sim-opt" type="range" min="0" max="2" step="0.5" value="1" class="sketch-range" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                <span>📊 受控實驗（A/B Testing）強度</span><span id="val-exp" class="text-[var(--slate)]">+1.0 SD</span>
+              </div>
+              <input id="sim-exp" type="range" min="0" max="2" step="0.5" value="1" class="sketch-range" />
+            </div>
+          </div>
+
+          <div class="space-y-3 flex flex-col justify-between">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="sketch-soft p-3 text-center">
+                <div class="text-xs text-[var(--ink-muted)]">首發產品動能（含不確定性）</div>
+                <div id="out-first" class="font-hand text-2xl font-bold text-[var(--sage)] mt-1">+2.1 件</div>
+                <div class="text-[11px] text-[var(--ink-light)]">Table 5 &amp; 6</div>
+              </div>
+              <div class="sketch-soft p-3 text-center">
+                <div class="text-xs text-[var(--ink-muted)]">首發開發天數（基準 170 天）</div>
+                <div id="out-time1" class="font-hand text-2xl font-bold text-[var(--sage)] mt-1">145 天</div>
+                <div class="text-[11px] text-[var(--ink-light)]">Table 7 Col 1–2</div>
+              </div>
+              <div class="sketch-soft p-3 text-center">
+                <div class="text-xs text-[var(--ink-muted)]">迭代開發天數（基準 220 天）</div>
+                <div id="out-time2" class="font-hand text-2xl font-bold text-[var(--slate)] mt-1">211 天</div>
+                <div class="text-[11px] text-[var(--ink-light)]">Table 7 Col 3–4</div>
+              </div>
+              <div class="sketch-soft p-3 text-center">
+                <div class="text-xs text-[var(--ink-muted)]">ISO 高品質認證增量</div>
+                <div id="out-qual" class="font-hand text-2xl font-bold text-[var(--slate)] mt-1">+0.15 件</div>
+                <div class="text-[11px] text-[var(--ink-light)]">Table 7 Col 7–8</div>
+              </div>
+            </div>
+            <div id="sim-diagnosis" class="p-3.5 rounded-xl border text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 3B: Interactive Exercise 4B (Scenario Dilemma RPG) -->
+      <div class="sketch-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--terracotta-soft)] text-[var(--terracotta)]">第四幕 · 馬上動手演練（情境兩難 RPG）</span>
+            <h3 class="font-hand text-xl font-bold mt-1">🎯 創辦人決策室：兩場關鍵資源配置抉擇</h3>
+          </div>
+          <span id="act4-stamp" class="ink-stamp hidden">✓ 通關</span>
+        </div>
+        <div id="rpg-container" class="space-y-4"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" class="sketch-btn px-4 py-2 text-sm" onclick="goAct(2)">← 上一幕</button>
+        <button type="button" class="sketch-btn sketch-btn-primary px-5 py-2.5 text-sm font-semibold" onclick="goAct(4)">
+          進入終幕：全域概念地圖與速查表 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 5 (FINAL SUMMARY TRIO + CHEAT SHEET) ==================== -->
+    <section id="act-4" class="act-section hidden space-y-6">
+      <!-- Beat 1: Bridge -->
+      <div class="sketch-soft p-3.5 border-l-4 border-l-[var(--sage)] text-sm">
+        <span class="font-bold text-[var(--sage)]">🏁 終幕總覽｜</span>
+        你已完成從「AI 投資悖論」到「2×2 精準互補」、「3,231 項省級政策因果檢定」與「速度／品質／不確定性實證」的完整旅程。下方集結四份終極武器：故事總回顧、全域互動概念地圖、核心實證總表，以及可納入個人反白筆記的 Markdown 速查表生成器。
+      </div>
+
+      <!-- 1. Full Story Recap -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="washi-tape"></div>
+        <h2 class="font-hand text-2xl font-bold pt-1">📖 一、完整故事總回顧（起・承・轉・合）</h2>
+        <div class="annotatable grid sm:grid-cols-2 gap-3.5 text-sm" data-section="act5-recap">
+          <div class="sketch-soft p-3.5 space-y-1">
+            <div class="font-bold text-[var(--ochre)]">【起】元氣森林與 AI 投資悖論（pp. 756–759）</div>
+            <p>許多企業砸錢導入 AI 卻未見回報，關鍵在於創新愈激進、歷史資料愈稀疏，黑箱 AI 易陷「不良學習」。1,800 家中國新創十年追蹤顯示，<strong>單買 AI 不做 LSM 甚至會導致創新產出為負</strong>（Table 4）；兩者並行則能產量 +20%、週期砍 25%。</p>
+          </div>
+          <div class="sketch-soft p-3.5 space-y-1">
+            <div class="font-bold text-[var(--sage)]">【承】拆解異質性：2×2 黃金配對（pp. 758–761, 770）</div>
+            <p>AI 與 LSM 都不是鐵板一塊。<strong>探索型 AI × 原型開發</strong>（元氣森林、Stitch Fix）專攻 0→1 首發產品；<strong>最佳化型 AI × 受控實驗</strong>（Airbnb Plus、Turing Labs）專攻 1→N 迭代產品；交叉錯配不僅無效，甚至顯著拖累創新（Table 5）。</p>
+          </div>
+          <div class="sketch-soft p-3.5 space-y-1">
+            <div class="font-bold text-[var(--slate)]">【轉】3,231 項政策與三重因果防線（pp. 761–768, 774–778）</div>
+            <p>以徵才、微信、新聞萃取指標，並以 2,000 件 AI 專利、國資背景與股權 HHI 驗證效度；透過省級 AI 政策、同業 AI 新聞、跨省跨業共享董事 2SLS、簡化式安慰劑檢定與 CS-DiD 事件研究，強勢確立因果關係。</p>
+          </div>
+          <div class="sketch-soft p-3.5 space-y-1">
+            <div class="font-bold text-[var(--terracotta)]">【合】不確定性、速度與品質的全面勝利（pp. 771–773）</div>
+            <p>市場越動盪，探索型 AI × 原型開發越具超額報酬（Table 6）；同時帶來首發快 15%、營業範圍擴張 2%–7%；最佳化型 AI × 受控實驗則帶來迭代快 5% 與更高 ISO 第三方品質認證，且橫跨軟體與實體製造業（Table 7）。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Interactive SVG Concept Map (g.) -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-hand text-2xl font-bold">🗺️ 二、全域互動概念地圖（點擊節點展開 a–f 六維拆解）</h2>
+          <span class="text-xs text-[var(--ink-light)]">點選任意手繪節點高亮關聯脈絡</span>
+        </div>
+
+        <div class="w-full overflow-x-auto pb-2">
+          <svg id="concept-map-svg" viewBox="0 0 820 380" class="w-full min-w-[640px] h-auto select-none">
+            <defs>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--line-pencil)" />
+              </marker>
+              <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--terracotta)" />
+              </marker>
+            </defs>
+            <g id="cm-edges"></g>
+            <g id="cm-nodes"></g>
+          </svg>
+        </div>
+
+        <div id="cm-detail-box" class="sketch-soft p-4 text-sm space-y-2">
+          <div class="text-xs text-[var(--ink-light)]">👆 點擊上方概念地圖中的任一節點，即可在此展開該概念的完整 a–f 六維拆解卡。</div>
+        </div>
+      </article>
+
+      <!-- 3. Synthesis Comparison Table -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <h2 class="font-hand text-2xl font-bold">📊 三、核心架構與實證結果整理總表</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-[var(--paper-tint)] border-b-2 border-[var(--line-ink)] text-left">
+                <th class="p-2.5 font-hand">比較構面</th>
+                <th class="p-2.5 font-hand text-[var(--sage)]">🌱 探索型 AI × 原型開發（MVP）</th>
+                <th class="p-2.5 font-hand text-[var(--slate)]">⚙️ 最佳化型 AI × 受控實驗（A/B）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--line-pencil)]">
+              <tr>
+                <td class="p-2.5 font-semibold">理論假說與目標</td>
+                <td class="p-2.5"><strong>H3a</strong>｜降低未知市場不確定性、確認目標函數是否正確、尋找 Product-Market Fit</td>
+                <td class="p-2.5"><strong>H3b</strong>｜目標函數已確立下，自動化既有流程、精煉特徵與拉升營運效率</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">適用產品階段</td>
+                <td class="p-2.5"><strong>0 → 1 首發產品（First Releases）</strong>（軟著 V1.0 / 商標新子類別）</td>
+                <td class="p-2.5"><strong>1 → N 迭代產品（Iterative Releases）</strong>（軟著 V4.3 / 既有子類別新版）</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">所需情境知識</td>
+                <td class="p-2.5">高度產業專屬知識（Domain-Specific Expertise）、質性訪談與市場脈絡解讀</td>
+                <td class="p-2.5">跨產業通用技能（實驗設計、統計分析、RPA 與工程流程自動化）</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">論文代表案例</td>
+                <td class="p-2.5"><strong>元氣森林</strong>（社群探勘＋試產轉向無糖氣泡水）、<strong>Stitch Fix</strong>（季前需求預測）</td>
+                <td class="p-2.5"><strong>Airbnb Plus</strong>（房源影像分類＋A/B 測試特徵篩選）、<strong>Turing Labs</strong>（90% 數位化配方）</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">產出增量（Table 5）</td>
+                <td class="p-2.5">軟體首發：FE <strong>0.437**</strong> / 2SLS <strong>1.073***</strong><br/>實體首發：FE <strong>1.433**</strong> / 2SLS <strong>7.058***</strong></td>
+                <td class="p-2.5">軟體迭代：FE <strong>0.535**</strong> / 2SLS <strong>2.502***</strong><br/>實體迭代：FE <strong>2.505**</strong> / 2SLS <strong>3.257**</strong></td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">開發縮時（Table 7）</td>
+                <td class="p-2.5">首發平均 170 天 → <strong>縮短約 15%</strong>（軟體 -24.61*** 天；實體 -40.94*** 天）</td>
+                <td class="p-2.5">迭代平均 220 天 → <strong>縮短約 5%</strong>（軟體 -9.24** 天；實體 -6.77** 天）</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">延伸效益（Table 6–7）</td>
+                <td class="p-2.5">• 高不確定性市場額外 +1.7 軟體 / +2.3 實體首發<br/>• 營業執照新增經營範圍 <strong>+2%–7%</strong></td>
+                <td class="p-2.5">• 中立第三方（ISO 等）認證高品質產品 <strong>+0.15 件</strong><br/>• 多臂老虎機演算法反饋強化實驗效率</td>
+              </tr>
+              <tr class="bg-[var(--terracotta-soft)]/50">
+                <td class="p-2.5 font-semibold text-[var(--terracotta)]">錯配／單買代價</td>
+                <td colspan="2" class="p-2.5">① <strong>只買 AI 不做 LSM</strong>（Table 4）：單獨 AI 係數轉負（軟體 -2.694***、實體 -22.85***）。<br/>② <strong>交叉錯配</strong>（Table 5）：Prototyping × Optimization AI 與 Controlled Exp × Discovery AI 皆不顯著或顯著為負（資源錯置反傷創新）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 4. Customizable Markdown Cheat Sheet Generator -->
+      <article class="sketch-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-hand text-2xl font-bold">📝 四、可客製化 Markdown 速查表生成器</h2>
+          <span class="text-xs text-[var(--ink-light)]">勾選需要的段落，即時生成筆記</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-sm">
+          <label class="sketch-soft px-3 py-2 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="md-opt" value="core" checked /> <span>AI 悖論與核心故事</span>
+          </label>
+          <label class="sketch-soft px-3 py-2 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="md-opt" value="matrix" checked /> <span>2×2 黃金互補矩陣</span>
+          </label>
+          <label class="sketch-soft px-3 py-2 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="md-opt" value="methods" checked /> <span>3,231 政策與因果防線</span>
+          </label>
+          <label class="sketch-soft px-3 py-2 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="md-opt" value="numbers" checked /> <span>Table 3–7 關鍵實證數字</span>
+          </label>
+          <label class="sketch-soft px-3 py-2 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="md-opt" value="takeaways" checked /> <span>管理啟示與跨場景應用</span>
+          </label>
+          <label class="sketch-soft px-3 py-2 flex items-center gap-2 cursor-pointer border-[var(--ochre)]">
+            <input type="checkbox" class="md-opt" value="notes" checked /> <span>🖍️ 納入我的反白與附註 (<span id="md-notes-cnt">0</span>)</span>
+          </label>
+        </div>
+
+        <textarea id="md-preview" rows="11" readonly class="w-full p-3.5 rounded-xl border border-[var(--line-pencil)] bg-[var(--paper-bg)] text-xs sm:text-sm font-mono leading-relaxed"></textarea>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-copy-md" type="button" class="sketch-btn sketch-btn-primary px-4 py-2 text-sm font-semibold">📋 複製 Markdown</button>
+          <button id="btn-dl-md" type="button" class="sketch-btn px-4 py-2 text-sm">⬇️ 下載 .md 檔</button>
+          <button id="btn-print-pdf" type="button" class="sketch-btn px-4 py-2 text-sm">🖨️ 列印 / 存成 PDF</button>
+          <span id="md-toast" class="text-xs font-semibold text-[var(--sage)]"></span>
+        </div>
+      </article>
+
+      <div class="flex justify-start">
+        <button type="button" class="sketch-btn px-4 py-2 text-sm" onclick="goAct(3)">← 回到第四幕</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Highlight & Annotation Toolbar -->
+  <div id="hl-toolbar" class="hidden fixed z-50 sketch-card p-3 w-72 shadow-xl space-y-2.5 text-xs">
+    <div class="flex items-center justify-between">
+      <span class="font-hand font-bold text-sm" id="hl-toolbar-title">🖍️ 反白並加附註</span>
+      <button type="button" id="hl-close" class="text-[var(--ink-light)] hover:text-[var(--ink-main)] px-1 text-base">✕</button>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <span class="text-[var(--ink-muted)]">螢光色：</span>
+      <button type="button" class="hl-dot" data-color="ochre" style="background: var(--ochre);" title="暖黃"></button>
+      <button type="button" class="hl-dot" data-color="sage" style="background: var(--sage);" title="鼠尾草綠"></button>
+      <button type="button" class="hl-dot" data-color="terracotta" style="background: var(--terracotta);" title="陶土紅"></button>
+      <button type="button" class="hl-dot" data-color="slate" style="background: var(--slate);" title="石板藍"></button>
+    </div>
+    <textarea id="hl-note-input" rows="2" placeholder="輸入你的想法或附註（可留空只反白）..." class="w-full p-2 rounded-lg border border-[var(--line-pencil)] bg-[var(--paper-bg)] text-xs"></textarea>
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" id="hl-delete-btn" class="hidden sketch-btn px-2.5 py-1 text-xs text-[var(--terracotta)]">🗑️ 刪除</button>
+      <button type="button" id="hl-save-btn" class="sketch-btn sketch-btn-primary px-3 py-1 text-xs ml-auto font-semibold">儲存附註</button>
+    </div>
+  </div>
+
+  <!-- Notes Drawer -->
+  <div id="notes-drawer" class="hidden fixed inset-y-0 right-0 z-50 w-80 sm:w-96 bg-[var(--paper-card)] border-l-2 border-[var(--line-ink)] shadow-2xl flex flex-col">
+    <div class="p-4 border-b border-[var(--line-pencil)] flex items-center justify-between">
+      <h3 class="font-hand text-lg font-bold">🖍️ 我的反白重點與附註</h3>
+      <button type="button" id="btn-close-notes" class="sketch-btn px-2.5 py-1 text-xs">關閉 ✕</button>
+    </div>
+    <div id="notes-list" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // ==================== 1. STORAGE & STATE ====================
+    const STORAGE_KEY = "deck_progress::" + location.pathname;
+
+    function createDefaultState() {
+      return {
+        act: 0,
+        theme: "light",
+        flawsFound: [],       // array of flaw ids
+        bucketPlaced: {},     // cardId -> bucketKey
+        matchPairs: {},       // leftId -> rightId
+        rpgAnswers: {},       // qId -> choiceIndex
+        sim: { disc: 1, proto: 1, unc: 1, opt: 1, exp: 1 },
+        selectedConcept: "ai_hetero",
+        annotations: []       // { id, act, section, quote, color, note, startOffset, endOffset }
+      };
+    }
+
+    let state = createDefaultState();
+    let storageAvailable = true;
+
+    function encodeStateToHash(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeStateFromHash(str) {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function mergeLoadedState(raw) {
+      const def = createDefaultState();
+      if (!raw || typeof raw !== "object") return def;
+      return {
+        act: typeof raw.act === "number" ? Math.max(0, Math.min(4, raw.act)) : 0,
+        theme: raw.theme === "dark" ? "dark" : "light",
+        flawsFound: Array.isArray(raw.flawsFound) ? raw.flawsFound : [],
+        bucketPlaced: raw.bucketPlaced && typeof raw.bucketPlaced === "object" ? raw.bucketPlaced : {},
+        matchPairs: raw.matchPairs && typeof raw.matchPairs === "object" ? raw.matchPairs : {},
+        rpgAnswers: raw.rpgAnswers && typeof raw.rpgAnswers === "object" ? raw.rpgAnswers : {},
+        sim: Object.assign({}, def.sim, raw.sim || {}),
+        selectedConcept: typeof raw.selectedConcept === "string" ? raw.selectedConcept : "ai_hetero",
+        annotations: Array.isArray(raw.annotations) ? raw.annotations : []
+      };
+    }
+
+    function loadState() {
+      // Priority 1: URL Hash #s=...
+      if (location.hash && location.hash.startsWith("#s=")) {
+        try {
+          const decoded = decodeStateFromHash(location.hash.slice(3));
+          state = mergeLoadedState(decoded);
+          saveState();
+          return;
+        } catch (e) { /* fallback */ }
+      }
+      // Priority 2: localStorage
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = mergeLoadedState(JSON.parse(saved));
+          return;
+        }
+      } catch (e) {
+        storageAvailable = false;
+      }
+      // Priority 3: Defaults
+      state = createDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+      }
+      updateStorageBadge();
+      updateProgressUI();
+      renderMarkdownPreview();
+    }
+
+    function updateStorageBadge() {
+      const el = document.getElementById("storage-status");
+      if (!el) return;
+      if (storageAvailable) {
+        el.textContent = "✓ 已自動存檔";
+        el.style.color = "var(--sage)";
+      } else {
+        el.textContent = "⚠ 本機存檔受限";
+        el.style.color = "var(--terracotta)";
+      }
+    }
+
+    // ==================== 2. NAVIGATION & THEME ====================
+    function applyTheme() {
+      const html = document.documentElement;
+      const lbl = document.getElementById("theme-label");
+      if (state.theme === "dark") {
+        html.classList.add("dark-sketch");
+        if (lbl) lbl.textContent = "☀️ 暖色紙";
+      } else {
+        html.classList.remove("dark-sketch");
+        if (lbl) lbl.textContent = "🌙 夜讀紙";
+      }
+      setTimeout(drawMatchLines, 60);
+    }
+
+    window.goAct = function (idx) {
+      state.act = Math.max(0, Math.min(4, idx));
+      document.querySelectorAll(".act-section").forEach((sec, i) => {
+        sec.classList.toggle("hidden", i !== state.act);
+      });
+      document.querySelectorAll("#chapter-nav .nav-pill").forEach((btn, i) => {
+        const active = i === state.act;
+        btn.classList.toggle("active", active);
+        if (active) {
+          btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      saveState();
+      if (state.act === 2) setTimeout(drawMatchLines, 80);
+    };
+
+    // ==================== 3. ACT 1: SPOT-THE-FLAW ====================
+    const FLAWS_DATA = [
+      {
+        id: "f1",
+        isFlaw: true,
+        claim: "「只要砸錢買進頂尖 AI 團隊與算力，就算公司沿用傳統商業計畫書、不做精實創業試錯，產品創新數量也一定會穩定上升。」",
+        why: "【抓到破綻！】Wang & Wu (2026) 在 Table 4（p. 769）與事件研究 Fig. 3（p. 768）發現：一旦控制 AI × LSM 交互項，單獨導入 AI 而缺乏 LSM 的係數竟然轉為「顯著負值」（軟體 -2.694***、實體 -22.85***）。AI 投資高昂且具黑箱特性，若沒有精實實驗持續提供真實市場反饋資料，反而會因「不良學習」與資源錯置拖累創新。"
+      },
+      {
+        id: "f2",
+        isFlaw: true,
+        claim: "「越是前所未見的顛覆性新產品，AI 的預測能力就越強，因為機器學習演算法不需要歷史資料也能憑空猜中消費者偏好。」",
+        why: "【抓到破綻！】這正好踩中論文第 2.3 節（p. 759）點出的「資料稀缺悖論」：『點子越具創新性，可靠資料就越稀缺』（Thomke 2020）。沒有歷史資料且消費者難以想像用途時，AI 容易陷入 Poor Learning，必須靠 LSM 主動製造第一手原型與實驗資料來校準 AI。"
+      },
+      {
+        id: "f3",
+        isFlaw: false,
+        claim: "「當企業同時提升 AI 能力與精實創業實踐（各高於均值 1 標準差）時，不僅隔年產品數量增加約 20%，平均開發週期也能縮短約 25%（減少約 45 天）。」",
+        why: "【這句是正確的！】完全符合 Table 4（p. 769）的實證結果：AI 擅長分析既有資料與擴大搜尋，LSM 擅長產生新鮮市場回饋資料，兩者形成互補系統，讓軟體與實體新創都能『做得更多、也做得更快』。"
+      },
+      {
+        id: "f4",
+        isFlaw: true,
+        claim: "「AI 與精實創業的互補效應只存在於寫程式的軟體新創；像元氣森林這類實體消費品或硬體公司，因為生產週期長，導入 AI × LSM 幾乎沒有效果。」",
+        why: "【抓到破綻！】論文特別納入 1,200 家實體產品新創與 600 家軟體新創對照（p. 756, 761, 767–773），結果證明兩大族群全面成立！元氣森林靠探索型 AI＋試產轉向無糖氣泡水，實證上實體新創的 AI × LSM 互補係數同樣高度顯著（Table 4 Col 7–10；Table 7 首發開發甚至大降 40.94 天）。"
+      }
+    ];
+
+    function renderFlaws() {
+      const list = document.getElementById("flaw-list");
+      const fb = document.getElementById("flaw-feedback");
+      if (!list) return;
+      list.innerHTML = "";
+      FLAWS_DATA.forEach((item, idx) => {
+        const picked = state.flawsFound.includes(item.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sketch-btn p-3.5 text-left text-sm flex items-start gap-3 transition-all";
+        if (picked) {
+          btn.style.background = "var(--sage-soft)";
+          btn.style.borderColor = "var(--sage)";
+        }
+        btn.innerHTML = `
+          <span class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold border border-[var(--line-ink)]" style="background:${picked ? "var(--sage)" : "var(--paper-tint)"}; color:${picked ? "#fff" : "var(--ink-main)"}">
+            ${picked ? "✓" : idx + 1}
+          </span>
+          <span class="flex-1">${item.claim}</span>
+        `;
+        btn.addEventListener("click", () => {
+          fb.classList.remove("hidden");
+          if (item.isFlaw) {
+            if (!state.flawsFound.includes(item.id)) {
+              state.flawsFound.push(item.id);
+              saveState();
+              renderFlaws();
+            }
+            fb.innerHTML = `<div class="font-bold text-[var(--sage)]">✅ 精準揪出盲點！</div><p>${item.why}</p>`;
+          } else {
+            btn.classList.add("shake-anim");
+            setTimeout(() => btn.classList.remove("shake-anim"), 350);
+            fb.innerHTML = `<div class="font-bold text-[var(--terracotta)]">✋ 等等，這句其實沒有破綻！</div><p>${item.why}</p>`;
+          }
+          checkAct1Done();
+        });
+        list.appendChild(btn);
+      });
+      checkAct1Done();
+    }
+
+    function checkAct1Done() {
+      const done = state.flawsFound.length >= 3;
+      const stamp = document.getElementById("act1-stamp");
+      if (stamp) stamp.classList.toggle("hidden", !done);
+      if (done) {
+        const fb = document.getElementById("flaw-feedback");
+        if (fb && fb.classList.contains("hidden")) {
+          fb.classList.remove("hidden");
+          fb.innerHTML = `<div class="font-bold text-[var(--sage)]">🎉 已揪出全部 3 個盲點！</div><p>核心結論（Table 4, p. 769）：AI 與 LSM 必須成套部署；缺 LSM 的孤立 AI 投資反而可能因為黑箱不良學習而拉低創新產出，且此規律橫跨軟體與實體產品。</p>`;
+        }
+      }
+    }
+
+    // ==================== 4. ACT 2: CLASSIFICATION BUCKETS (DRAG + TAP) ====================
+    const BUCKET_CARDS = [
+      {
+        id: "c1",
+        text: "【元氣森林】分析主流社群數據發現年輕人對糖分與肥胖焦慮，再以小批量試產原型從無糖茶轉向無糖氣泡水（p. 756, 760）",
+        target: "discovery",
+        reason: "這是典型的「探索型 AI × 原型開發」：先用 AI 偵測未知市場需求，再用試產原型驗證並 pivot，屬於 0→1 首發產品開發（H3a）。"
+      },
+      {
+        id: "c2",
+        text: "【Airbnb Plus】用 AI 自動分類房源照片以加速上線，並透過 A/B 測試挑出最關鍵的影像特徵反饋優化演算法（p. 760）",
+        target: "optimization",
+        reason: "這是「最佳化型 AI × 受控實驗」的教科書案例：在既有平台目標明確下，自動化分類流程並用 A/B 測試精煉輸入特徵，加速迭代（H3b）。"
+      },
+      {
+        id: "c3",
+        text: "【Stitch Fix】分析數百萬顧客穿搭檔案與社群時尚趨勢，在生產季前數月預測品類、顏色與版型以降低首發風險（p. 758–759）",
+        target: "discovery",
+        reason: "在高度不確定的時尚換季前預測未知需求、擴大設計搜尋空間，高度仰賴時尚領域專業知識，屬於探索型 AI（p. 758）。"
+      },
+      {
+        id: "c4",
+        text: "【Turing Labs】將產品配方研發流程從「90% 人工變成 90% 數位化」，大幅減輕技術員負荷並提升迭代速度（p. 759）",
+        target: "optimization",
+        reason: "針對既有配方研發流程進行高度自動化與效率最佳化，消除規模化瓶頸，屬於最佳化型 AI（p. 759）。"
+      },
+      {
+        id: "c5",
+        text: "【Table 1 關鍵字組 A】探索（Explore）、搜尋（Search）、洞見（Insight）、預測（Forecast）＋ MVP、試產品、顧客需求驗證（p. 763）",
+        target: "discovery",
+        reason: "Table 1（p. 763）明確定義這組關鍵字對應 Discovery-oriented AI 與 Prototyping，專攻未知市場探索。"
+      },
+      {
+        id: "c6",
+        text: "【Table 1 關鍵字組 B】精煉（Refine）、效率（Efficiency）、自動化（Automate）、微調（Tune）＋ 實驗室、A/B 測試（p. 763）",
+        target: "optimization",
+        reason: "Table 1（p. 763）明確定義這組關鍵字對應 Optimization-oriented AI 與 Controlled Experimentation，專攻既有產品微調。"
+      }
+    ];
+
+    let selectedCardId = null;
+
+    function updateBucketSelectionUI() {
+      const status = document.getElementById("bucket-status");
+      const zones = document.querySelectorAll(".drop-zone");
+      if (selectedCardId) {
+        const card = BUCKET_CARDS.find((c) => c.id === selectedCardId);
+        status.textContent = "👇 已選取卡片，請點選下方目標箱放置：" + (card ? card.text.slice(0, 26) + "…" : "");
+        status.classList.remove("hidden");
+        zones.forEach((z) => z.classList.add("ready-target"));
+      } else {
+        status.classList.add("hidden");
+        zones.forEach((z) => z.classList.remove("ready-target"));
+      }
+    }
+
+    function attemptPlaceCard(cardId, bucketKey) {
+      const card = BUCKET_CARDS.find((c) => c.id === cardId);
+      const fb = document.getElementById("bucket-feedback");
+      if (!card) return;
+      fb.classList.remove("hidden");
+      if (card.target === bucketKey) {
+        state.bucketPlaced[cardId] = bucketKey;
+        selectedCardId = null;
+        saveState();
+        renderBuckets();
+        fb.innerHTML = `<div class="font-bold text-[var(--sage)]">✅ 配對正確！</div><p>${card.reason}</p>`;
+      } else {
+        selectedCardId = null;
+        updateBucketSelectionUI();
+        const zone = document.getElementById("zone-" + bucketKey);
+        if (zone) {
+          zone.classList.add("shake-anim");
+          setTimeout(() => zone.classList.remove("shake-anim"), 360);
+        }
+        fb.innerHTML = `<div class="font-bold text-[var(--terracotta)]">↩️ 放錯箱囉（已彈回重試）！</div><p>提示：思考這張卡是在「降低未知市場不確定性（0→1 首發）」還是「自動化／微調既有產品流程（1→N 迭代）」？論文 Table 5（p. 770）警告，若把這兩者錯配，交互係數不僅不顯著甚至會轉負！</p>`;
+      }
+    }
+
+    function renderBuckets() {
+      const pool = document.getElementById("bucket-pool");
+      const zDisc = document.querySelector("#zone-discovery .zone-items");
+      const zOpt = document.querySelector("#zone-optimization .zone-items");
+      if (!pool || !zDisc || !zOpt) return;
+      pool.innerHTML = "";
+      zDisc.innerHTML = "";
+      zOpt.innerHTML = "";
+
+      BUCKET_CARDS.forEach((card) => {
+        const placed = state.bucketPlaced[card.id];
+        const el = document.createElement("div");
+        el.className = "drag-card text-xs sm:text-sm";
+        el.textContent = card.text;
+
+        if (placed) {
+          el.style.background = placed === "discovery" ? "var(--sage-soft)" : "var(--slate-soft)";
+          el.style.borderColor = placed === "discovery" ? "var(--sage)" : "var(--slate)";
+          el.style.cursor = "default";
+          el.innerHTML = `<span class="font-bold mr-1">✓</span>${card.text}`;
+          (placed === "discovery" ? zDisc : zOpt).appendChild(el);
+        } else {
+          el.setAttribute("draggable", "true");
+          if (selectedCardId === card.id) el.classList.add("selected-card");
+          el.addEventListener("dragstart", (e) => {
+            e.dataTransfer.setData("text/plain", card.id);
+            selectedCardId = card.id;
+            updateBucketSelectionUI();
+          });
+          el.addEventListener("dragend", () => {
+            selectedCardId = null;
+            updateBucketSelectionUI();
+          });
+          el.addEventListener("click", () => {
+            selectedCardId = selectedCardId === card.id ? null : card.id;
+            renderBuckets();
+          });
+          pool.appendChild(el);
+        }
+      });
+
+      updateBucketSelectionUI();
+      const allDone = Object.keys(state.bucketPlaced).length === BUCKET_CARDS.length;
+      const stamp = document.getElementById("act2-stamp");
+      if (stamp) stamp.classList.toggle("hidden", !allDone);
+      if (allDone) {
+        pool.innerHTML = `<div class="sm:col-span-2 text-center py-3 text-sm font-bold text-[var(--sage)]">🎉 全部 6 張實務卡歸位！你已掌握 Table 5 的 2×2 黃金配對邏輯。</div>`;
+      }
+    }
+
+    function initBucketDropZones() {
+      document.querySelectorAll(".drop-zone").forEach((zone) => {
+        const bucketKey = zone.getAttribute("data-bucket");
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          zone.classList.add("drag-over");
+        });
+        zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          const cardId = e.dataTransfer.getData("text/plain") || selectedCardId;
+          if (cardId) attemptPlaceCard(cardId, bucketKey);
+        });
+        zone.addEventListener("click", () => {
+          if (selectedCardId) attemptPlaceCard(selectedCardId, bucketKey);
+        });
+      });
+    }
+
+    // ==================== 5. ACT 3: SVG LINE MATCHING ====================
+    const MATCH_LEFT = [
+      { id: "L1", text: "質疑 1：新創在微信與職缺吹牛「蹭 AI 熱度」，文本指標真的可信嗎？" },
+      { id: "L2", text: "質疑 2：AI 採用有內生性——會不會是本來就強的新創才買 AI？" },
+      { id: "L3", text: "質疑 3：精實創業（LSM）也有內生性，怎麼排除公司體質干擾？" },
+      { id: "L4", text: "質疑 4：怎麼從公開資料精準區分軟體與實體產品的「首發 vs. 迭代」？" }
+    ];
+    const MATCH_RIGHT = [
+      { id: "R2", text: "武器 A：以 3,231 項省級 AI 補貼政策＋同業 AI 採用新聞作為 2SLS 工具變數，並以簡化式安慰劑檢定（Table E.1）驗證排他性" },
+      { id: "R4", text: "武器 B：軟體看著作權版本號（V1.0 為首發、V4.3 為迭代）；實體看產品商標是否包含公司前所未有的新子類別（Subclass）" },
+      { id: "R1", text: "武器 C：從樣本逾 8.5 萬件專利中抓出 2,000 件 AI 專利（IPC G06N），驗證文本指標與真實 AI 專利高度顯著相關（Table B.2）" },
+      { id: "R3", text: "武器 D：採用跨省、跨產業「共享董事（Shared Board Member）」之他公司 LSM 均值作為策略外溢工具變數（p. 767）" }
+    ];
+    const MATCH_ANSWERS = { L1: "R1", L2: "R2", L3: "R3", L4: "R4" };
+    const MATCH_COLORS = { L1: "#6A8270", L2: "#61798A", L3: "#BC9C5E", L4: "#877283" };
+    const MATCH_EXPLAIN = {
+      L1: "正確！Appendix B（p. 775–776, Table B.2）以 2,000 件 AI 專利驗證微信、新聞、職缺三指標皆具顯著效度，粉碎『只會吹牛』的質疑。",
+      L2: "正確！2011–2020 年 3,231 項省級 AI 政策（55% 為省內跨時變異）＋同業 AI 新聞提供強大外生推力（F > 600），且 Table E.1 證明對未採用 AI 的公司無效。",
+      L3: "正確！跨省跨業共享董事會傳遞管理建議（LSM 外溢），卻不受同一產業或同一省分的系統性需求衝擊影響，成功切斷內生性（p. 767）。",
+      L4: "正確！軟著 V1.0 與商標新子類別（Subclass）是中國企業上市前常規的 IP 保護動作，客觀區分 0→1 首發與 1→N 迭代（p. 761）。"
+    };
+
+    let pickedLeftId = null;
+
+    function renderMatch() {
+      const leftBox = document.getElementById("match-left");
+      const rightBox = document.getElementById("match-right");
+      const banner = document.getElementById("match-mobile-banner");
+      const counter = document.getElementById("match-counter");
+      if (!leftBox || !rightBox) return;
+
+      leftBox.innerHTML = "";
+      rightBox.innerHTML = "";
+
+      if (pickedLeftId) {
+        const item = MATCH_LEFT.find((x) => x.id === pickedLeftId);
+        banner.textContent = "👇 已選取：" + item.text.slice(0, 24) + "… 請點選下方對應解法武器";
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      MATCH_LEFT.forEach((item, idx) => {
+        const matchedR = state.matchPairs[item.id];
+        const color = MATCH_COLORS[item.id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "node-" + item.id;
+        btn.className = "sketch-btn w-full p-3 text-left text-xs sm:text-sm flex items-start justify-between gap-2";
+        if (pickedLeftId === item.id) {
+          btn.style.borderColor = "var(--terracotta)";
+          btn.style.background = "var(--terracotta-soft)";
+        } else if (matchedR) {
+          btn.style.borderColor = color;
+          btn.style.background = "var(--paper-tint)";
+        }
+        btn.innerHTML = `
+          <span>${item.text}</span>
+          ${matchedR ? `<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold text-white" style="background:${color}">配對 ${idx + 1}</span>` : ""}
+        `;
+        btn.addEventListener("click", () => {
+          if (matchedR) return;
+          pickedLeftId = pickedLeftId === item.id ? null : item.id;
+          renderMatch();
+        });
+        leftBox.appendChild(btn);
+      });
+
+      MATCH_RIGHT.forEach((item) => {
+        const matchedL = Object.keys(state.matchPairs).find((k) => state.matchPairs[k] === item.id);
+        const lIdx = matchedL ? MATCH_LEFT.findIndex((x) => x.id === matchedL) : -1;
+        const color = matchedL ? MATCH_COLORS[matchedL] : null;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "node-" + item.id;
+        btn.className = "sketch-btn w-full p-3 text-left text-xs sm:text-sm flex items-start justify-between gap-2";
+        if (pickedLeftId && !matchedL) {
+          btn.style.borderStyle = "dashed";
+          btn.style.borderColor = "var(--terracotta)";
+        }
+        if (matchedL) {
+          btn.style.borderColor = color;
+          btn.style.background = "var(--paper-tint)";
+        }
+        btn.innerHTML = `
+          <span>${item.text}</span>
+          ${matchedL ? `<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold text-white" style="background:${color}">配對 ${lIdx + 1}</span>` : ""}
+        `;
+        btn.addEventListener("click", () => {
+          if (!pickedLeftId || matchedL) return;
+          const fb = document.getElementById("match-feedback");
+          fb.classList.remove("hidden");
+          if (MATCH_ANSWERS[pickedLeftId] === item.id) {
+            state.matchPairs[pickedLeftId] = item.id;
+            const okMsg = MATCH_EXPLAIN[pickedLeftId];
+            pickedLeftId = null;
+            saveState();
+            renderMatch();
+            fb.innerHTML = `<div class="font-bold text-[var(--sage)]">✅ 連線成功！</div><p>${okMsg}</p>`;
+          } else {
+            btn.classList.add("shake-anim");
+            setTimeout(() => btn.classList.remove("shake-anim"), 350);
+            fb.innerHTML = `<div class="font-bold text-[var(--terracotta)]">❌ 武器對錯目標囉！</div><p>提示：請對照「效度驗證（專利）」vs.「AI 內生性（省級政策）」vs.「LSM 內生性（共享董事）」vs.「依變數定義（V1.0／新子類別）」。</p>`;
+          }
+        });
+        rightBox.appendChild(btn);
+      });
+
+      const count = Object.keys(state.matchPairs).length;
+      if (counter) counter.textContent = `已正確配對 ${count} / 4`;
+      const stamp = document.getElementById("act3-stamp");
+      if (stamp) stamp.classList.toggle("hidden", count < 4);
+      setTimeout(drawMatchLines, 30);
+    }
+
+    function drawMatchLines() {
+      const svg = document.getElementById("match-svg");
+      const container = document.getElementById("match-container");
+      if (!svg || !container || svg.offsetParent === null) return;
+      const svgRect = svg.getBoundingClientRect();
+      svg.innerHTML = "";
+      Object.keys(state.matchPairs).forEach((lId) => {
+        const rId = state.matchPairs[lId];
+        const lEl = document.getElementById("node-" + lId);
+        const rEl = document.getElementById("node-" + rId);
+        if (!lEl || !rEl) return;
+        const lRect = lEl.getBoundingClientRect();
+        const rRect = rEl.getBoundingClientRect();
+        const x1 = 0;
+        const y1 = lRect.top + lRect.height / 2 - svgRect.top;
+        const x2 = svgRect.width;
+        const y2 = rRect.top + rRect.height / 2 - svgRect.top;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const cx = svgRect.width / 2;
+        path.setAttribute("d", `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", MATCH_COLORS[lId]);
+        path.setAttribute("stroke-width", "2.6");
+        path.setAttribute("stroke-dasharray", "6 4");
+        svg.appendChild(path);
+      });
+    }
+
+    // ==================== 6. ACT 4: SIMULATOR + SCENARIO RPG ====================
+    function updateSimulator(fromInput) {
+      const ids = ["disc", "proto", "unc", "opt", "exp"];
+      ids.forEach((k) => {
+        const el = document.getElementById("sim-" + k);
+        if (!el) return;
+        if (fromInput) {
+          state.sim[k] = parseFloat(el.value);
+        } else {
+          el.value = state.sim[k];
+        }
+        const lbl = document.getElementById("val-" + k);
+        if (lbl) lbl.textContent = `+${state.sim[k].toFixed(1)} SD`;
+      });
+
+      const { disc, proto, unc, opt, exp } = state.sim;
+      // Stylized empirical mapping from Table 4, 5, 6, 7
+      const discProto = disc * proto;
+      const optExp = opt * exp;
+      const isolatedAiPenalty = (disc > 0 && proto === 0) || (opt > 0 && exp === 0);
+
+      const firstDelta = isolatedAiPenalty && proto === 0
+        ? (-0.8 * disc)
+        : (0.44 * discProto + 1.67 * discProto * (unc * 0.6));
+      const time1 = Math.max(95, Math.round(170 - 24.6 * discProto + (disc > 0 && proto === 0 ? 18 * disc : 0)));
+      const time2 = Math.max(175, Math.round(220 - 9.2 * optExp + (opt > 0 && exp === 0 ? 12 * opt : 0)));
+      const qualDelta = Math.max(0, 0.15 * optExp);
+
+      const outFirst = document.getElementById("out-first");
+      const outTime1 = document.getElementById("out-time1");
+      const outTime2 = document.getElementById("out-time2");
+      const outQual = document.getElementById("out-qual");
+      const diag = document.getElementById("sim-diagnosis");
+
+      if (outFirst) {
+        outFirst.textContent = `${firstDelta >= 0 ? "+" : ""}${firstDelta.toFixed(1)} 件`;
+        outFirst.style.color = firstDelta < 0 ? "var(--terracotta)" : "var(--sage)";
+      }
+      if (outTime1) outTime1.textContent = `${time1} 天`;
+      if (outTime2) outTime2.textContent = `${time2} 天`;
+      if (outQual) outQual.textContent = `+${qualDelta.toFixed(2)} 件`;
+
+      if (diag) {
+        if (isolatedAiPenalty) {
+          diag.style.background = "var(--terracotta-soft)";
+          diag.style.borderColor = "var(--terracotta)";
+          diag.innerHTML = `<strong class="text-[var(--terracotta)]">⚠️ 偵測到「孤立 AI 陷阱」（Table 4, p. 769）</strong>：你投入了 AI 卻把對應的精實實踐設為 0！缺少原型驗證或 A/B 測試回饋資料，AI 易陷入不良學習，開發時間反而拉長、創新產出受損。`;
+        } else if (discProto >= 1 && unc >= 1.5) {
+          diag.style.background = "var(--sage-soft)";
+          diag.style.borderColor = "var(--sage)";
+          diag.innerHTML = `<strong class="text-[var(--sage)]">🚀 高動盪市場的超額紅利（Table 6, p. 771）</strong>：產業不確定性極高時，探索型 AI × 原型開發的三階交互效應大爆發，首發動能倍增且開發天數大幅縮短！`;
+        } else if (optExp >= 1.5) {
+          diag.style.background = "var(--slate-soft)";
+          diag.style.borderColor = "var(--slate)";
+          diag.innerHTML = `<strong class="text-[var(--slate)]">🏆 迭代精煉與品質認證雙贏（Table 7, p. 773）</strong>：最佳化型 AI × 受控實驗強強聯手，不僅縮短迭代週期，更顯著拉升中立第三方（ISO 等）認證高品質產品數。`;
+        } else {
+          diag.style.background = "var(--paper-tint)";
+          diag.style.borderColor = "var(--line-pencil)";
+          diag.innerHTML = `<strong>⚖️ 均衡配置狀態</strong>：探索雙引擎負責 0→1 首發與營業版圖擴張，最佳化雙引擎負責 1→N 迭代與品質認證。試著把不確定性拉到 +2.0 SD 或把精實強度降為 0 觀察變化！`;
+        }
+      }
+      if (fromInput) saveState();
+    }
+
+    const RPG_QUESTIONS = [
+      {
+        id: "q1",
+        title: "情境 1｜高動盪新賽道（對標元氣森林跨入無糖新飲品）",
+        prompt: "你的實體消費品新創正準備跨入一個失敗率極高、消費者偏好尚未定型的全新健康飲品市場，董事會只給你一筆預算。依 Wang & Wu (2026) 實證，哪種配置最能縮短首發時間並成功開拓新營業範圍？",
+        options: [
+          {
+            label: "A. 先導入 RPA 流程自動化（最佳化型 AI）＋ 嚴謹的 A/B 測試，確保每個製程零失誤",
+            ok: false,
+            why: "錯誤！Table 5（p. 770）指出最佳化型 AI × 受控實驗只對「既有產品迭代」有效，在未知新市場中目標函數尚未確立，過早最佳化無法解決需求不確定性。"
+          },
+          {
+            label: "B. 投資探索型 AI 分析社群與市場趨勢 ＋ 搭配原型開發（MVP 試產）快速投放並依回饋轉向",
+            ok: true,
+            why: "完全正確！Table 5、Table 6 與 Table 7（pp. 770–773）證實：「探索型 AI × 原型開發」在市場不確定性高時威力最強（實體額外 +2.3 首發商標），並能將實體首發時間大降約 40.9 天（~15%）、顯著帶動營業執照新增經營範圍（+2%–7%）。"
+          },
+          {
+            label: "C. 把全部預算拿去買頂尖探索型 AI 模型，省下線下試產與訪談成本，直接照 AI 預測量產",
+            ok: false,
+            why: "危險陷阱！Table 4（p. 769）與 Fig. 3（p. 768）證實，對實體產品新創而言「只買 AI 不做 LSM」反而會對創新造成負面衝擊（-22.85***），因為缺乏原型回饋資料會引發不良學習。"
+          }
+        ]
+      },
+      {
+        id: "q2",
+        title: "情境 2｜爆款產品精煉與衝刺 ISO 品質認證（對標 Airbnb Plus / 成熟硬體 v2.0）",
+        prompt: "你的核心產品已經驗證市場需求並穩定銷售，現在競爭對手湧入，你必須更快推出改版（Iterative Releases）並拿下第三方 ISO 高品質認證。該把資源押在哪一組？",
+        options: [
+          {
+            label: "A. 最佳化型 AI 自動化研發／分類流程 ＋ 受控實驗（A/B Testing / 多臂老虎機）持續精煉特徵",
+            ok: true,
+            why: "完全正確！Table 5（p. 770）與 Table 7（p. 772–773）證實：「最佳化型 AI × 受控實驗」專攻迭代產品（軟體 0.535**、實體 2.505**），縮短迭代開發時間約 5%，且是唯一顯著提升中立第三方高品質認證產品數（+0.15 件）的組合！"
+          },
+          {
+            label: "B. 探索型 AI ＋ 受控實驗（A/B Testing），一邊探索全新市場一邊微調按鈕",
+            ok: false,
+            why: "踩到「交叉錯配」地雷！Table 5（p. 770）顯示 <code>Controlled Experimentation × Discovery AI</code> 在首發甚至呈現顯著負值（-0.468* / -1.063***），在迭代則不顯著，因為兩者的研發階段目標與所需知識完全不對齊。"
+          },
+          {
+            label: "C. 最佳化型 AI ＋ 原型開發（MVP 訪談），把工廠自動化拿來做質性探索",
+            ok: false,
+            why: "同樣是交叉錯配！Table 5（p. 770）顯示 <code>Prototyping × Optimization AI</code> 在軟體與實體迭代皆出現顯著負值（軟體 -0.506* / -1.994***；實體 -1.439* / -2.491**），資源錯置反傷創新。"
+          }
+        ]
+      }
+    ];
+
+    function renderRPG() {
+      const box = document.getElementById("rpg-container");
+      if (!box) return;
+      box.innerHTML = "";
+      let solvedCount = 0;
+
+      RPG_QUESTIONS.forEach((q) => {
+        const chosenIdx = state.rpgAnswers[q.id];
+        const isSolved = typeof chosenIdx === "number" && q.options[chosenIdx] && q.options[chosenIdx].ok;
+        if (isSolved) solvedCount++;
+
+        const card = document.createElement("div");
+        card.className = "sketch-soft p-4 space-y-3";
+        card.innerHTML = `
+          <div class="font-bold text-sm sm:text-base">${q.title}</div>
+          <p class="text-xs sm:text-sm text-[var(--ink-muted)]">${q.prompt}</p>
+          <div class="grid gap-2 rpg-opts"></div>
+          <div class="rpg-fb ${typeof chosenIdx === "number" ? "" : "hidden"} p-3 rounded-lg text-xs sm:text-sm border"></div>
+        `;
+        const optsBox = card.querySelector(".rpg-opts");
+        const fbBox = card.querySelector(".rpg-fb");
+
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sketch-btn p-3 text-left text-xs sm:text-sm";
+          if (chosenIdx === i) {
+            btn.style.background = opt.ok ? "var(--sage-soft)" : "var(--terracotta-soft)";
+            btn.style.borderColor = opt.ok ? "var(--sage)" : "var(--terracotta)";
+          }
+          btn.textContent = opt.label;
+          btn.addEventListener("click", () => {
+            state.rpgAnswers[q.id] = i;
+            saveState();
+            renderRPG();
+          });
+          optsBox.appendChild(btn);
+        });
+
+        if (typeof chosenIdx === "number") {
+          const picked = q.options[chosenIdx];
+          fbBox.style.background = picked.ok ? "var(--sage-soft)" : "var(--terracotta-soft)";
+          fbBox.style.borderColor = picked.ok ? "var(--sage)" : "var(--terracotta)";
+          fbBox.innerHTML = `<strong>${picked.ok ? "✅ 決策命中！" : "❌ 再試一次（零壓力重試）："}</strong> ${picked.why}`;
+        }
+
+        box.appendChild(card);
+      });
+
+      const stamp = document.getElementById("act4-stamp");
+      if (stamp) stamp.classList.toggle("hidden", solvedCount < RPG_QUESTIONS.length);
+    }
+
+    // ==================== 7. ACT 5: INTERACTIVE SVG CONCEPT MAP ====================
+    const CONCEPT_NODES = [
+      {
+        id: "ai_hetero", label: "AI 異質性與黑箱", sub: "非鐵板一塊", x: 110, y: 185, w: 150, h: 56, color: "var(--ochre)", soft: "var(--ochre-soft)",
+        a: "AI 的異質構念（Heterogeneous Construct）與黑箱不良學習（pp. 756–759）",
+        b: "「將 AI 視為異質構念至關重要，因為不同類型的 AI 能力需要截然不同的組織流程才能發揮最佳效益；單獨導入 AI 而不搭配 LSM 可能帶來有限甚至負面的回報。」（p. 756, 769, 772）",
+        c: "別把 AI 當萬靈丹！它其實分成『找新機會的雷達』與『加速舊流程的馬達』，兩者都需要組織流程餵進真實世界的新鮮資料，否則黑箱演算法只會越算越偏。",
+        d: "借鏡 IT 雙元性（March 1991）與經濟學互補性理論，破解為何 AI 投資飆升卻回報懸殊的生產力悖論。",
+        e: "技術本身不是護城河，「技術 × 組織流程」的精準對齊才是。",
+        f: "企業盤點 AI 專案時，應先強制標記每個專案屬於探索型還是最佳化型，再配對對應的驗證流程。"
+      },
+      {
+        id: "disc_ai", label: "探索型 AI", sub: "Discovery-oriented", x: 315, y: 80, w: 146, h: 54, color: "var(--sage)", soft: "var(--sage-soft)",
+        a: "探索型 AI（Discovery-oriented AI）（p. 758）",
+        b: "「專注於分析大型資料集以揭露隱藏模式、趨勢並形成假設，用來界定產品方向、驗證市場需求，並提高目標函數正確性的把握度。」（p. 758）",
+        c: "幫團隊在未知領域開雷達、找「應該做什麼（Do the right thing）」的 AI，例如元氣森林抓社群無糖焦慮、Stitch Fix 季前預測穿搭需求。",
+        d: "對應組織學習的 Exploration，高度仰賴深厚的產業領域知識來問對問題與解讀結果（Lebovitz et al. 2021）。",
+        e: "探索型 AI 無法單獨保證成功，必須與原型開發結盟。",
+        f: "新藥靶點發掘、新消費品口味趨勢偵測、B2B 潛在利基市場掃描。"
+      },
+      {
+        id: "proto", label: "原型開發 (MVP)", sub: "Prototyping", x: 315, y: 185, w: 146, h: 54, color: "var(--sage)", soft: "var(--sage-soft)",
+        a: "精實創業實踐一：原型開發（Prototyping / MVP）（p. 757–758）",
+        b: "「專注於開發最小可行產品（MVP）以在上市前收集消費者洞見並處理不確定性，通常涉及訪談或問卷等質性方法，需要產業專屬專業知識。」（p. 757–758）",
+        c: "快速做個能測試核心假設的樣品丟進市場，看顧客真實反應，不對就立刻轉向（pivot）。",
+        d: "傳統原型摸索耗時費力，探索型 AI 幫它大幅縮窄搜尋範圍；反過來，原型收集的第一手資料幫 AI 避免不良學習。",
+        e: "與探索型 AI 目標一致、知識相通，構成 0→1 首發的黃金搭檔（H3a）。",
+        f: "餐飲連鎖的快閃試賣店、硬體新創的 3D 列印預購驗證頁。"
+      },
+      {
+        id: "opt_ai", label: "最佳化型 AI", sub: "Optimization-oriented", x: 315, y: 295, w: 146, h: 54, color: "var(--slate)", soft: "var(--slate-soft)",
+        a: "最佳化型 AI（Optimization-oriented AI）（p. 758–759）",
+        b: "「在目標函數已確立的情況下，專注於精煉、自動化並最佳化既有流程、產品與策略，跨產業通用性較高，如 RPA 與流程自動化。」（p. 758）",
+        c: "目標已經很清楚了，現在要『把事情做得又快又好（Do the thing right）』，例如 Turing Labs 90% 配方數位化、Airbnb 房源照片自動分類。",
+        d: "對應組織學習的 Exploitation，依賴結構化資料與通用工程技術，擅長消除規模化瓶頸。",
+        e: "若錯配到早期原型探索階段反而會削弱創新（Table 5 負係數）。",
+        f: "客服工單自動分流、工廠瑕疵視覺檢測、供應鏈自動補貨排程。"
+      },
+      {
+        id: "ctrl_exp", label: "受控實驗 (A/B)", sub: "Controlled Exp.", x: 525, y: 295, w: 152, h: 54, color: "var(--slate)", soft: "var(--slate-soft)",
+        a: "精實創業實踐二：受控實驗（Controlled Experimentation）（p. 758, 760）",
+        b: "「利用既有產品產生的數位軌跡，透過統計方法系統性地測試並精煉特定功能以最佳化績效；並回饋最關鍵特徵以精煉最佳化型 AI。」（p. 758, 760）",
+        c: "像科學家一樣做 A/B 測試或多臂老虎機實驗，找出哪個功能最有效，再把答案餵回 AI 讓系統越跑越精準。",
+        d: "與最佳化型 AI 同樣仰賴跨產業通用的統計與工程技能，兩者形成雙向強化（H3b）。",
+        e: "是驅動迭代速度與第三方 ISO 品質認證的核心引擎。",
+        f: "SaaS 訂閱頁定價實驗、App 推薦演算法線上分流測試、工業參數田口實驗。"
+      },
+      {
+        id: "first_out", label: "首發與版圖擴張", sub: "快 15%・新市場", x: 525, y: 120, w: 152, h: 56, color: "var(--sage)", soft: "var(--sage-soft)",
+        a: "0→1 創新產出：首發產品、首發縮時與營業範圍擴張（Table 5 & 7）",
+        b: "「探索型 AI × 原型開發顯著提升首發軟體（0.437**）與實體商標（1.433**），縮短首發開發時間約 15%（軟體 -24.6 天、實體 -40.9 天），並帶動營業範圍擴張 2%–7%。」（p. 770–773）",
+        c: "不只是多生出新產品，還幫公司合法跨進全新的營業賽道，而且實體製造業省下的時間甚至比軟體更驚人。",
+        d: "以軟著 V1.0、商標新子類別、營業執照新增經營範圍三種客觀行政紀錄交叉驗證。",
+        e: "想跨界開闢第二成長曲線，必須靠探索雙引擎。",
+        f: "企業內部創業（Intrapreneurship）評估新事業部 KPI 時，應追蹤首發縮時與新市場驗證數。"
+      },
+      {
+        id: "iter_out", label: "迭代與 ISO 品質", sub: "快 5%・高品質", x: 725, y: 295, w: 146, h: 56, color: "var(--slate)", soft: "var(--slate-soft)",
+        a: "1→N 創新產出：迭代產品、迭代縮時與 ISO 品質認證（Table 5 & 7）",
+        b: "「最佳化型 AI × 受控實驗顯著提升迭代軟體（0.535**）與實體商標（2.505**），縮短迭代開發約 5%，並使中立第三方品質認證產品增加 0.15 件。」（p. 770–773）",
+        c: "證明 AI × 精實不是只會量產廉價劣質品，而是真的能把既有產品打磨到拿下 ISO 等硬核品質認證。",
+        d: "以中立第三方認證（ISO 等）直接回應「數量灌水」質疑，並以融資額（Table A.1）與百度搜尋指數（Table A.2）驗證商業價值。",
+        e: "想建立長期產品護城河與品質口碑，必須靠最佳化雙引擎。",
+        f: "醫療器材、車用零件或金融軟體改版時，以受控實驗搭配 AI 測試自動化守住高合規品質。"
+      },
+      {
+        id: "unc_causal", label: "動盪調節＆因果防線", sub: "3,231 政策・Table 6", x: 725, y: 120, w: 154, h: 56, color: "var(--terracotta)", soft: "var(--terracotta-soft)",
+        a: "市場不確定性調節（Table 6）與三重因果防線（App. B, D, E, F）",
+        b: "「在高不確定性產業中，探索型 AI × 原型開發額外帶來 +1.7 首發軟著與 +2.3 首發商標；並以 3,231 項省級 AI 政策、共享董事 2SLS 與簡化式檢定確立因果。」（p. 766–771, 778）",
+        c: "市場越亂、探索雙引擎越神；同時靠政府政策與董事網絡外溢，把「好公司本來就強」的質疑徹底封死。",
+        d: "結合 CS-DiD 事件研究、2,000 件 AI 專利效度驗證、對數轉換與 CEM 配對，達到頂刊 Management Science 最高嚴謹度。",
+        e: "面對高度不確定環境，投資組織互補能力比單純買工具更關鍵。",
+        f: "政府制定產業 AI 政策時，應把『精實實驗輔導』綁進補貼條件，避免企業拿到補助卻陷入孤立 AI 負報酬。"
+      }
+    ];
+
+    const CONCEPT_EDGES = [
+      { from: "ai_hetero", to: "disc_ai" },
+      { from: "ai_hetero", to: "opt_ai" },
+      { from: "disc_ai", to: "proto" },
+      { from: "disc_ai", to: "first_out" },
+      { from: "proto", to: "first_out" },
+      { from: "opt_ai", to: "ctrl_exp" },
+      { from: "ctrl_exp", to: "iter_out" },
+      { from: "first_out", to: "unc_causal" },
+      { from: "iter_out", to: "unc_causal" }
+    ];
+
+    function renderConceptMap() {
+      const edgesG = document.getElementById("cm-edges");
+      const nodesG = document.getElementById("cm-nodes");
+      if (!edgesG || !nodesG) return;
+      edgesG.innerHTML = "";
+      nodesG.innerHTML = "";
+
+      const activeId = state.selectedConcept || "ai_hetero";
+      const nodeMap = {};
+      CONCEPT_NODES.forEach((n) => { nodeMap[n.id] = n; });
+
+      CONCEPT_EDGES.forEach((e) => {
+        const a = nodeMap[e.from];
+        const b = nodeMap[e.to];
+        const isHot = e.from === activeId || e.to === activeId;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", a.x);
+        line.setAttribute("y1", a.y);
+        line.setAttribute("x2", b.x);
+        line.setAttribute("y2", b.y);
+        line.setAttribute("class", "cm-edge");
+        line.setAttribute("stroke", isHot ? "var(--terracotta)" : "var(--line-pencil)");
+        line.setAttribute("stroke-width", isHot ? "2.8" : "1.6");
+        line.setAttribute("stroke-dasharray", isHot ? "none" : "5 4");
+        line.setAttribute("marker-end", isHot ? "url(#arrow-active)" : "url(#arrow-muted)");
+        edgesG.appendChild(line);
+      });
+
+      CONCEPT_NODES.forEach((n) => {
+        const isSelected = n.id === activeId;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "cm-node");
+        g.addEventListener("click", () => {
+          state.selectedConcept = n.id;
+          saveState();
+          renderConceptMap();
+        });
+
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", n.x - n.w / 2);
+        rect.setAttribute("y", n.y - n.h / 2);
+        rect.setAttribute("width", n.w);
+        rect.setAttribute("height", n.h);
+        rect.setAttribute("rx", "12");
+        rect.setAttribute("fill", isSelected ? n.soft : "var(--paper-card)");
+        rect.setAttribute("stroke", isSelected ? "var(--terracotta)" : n.color);
+        rect.setAttribute("stroke-width", isSelected ? "3" : "1.8");
+
+        const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t1.setAttribute("x", n.x);
+        t1.setAttribute("y", n.y - 4);
+        t1.setAttribute("text-anchor", "middle");
+        t1.setAttribute("fill", "var(--ink-main)");
+        t1.setAttribute("font-size", "13");
+        t1.setAttribute("font-weight", "700");
+        t1.textContent = n.label;
+
+        const t2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t2.setAttribute("x", n.x);
+        t2.setAttribute("y", n.y + 14);
+        t2.setAttribute("text-anchor", "middle");
+        t2.setAttribute("fill", "var(--ink-muted)");
+        t2.setAttribute("font-size", "10.5");
+        t2.textContent = n.sub;
+
+        g.appendChild(rect);
+        g.appendChild(t1);
+        g.appendChild(t2);
+        nodesG.appendChild(g);
+      });
+
+      const node = nodeMap[activeId];
+      const box = document.getElementById("cm-detail-box");
+      if (node && box) {
+        box.innerHTML = `
+          <div class="font-hand text-lg font-bold text-[var(--ink-main)] pb-1 border-b border-[var(--line-pencil)]">📍 ${node.label}（${node.sub}）— 六維深度拆解</div>
+          <div><strong class="text-[var(--slate)]">a. 概念定位：</strong>${node.a}</div>
+          <div><strong class="text-[var(--slate)]">b. 原話解釋（原文中譯）：</strong>${node.b}</div>
+          <div><strong class="text-[var(--slate)]">c. 白話說明：</strong>${node.c}</div>
+          <div><strong class="text-[var(--slate)]">d. 背後推導與動機：</strong>${node.d}</div>
+          <div><strong class="text-[var(--slate)]">e. 傳達的核心訊息：</strong>${node.e}</div>
+          <div><strong class="text-[var(--slate)]">f. 跨場景應用發想：</strong>${node.f}</div>
+        `;
+      }
+    }
+
+    // ==================== 8. MARKDOWN CHEAT SHEET GENERATOR ====================
+    function buildMarkdown() {
+      const checked = Array.from(document.querySelectorAll(".md-opt:checked")).map((el) => el.value);
+      const parts = [
+        "# Wang & Wu (2026) 速查表｜AI、精實創業法與產品創新",
+        "> **出處**：Xiaoning Wang & Lynn Wu (2026), *Artificial Intelligence, Lean Startup Method, and Product Innovations*, Management Science, Vol. 72, No. 1, pp. 756–782.",
+        ""
+      ];
+
+      if (checked.includes("core")) {
+        parts.push(
+          "## 1. 核心問題與 AI 投資悖論",
+          "- **資料集**：2011–2020 年 **1,800 家中國新創**（600 家軟體＋1,200 家實體產品；10,641 筆觀察值）。",
+          "- **AI 黑箱與資料稀缺悖論（p. 759）**：創新點子越新穎，歷史可靠資料越稀疏，AI 易陷入「不良學習（Poor Learning）」。",
+          "- **核心發現（H1 & H2，Table 4, p. 769）**：單買 AI 不做 LSM，單獨 AI 係數竟轉為**顯著負值**（軟體 -2.694***、實體 -22.85***）；兩者並行則能產品產出 **+20%**、開發時間縮短 **25%（-45 天）**。",
+          ""
+        );
+      }
+
+      if (checked.includes("matrix")) {
+        parts.push(
+          "## 2. 2×2 黃金互補矩陣（Table 5, p. 770）",
+          "| 配對組合 | 主攻階段 | 所需知識 | 代表案例 | 實證結論 |",
+          "|---|---|---|---|---|",
+          "| **探索型 AI × 原型開發 (MVP)** | 0→1 首發產品（H3a） | 深厚產業領域知識 | 元氣森林、Stitch Fix | 顯著正向互補；縮短首發約 15%；營業範圍 +2%–7% |",
+          "| **最佳化型 AI × 受控實驗 (A/B)** | 1→N 迭代產品（H3b） | 跨產業通用統計/工程 | Airbnb Plus、Turing Labs | 顯著正向互補；縮短迭代約 5%；ISO 認證 +0.15 件 |",
+          "| **交叉錯配（Prototyping×Opt / Exp×Disc）** | 階段與知識錯置 | 不對齊 | — | 不顯著或**顯著為負**（資源錯置反傷創新） |",
+          ""
+        );
+      }
+
+      if (checked.includes("methods")) {
+        parts.push(
+          "## 3. 測量效度與因果推論防線",
+          "- **多源文本指標**：徵才職缺＋微信公眾號＋主流新聞取 PCA（神經網路交叉驗證準確率 99%）。",
+          "- **效度驗證（App. B）**：與 2,000 件 AI 專利（IPC G06N）顯著正相關；拿國資基金者 LSM 較低、股東投票權集中（高 HHI）者 LSM 較高。",
+          "- **2SLS 工具變數**：① 26 省 **3,231 項省級 AI 補貼政策**（55% 省內跨時變異）＋同業 AI 新聞；② 跨省跨業「共享董事」LSM 外溢。",
+          "- **排他性與穩健性**：簡化式檢定（Table E.1）顯示政策只對 AI 採用者顯著；另通過 CS-DiD 事件研究、融資額（Table A.1）、百度搜尋指數（Table A.2）、對數轉換與 CEM 配對。",
+          ""
+        );
+      }
+
+      if (checked.includes("numbers")) {
+        parts.push(
+          "## 4. 關鍵實證數字（Table 3–7）",
+          "- **Table 3（H1）**：AI +1 SD → 軟體隔年 +0.6 首發 / +0.4 迭代；實體 +2.5 首發 / +2 迭代（+10%）。",
+          "- **Table 5（H3a/H3b）**：Discovery×Prototyping（軟體首發 FE 0.437** / 2SLS 1.073***；實體首發 FE 1.433** / 2SLS 7.058***）；Optimization×Controlled Exp（軟體迭代 FE 0.535** / 2SLS 2.502***；實體迭代 FE 2.505** / 2SLS 3.257**）。",
+          "- **Table 6（不確定性調節）**：三階交互項軟體 **1.673***、實體 **2.302***（高不確定性下威力倍增）。",
+          "- **Table 7（速度／版圖／品質）**：首發縮時（軟體 -24.61 天、實體 -40.94 天，約 -15%）；迭代縮時（軟體 -9.24 天、實體 -6.77 天，約 -5%）；新營業範圍 +2%–7%；ISO 認證產品 +0.15 件。",
+          ""
+        );
+      }
+
+      if (checked.includes("takeaways")) {
+        parts.push(
+          "## 5. 管理啟示與跨場景應用",
+          "- **對創辦人**：依產品生命週期精準配置——新賽道押「探索型 AI＋MVP 試產」，成熟品押「最佳化型 AI＋A/B 測試」，切忌孤立投資或交叉錯配。",
+          "- **對創投與政策制定者**：單純補貼或要求企業導入 AI 若無精實實驗文化配套，可能產生負報酬（p. 772）。",
+          "- **跨軟硬體通用**：實體製造與消費品企業同樣高度受惠，甚至在首發縮短天數上效益更大。",
+          ""
+        );
+      }
+
+      if (checked.includes("notes") && state.annotations.length > 0) {
+        parts.push("## 6. 我的反白重點與個人附註");
+        state.annotations.forEach((a, i) => {
+          parts.push(`${i + 1}. **「${a.quote}」**（第 ${a.act + 1} 幕）${a.note ? `\n   - 附註：${a.note}` : ""}`);
+        });
+        parts.push("");
+      }
+
+      return parts.join("\n");
+    }
+
+    function renderMarkdownPreview() {
+      const ta = document.getElementById("md-preview");
+      const cnt = document.getElementById("md-notes-cnt");
+      if (cnt) cnt.textContent = String(state.annotations.length);
+      if (ta) ta.value = buildMarkdown();
+    }
+
+    // ==================== 9. HIGHLIGHT & ANNOTATION SYSTEM ====================
+    let pendingSelection = null; // { act, section, quote, startOffset, endOffset, rect }
+    let editingAnnotationId = null;
+    let chosenHlColor = "ochre";
+
+    function getTextOffsetInContainer(container, targetNode, targetOffset) {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      let offset = 0;
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node === targetNode) return offset + targetOffset;
+        offset += node.nodeValue.length;
+      }
+      return -1;
+    }
+
+    function wrapRangeByOffsets(container, ann) {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      let current = 0;
+      let startNode = null, startOff = 0, endNode = null, endOff = 0;
+      let node;
+      while ((node = walker.nextNode())) {
+        const len = node.nodeValue.length;
+        if (!startNode && current + len >= ann.startOffset) {
+          startNode = node;
+          startOff = Math.max(0, ann.startOffset - current);
+        }
+        if (startNode && current + len >= ann.endOffset) {
+          endNode = node;
+          endOff = Math.max(0, ann.endOffset - current);
+          break;
+        }
+        current += len;
+      }
+      if (!startNode || !endNode) return;
+      try {
+        const range = document.createRange();
+        range.setStart(startNode, startOff);
+        range.setEnd(endNode, endOff);
+        const mark = document.createElement("mark");
+        mark.className = "user-hl";
+        mark.dataset.annId = ann.id;
+        mark.dataset.color = ann.color || "ochre";
+        mark.title = ann.note ? "附註：" + ann.note : "點擊編輯或刪除附註";
+        range.surroundContents(mark);
+        mark.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          openToolbarForEdit(ann.id, mark.getBoundingClientRect());
+        });
+      } catch (e) {
+        // Skip overlapping complex DOM ranges safely
+      }
+    }
+
+    function clearAllMarksInDOM() {
+      document.querySelectorAll("mark.user-hl").forEach((m) => {
+        const parent = m.parentNode;
+        while (m.firstChild) parent.insertBefore(m.firstChild, m);
+        parent.removeChild(m);
+        parent.normalize();
+      });
+    }
+
+    function restoreAllHighlights() {
+      clearAllMarksInDOM();
+      // Sort descending by startOffset within each section to minimize offset shift
+      const sorted = [...state.annotations].sort((a, b) => b.startOffset - a.startOffset);
+      sorted.forEach((ann) => {
+        const container = document.querySelector(`.annotatable[data-section="${ann.section}"]`);
+        if (container) wrapRangeByOffsets(container, ann);
+      });
+      renderNotesDrawer();
+    }
+
+    function positionToolbar(rect) {
+      const tb = document.getElementById("hl-toolbar");
+      tb.classList.remove("hidden");
+      const top = Math.max(64, Math.min(window.innerHeight - 210, rect.bottom + 8));
+      const left = Math.max(12, Math.min(window.innerWidth - 300, rect.left));
+      tb.style.top = top + "px";
+      tb.style.left = left + "px";
+    }
+
+    function openToolbarForNew(selInfo) {
+      editingAnnotationId = null;
+      pendingSelection = selInfo;
+      chosenHlColor = "ochre";
+      document.getElementById("hl-toolbar-title").textContent = "🖍️ 反白並加附註";
+      document.getElementById("hl-note-input").value = "";
+      document.getElementById("hl-delete-btn").classList.add("hidden");
+      updateHlColorDots();
+      positionToolbar(selInfo.rect);
+    }
+
+    function openToolbarForEdit(annId, rect) {
+      const ann = state.annotations.find((a) => a.id === annId);
+      if (!ann) return;
+      editingAnnotationId = annId;
+      pendingSelection = null;
+      chosenHlColor = ann.color || "ochre";
+      document.getElementById("hl-toolbar-title").textContent = "✏️ 編輯反白與附註";
+      document.getElementById("hl-note-input").value = ann.note || "";
+      document.getElementById("hl-delete-btn").classList.remove("hidden");
+      updateHlColorDots();
+      positionToolbar(rect);
+    }
+
+    function updateHlColorDots() {
+      document.querySelectorAll(".hl-dot").forEach((dot) => {
+        const active = dot.dataset.color === chosenHlColor;
+        dot.style.outline = active ? "3px solid var(--ink-main)" : "none";
+        dot.style.outlineOffset = "2px";
+      });
+    }
+
+    function closeHlToolbar() {
+      document.getElementById("hl-toolbar").classList.add("hidden");
+      pendingSelection = null;
+      editingAnnotationId = null;
+    }
+
+    function renderNotesDrawer() {
+      const list = document.getElementById("notes-list");
+      const cnt = document.getElementById("notes-count");
+      if (cnt) cnt.textContent = String(state.annotations.length);
+      if (!list) return;
+      if (state.annotations.length === 0) {
+        list.innerHTML = `<div class="text-xs text-[var(--ink-muted)] text-center py-8">目前還沒有附註。<br/>在導讀文章中反白任意文字即可開始做筆記！</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      state.annotations.forEach((ann) => {
+        const card = document.createElement("div");
+        card.className = "sketch-soft p-3 space-y-1.5";
+        card.style.borderLeft = `4px solid var(--${ann.color || "ochre"})`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] text-[var(--ink-light)]">
+            <span>第 ${ann.act + 1} 幕</span>
+            <div class="flex gap-2">
+              <button type="button" class="underline text-[var(--sage)] font-semibold btn-jump">定位</button>
+              <button type="button" class="underline text-[var(--terracotta)] btn-del">刪除</button>
+            </div>
+          </div>
+          <div class="text-xs font-semibold leading-snug">「${ann.quote}」</div>
+          ${ann.note ? `<div class="text-xs text-[var(--ink-muted)] bg-[var(--paper-card)] p-2 rounded border border-[var(--line-pencil)]">${ann.note}</div>` : ""}
+        `;
+        card.querySelector(".btn-jump").addEventListener("click", () => {
+          document.getElementById("notes-drawer").classList.add("hidden");
+          goAct(ann.act);
+          setTimeout(() => {
+            const mark = document.querySelector(`mark.user-hl[data-ann-id="${ann.id}"]`);
+            if (mark) {
+              mark.scrollIntoView({ behavior: "smooth", block: "center" });
+              mark.classList.add("hl-pulse");
+              setTimeout(() => mark.classList.remove("hl-pulse"), 1800);
+            }
+          }, 120);
+        });
+        card.querySelector(".btn-del").addEventListener("click", () => {
+          state.annotations = state.annotations.filter((a) => a.id !== ann.id);
+          saveState();
+          restoreAllHighlights();
+        });
+        list.appendChild(card);
+      });
+    }
+
+    // ==================== 10. PROGRESS TRACKER ====================
+    function updateProgressUI() {
+      let done = 0;
+      if (state.flawsFound.length >= 3) done++;
+      if (Object.keys(state.bucketPlaced).length === BUCKET_CARDS.length) done++;
+      if (Object.keys(state.matchPairs).length === 4) done++;
+      const rpgSolved = RPG_QUESTIONS.filter((q) => {
+        const i = state.rpgAnswers[q.id];
+        return typeof i === "number" && q.options[i] && q.options[i].ok;
+      }).length;
+      if (rpgSolved === RPG_QUESTIONS.length) done++;
+
+      const badge = document.getElementById("progress-badge");
+      const txt = document.getElementById("global-progress-text");
+      if (badge) badge.textContent = `${done}/4`;
+      if (txt) txt.textContent = `已完成 ${done} / 4 幕演練`;
+    }
+
+    // ==================== 11. EVENT WIRING & INIT ====================
+    function bindGlobalEvents() {
+      // Chapter nav
+      document.querySelectorAll("#chapter-nav .nav-pill").forEach((btn) => {
+        btn.addEventListener("click", () => goAct(parseInt(btn.dataset.act, 10)));
+      });
+
+      // Theme toggle
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveState();
+      });
+
+      // Notes drawer
+      document.getElementById("btn-notes").addEventListener("click", () => {
+        document.getElementById("notes-drawer").classList.toggle("hidden");
+        document.getElementById("progress-popover").classList.add("hidden");
+      });
+      document.getElementById("btn-close-notes").addEventListener("click", () => {
+        document.getElementById("notes-drawer").classList.add("hidden");
+      });
+
+      // Progress popover
+      document.getElementById("btn-progress").addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.getElementById("progress-popover").classList.toggle("hidden");
+      });
+      document.addEventListener("click", (e) => {
+        const pop = document.getElementById("progress-popover");
+        if (!pop.classList.contains("hidden") && !pop.contains(e.target) && e.target.id !== "btn-progress") {
+          pop.classList.add("hidden");
+        }
+      });
+
+      // Copy hash URL
+      document.getElementById("btn-copy-hash").addEventListener("click", () => {
+        const msg = document.getElementById("progress-msg");
+        try {
+          const hash = "#s=" + encodeStateToHash(state);
+          history.replaceState(null, "", hash);
+          navigator.clipboard.writeText(location.href).then(() => {
+            msg.textContent = "✓ 已複製含進度與附註的網址！";
+          }).catch(() => {
+            msg.textContent = "✓ 網址已更新於網址列，請直接複製。";
+          });
+        } catch (err) {
+          msg.textContent = "⚠ 連結生成失敗，請改用匯出 JSON。";
+        }
+      });
+
+      // Export JSON
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "wang_wu_2026_progress.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        document.getElementById("progress-msg").textContent = "✓ 已下載進度檔！";
+      });
+
+      // Import JSON
+      document.getElementById("input-import-json").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            state = mergeLoadedState(JSON.parse(String(reader.result)));
+            saveState();
+            hydrateAllUI();
+            document.getElementById("progress-msg").textContent = "✓ 已成功載入進度檔！";
+          } catch (err) {
+            document.getElementById("progress-msg").textContent = "⚠ JSON 格式無效。";
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Reset all
+      document.getElementById("btn-reset-all").addEventListener("click", () => {
+        if (!confirm("確定要重置所有演練進度與螢光筆附註嗎？")) return;
+        state = createDefaultState();
+        history.replaceState(null, "", location.pathname + location.search);
+        saveState();
+        hydrateAllUI();
+        document.getElementById("progress-msg").textContent = "↺ 已全部重置。";
+      });
+
+      // Reset Match button
+      document.getElementById("btn-reset-match").addEventListener("click", () => {
+        state.matchPairs = {};
+        pickedLeftId = null;
+        document.getElementById("match-feedback").classList.add("hidden");
+        saveState();
+        renderMatch();
+      });
+
+      // Simulator ranges
+      ["disc", "proto", "unc", "opt", "exp"].forEach((k) => {
+        const el = document.getElementById("sim-" + k);
+        if (el) el.addEventListener("input", () => updateSimulator(true));
+      });
+
+      // Markdown options & buttons
+      document.querySelectorAll(".md-opt").forEach((cb) => {
+        cb.addEventListener("change", renderMarkdownPreview);
+      });
+      document.getElementById("btn-copy-md").addEventListener("click", () => {
+        const toast = document.getElementById("md-toast");
+        navigator.clipboard.writeText(buildMarkdown()).then(() => {
+          toast.textContent = "✓ 已複製到剪貼簿！";
+          setTimeout(() => { toast.textContent = ""; }, 2500);
+        });
+      });
+      document.getElementById("btn-dl-md").addEventListener("click", () => {
+        const blob = new Blob([buildMarkdown()], { type: "text/markdown;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "wang_wu_2026_cheatsheet.md";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+      document.getElementById("btn-print-pdf").addEventListener("click", () => window.print());
+
+      // Highlight toolbar controls
+      document.querySelectorAll(".hl-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          chosenHlColor = dot.dataset.color;
+          updateHlColorDots();
+        });
+      });
+      document.getElementById("hl-close").addEventListener("click", closeHlToolbar);
+      document.getElementById("hl-save-btn").addEventListener("click", () => {
+        const noteText = document.getElementById("hl-note-input").value.trim();
+        if (editingAnnotationId) {
+          const ann = state.annotations.find((a) => a.id === editingAnnotationId);
+          if (ann) {
+            ann.color = chosenHlColor;
+            ann.note = noteText;
+          }
+        } else if (pendingSelection) {
+          state.annotations.push({
+            id: "hl_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            act: pendingSelection.act,
+            section: pendingSelection.section,
+            quote: pendingSelection.quote,
+            color: chosenHlColor,
+            note: noteText,
+            startOffset: pendingSelection.startOffset,
+            endOffset: pendingSelection.endOffset
+          });
+        }
+        closeHlToolbar();
+        window.getSelection().removeAllRanges();
+        saveState();
+        restoreAllHighlights();
+      });
+      document.getElementById("hl-delete-btn").addEventListener("click", () => {
+        if (editingAnnotationId) {
+          state.annotations = state.annotations.filter((a) => a.id !== editingAnnotationId);
+          closeHlToolbar();
+          saveState();
+          restoreAllHighlights();
+        }
+      });
+
+      // Text selection listener inside .annotatable
+      document.addEventListener("mouseup", handleTextSelection);
+      document.addEventListener("touchend", () => setTimeout(handleTextSelection, 60));
+
+      window.addEventListener("resize", () => {
+        if (state.act === 2) drawMatchLines();
+      });
+    }
+
+    function handleTextSelection(e) {
+      const tb = document.getElementById("hl-toolbar");
+      if (e && tb.contains(e.target)) return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+      const text = sel.toString().trim();
+      if (text.length < 2) return;
+      const range = sel.getRangeAt(0);
+      const container = range.commonAncestorContainer.nodeType === 1
+        ? range.commonAncestorContainer.closest(".annotatable")
+        : range.commonAncestorContainer.parentElement.closest(".annotatable");
+      if (!container) return;
+
+      const startOffset = getTextOffsetInContainer(container, range.startContainer, range.startOffset);
+      const endOffset = getTextOffsetInContainer(container, range.endContainer, range.endOffset);
+      if (startOffset < 0 || endOffset <= startOffset) return;
+
+      const rect = range.getBoundingClientRect();
+      openToolbarForNew({
+        act: state.act,
+        section: container.dataset.section,
+        quote: text.slice(0, 120),
+        startOffset,
+        endOffset,
+        rect
+      });
+    }
+
+    function hydrateAllUI() {
+      applyTheme();
+      updateStorageBadge();
+      renderFlaws();
+      renderBuckets();
+      renderMatch();
+      updateSimulator(false);
+      renderRPG();
+      renderConceptMap();
+      restoreAllHighlights();
+      updateProgressUI();
+      renderMarkdownPreview();
+      goAct(state.act);
+    }
+
+    // Boot
+    loadState();
+    initBucketDropZones();
+    bindGlobalEvents();
+    hydrateAllUI();
+  })();
+  </script>
+<!-- Auto-injected Portal Home Link -->
+<style data-portal-home-style="true">
+  .portal-home-fab {
+    position: fixed; left: 18px; bottom: 18px; z-index: 9998;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; background: #fcfbf7; color: #35322d;
+    border: 2px solid #4a453e; border-radius: 999px;
+    font-family: "LXGW WenKai TC", "Noto Sans TC", sans-serif;
+    font-size: 13.5px; font-weight: 700; text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(53,50,45,0.22); transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .portal-home-fab:hover { background: #35322d; color: #fcfbf7; transform: translate(-1px, -1px); }
+  @media print { .portal-home-fab { display: none !important; } }
+</style>
+<a class="portal-home-fab" data-portal-home-injected="true" href="../../" title="返回總目錄">🏠 返回總目錄</a>
+</body>
+</html>
